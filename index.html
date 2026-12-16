@@ -271,6 +271,14 @@ html:has(#in:not(.off):not(.out)) body>aside,html:has(#in:not(.off):not(.out)) b
 #ca small{opacity:.85}#mtu{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;flex-wrap:nowrap}.mtsx{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;border-radius:999px!important;padding:6px 12px!important;font-weight:800;font-size:14px;margin-right:2px;min-height:36px;white-space:nowrap;display:inline-flex!important;align-items:center}@media(max-width:420px){.mtsx{padding:6px 10px!important;font-size:13px}}
 /* ===== Abastecimentos ===== */
 /* ===== Abastecimentos (estilo app) ===== */
+.abtag.fr{background:rgba(37,99,235,.12);color:#1d4ed8}.abtag.ag{background:rgba(124,58,237,.13);color:#6d28d9}.abtag.rp{background:rgba(100,116,139,.16);color:var(--ink)}
+.abplt input{flex:1;min-width:0;min-height:46px;text-transform:uppercase}.abseg3 button{font-size:13px;padding:0 4px;line-height:1.15}.abseg3 small{display:block;font-size:11px;opacity:.75}
+.abchk{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--ln);border-radius:14px;cursor:pointer}.abchk input{width:22px;height:22px;flex:none}.abchk span{display:flex;flex-direction:column}.abchk small{color:var(--mut)}
+#pe_m{text-transform:uppercase}
+.ablabr{display:flex;align-items:center;justify-content:space-between;gap:10px}.abaddp{min-height:38px;padding:0 14px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(37,99,235,.12)!important;color:#1d4ed8!important;border:0!important;box-shadow:none!important;cursor:pointer;white-space:nowrap}
+.abplsel,.abplin{text-transform:uppercase}.abplin{font-size:24px!important;font-weight:800;letter-spacing:.12em;text-align:center;min-height:56px}.abplin::placeholder{letter-spacing:.12em;opacity:.35}
+dialog.abpd{border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--pn);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog.abpd::backdrop{background:rgba(5,15,35,.55)}
+.abpdw{display:grid;grid-template-columns:1fr;gap:12px;padding:20px}.abpdw h3{margin:0}.abpdw .abmut{margin:-6px 0 0}.abpdw .fa{display:flex;gap:10px;flex-wrap:wrap}.abpdw .fa button{flex:1;min-height:48px}.abpdw .abchip span{min-height:40px;font-size:13px}
 .libn{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:0 auto 14px;padding:12px 16px;border-radius:16px;border:0;background:#fff;color:#0d2340;font:inherit;font-size:15px;text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:lgu .35s ease-out both}
 .libn .bi{font-size:24px;flex:none}.libn span:nth-child(2){flex:1;min-width:0}.libn i{font-style:normal;font-size:24px;color:#587089;flex:none}.libn.adm{background:#fff7ed;box-shadow:0 0 0 3px #f59e0b,0 8px 24px rgba(0,0,0,.25)}.libn.rec{background:#fef2f2;box-shadow:0 0 0 3px #ef4444,0 8px 24px rgba(0,0,0,.25)}
 #ca{position:relative}.cbdg{position:absolute;top:8px;right:8px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#dc2626;color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}.cbdg[hidden]{display:none}
@@ -1255,7 +1263,7 @@ function liga(){if(!fbD||!fbUser()||!ativo())return;desliga();_pend.forEach(envi
  on('.info/connected',s=>{ONLINE=!!s.val();SY.msg=ONLINE?'Online · tempo real':'Sem conexão · as alterações ficam guardadas e sobem quando a internet voltar';nav();stCw()});
  let p1=true;on(RAIZ+'/pneus',async s=>{const v=s.val();if(p1){p1=false;if(P('sis_pneus')){if(!v||!v.veic&&!v.tires){await migraPneus();return}if(await juntaLegado(v))return}}aplRem(v);bkAuto();try{abKmSyncL()}catch(e){}});
  if(P('sis_nf')||P('pn_nfhist'))on(RAIZ+'/nf',s=>{_nfOk=1;NFS=s.val()||{};lsS('rofe_nf',NFS);nfAtualiza()});
- if(P('sis_abast'))on(RAIZ+'/abast',s=>{_abOk=1;ABAST=s.val()||{};lsS('rofe_abast',ABAST);if(!abAutoFecha())abAtualiza();abKmSyncL();abLibNotif()});
+ if(P('sis_abast'))on(RAIZ+'/abast',s=>{_abOk=1;ABAST=s.val()||{};lsS('rofe_abast',ABAST);abAgregGrava();if(!abAutoFecha())abAtualiza();abKmSyncL();abLibNotif()});
  if(P('mt_mapear')||P('mt_conferir'))on(RAIZ+'/mapas',s=>{MAPAS=s.val()||{};if(MT.on)mtDraw();else if(view==='mapas'||view==='lan')draw();else try{nav()}catch(e){}});
  if(podeAprov()||P('mt_conferir'))on(RAIZ+'/usuarios',s=>{US_A=s.val()||{};for(const k in US_A){const x=US_A[k];if(x&&x.conta)x.conta=nConta(x.conta)}mtPendAtu()});}
 /* ===== LOGIN (Firebase Auth) ===== */
@@ -2371,6 +2379,91 @@ function abKmEd(p){if(!P('ab_lancar')&&!P('sis_pneus')){alert('Você não tem ac
  $('#km_v').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#km_ok').click()}};
  dlg.showModal();setTimeout(()=>{try{$('#km_v').focus()}catch(e){}},50)}
 
+/* ===== ABASTECIMENTOS — placas: frota do Sistema de Pneus + placas só do Abastecimentos (agregados e cadastro rápido) ===== */
+const AB_TIPOS=['3/4 (VUC)','Toco','Truck','Bitruck','Cavalo mecânico','Carreta','Van / Utilitário','Carro de passeio','Outro'].map(t=>t.toUpperCase());
+/* agregados (lista enviada pelo gestor em 16/12/2026). Gravados uma vez no banco pelo ADM; depois disso valem os dados do banco */
+const AB_AGREG='CBL6F48 CCG1084 CYN3H93 EFW0B75 EJY3F81 ELQ5E49 GQR0210 GVQ6C47 GZG7F76 HOM1985 HPD4E50 HWE1J22 HZD9871 IAA0D10 IAE1654 IFP1H87 JIH0A91 KDL9D91 KER2C40 KFM0D37 KGE3847 KHL2H58 LVQ5E14 LWB0440 LWD6E13 LWL2G28 LWO3G10 MED5E02 MUL9E99 MWG7H26 NHG5617 NHL0153 NHL1D85 NHT6C30 NHU5J75 NIQ7H44 NLC2F69 NNF5A02 NNQ3B38 NOD5132 NVE1E24 NWS4054 NWT8B56 NWW1F57 NXA6891 NXD3323 NXI4G04 NXJ7A67 NXL9E18 NXP5624 OES1G56 OFQ8H95 OIS3673 OIS6800 OIU4065 OIY2162 OIY4A04 OIY7E08 OJA2277 OJH0A29 OJN1724 OJN1H34 OJQ9C60 OPO0I56 OVW5G40 OXT7B20 OXW9E44 OXY2J50 OXZ8791 PQJ2H35 PSD8270 PSH8D29 PSL8G98 PSN3H70 QMC1E30 ROF8A13 PTR6J93 MNR8357 OJM5G12 BBN6353 NHY7664 NKU8A90 NNH5I39 SMS8J82 PTY7B51 JVE9J49 ATN4B94 AIC4D60 CGG1A84 OTP3B06 JVE1F80 KKZ6E38 OXZ1H31 UJO4B48 ELQ5C72 OJE3706 MWJ7E86 IHS6453 OJN1H24 MCE2J70 OJB5J28 CPN6F44 OJI1214 DLG3I39 KHP7G44 GYI7G09 JJD9J35 KHM3G20 GRN7F53 MWF4F41 BTR7865 JJB5E93 PTF5J41'.split(' ');
+const abPlUp=p=>String(p||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const abPlOk=p=>/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p);
+const abAgOk=()=>!!(((ABAST||{}).cfg||{}).agreg1);
+/* todas as placas que podem abastecer, sem separar por filial */
+function abPlacas(){const M={},AV=(ABAST||{}).veic||{};
+ (S.veic||[]).forEach(v=>{if(v&&v.placa){const o=AV[v.placa]||{};M[v.placa]={p:v.placa,modelo:v.modelo||'',tipo:o.tipo||'',src:'frota'}}});
+ if(!abAgOk())AB_AGREG.forEach(p=>{if(!M[p])M[p]={p,modelo:'',tipo:'',ag:true,src:'abast'}});
+ Object.values(AV).forEach(v=>{if(!v||!v.p||v.frota||M[v.p]&&M[v.p].src==='frota')return;M[v.p]={p:v.p,modelo:v.modelo||'',tipo:v.tipo||'',ag:!!v.ag,src:'abast'}});
+ return Object.values(M).sort((a,b)=>a.p.localeCompare(b.p))}
+const abPlDesc=x=>x?[x.modelo,x.tipo].filter(Boolean).join(' · ')+(x.ag?(x.modelo||x.tipo?' · ':'')+'AGREGADO':'')+(x.src==='abast'&&!x.ag?(x.modelo||x.tipo?' · ':'')+'CADASTRO RÁPIDO':''):'';
+function abPlInfo(p){return abPlacas().find(x=>x.p===p)||null}
+/* ADM: grava os agregados no banco uma única vez */
+function abAgregGrava(){if(!_abOk||!isAdm()||abAgOk())return;const AV=ABAST.veic=ABAST.veic||{},o={},em=Date.now();
+ AB_AGREG.forEach(p=>{if(!AV[p]&&!V(p)){o[p]={p,ag:true,tipo:'',modelo:'',u:'Cadastro inicial (agregados)',em};AV[p]=o[p]}});
+ if(Object.keys(o).length)fbW(RAIZ+'/abast/veic',o,1);ABAST.cfg=ABAST.cfg||{};ABAST.cfg.agreg1={u:UN()||null,em,n:Object.keys(o).length};abSet('cfg/agreg1',ABAST.cfg.agreg1);lsS('rofe_abast',ABAST)}
+/* cadastro rápido de placa (só para o Abastecimentos) */
+function abAddPlaca(){if(!P('ab_lancar')&&!isAdm()){alert('Você não tem acesso para cadastrar placas.');return}
+ let d=document.getElementById('abpd');if(!d){d=document.createElement('dialog');d.id='abpd';d.className='abpd';document.body.appendChild(d)}
+ d.innerHTML=`<form method="dialog" class="abpdw" onsubmit="return false"><h3>🚛 Adicionar placa</h3><p class="abmut">O caminhão fica cadastrado só no Abastecimentos.</p>
+ <div class="fd w"><label for="apd_p">Placa</label><input id="apd_p" class="abplin" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC1D23"></div>
+ <div class="fd w"><span class="ablab">Tipo do caminhão</span><div class="abchips" role="radiogroup" aria-label="Tipo do caminhão">${AB_TIPOS.map(t=>`<label class="abchip"><input type="radio" name="apd_t" value="${esc(t)}"${t==='TRUCK'?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>
+ <div class="fd w" id="apd_m" role="alert"></div>
+ <div class="fa fd w"><button type="button" class="p" id="apd_ok">Adicionar</button><button type="button" id="apd_c">Cancelar</button></div></form>`;
+ const I=d.querySelector('#apd_p'),msg=t=>{d.querySelector('#apd_m').innerHTML=t?`<div class="abmsg">⚠ ${t}</div>`:''};
+ abMaiusc(I,1);I.addEventListener('input',()=>msg(''));
+ d.querySelector('#apd_c').onclick=()=>d.close();
+ d.querySelector('#apd_ok').onclick=()=>{const p=abPlUp(I.value),t=(d.querySelector('input[name=apd_t]:checked')||{}).value||'OUTRO';
+  if(!p){msg('Digite a placa.');I.focus();return}
+  if(!abPlOk(p)){msg('Placa inválida. Use o formato <b>ABC1234</b> ou <b>ABC1D23</b>.');I.focus();return}
+  const ja=abPlInfo(p);if(ja){msg(`A placa <b>${p}</b> já está cadastrada${abPlDesc(ja)?' ('+esc(abPlDesc(ja))+')':''}.`);if(document.getElementById('ab_p')){abSelPlaca(p);setTimeout(()=>d.close(),1400)}return}
+  const o={p,tipo:t,modelo:'',fil:AB.fil==='*'?abFilIni():AB.fil,u:UN()||null,em:Date.now()};ABAST.veic=ABAST.veic||{};ABAST.veic[p]=o;abSet('veic/'+p,o);lsS('rofe_abast',ABAST);
+  d.close();if(document.getElementById('ab_p'))abSelPlaca(p);else abTela();toast('PLACA '+p+' ADICIONADA ('+t+')')};
+ I.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();d.querySelector('#apd_ok').click()}};
+ d.showModal();setTimeout(()=>I.focus(),50)}
+/* campo sempre em maiúscula (placa: só letras e números) */
+function abMaiusc(I,pl){I.addEventListener('input',()=>{const c=I.selectionStart,v=pl?I.value.toUpperCase().replace(/[^A-Z0-9-]/g,''):I.value.toUpperCase();if(v!==I.value){I.value=v;try{I.setSelectionRange(c,c)}catch(e){}}})}
+/* atualiza a lista do lançamento e escolhe a placa */
+function abSelPlaca(p){const s=document.getElementById('ab_p');if(!s)return;s.innerHTML=abPlOpts(p);s.value=p;s.dispatchEvent(new Event('change'));const k=document.getElementById('ab_k');if(k)setTimeout(()=>k.focus(),80)}
+function abPlOpts(sel){const L=abPlacas();if(sel&&!L.some(x=>x.p===sel))L.push({p:sel});
+ return`<option value="">Escolha a placa…</option>`+L.map(x=>`<option value="${esc(x.p)}"${x.p===sel?' selected':''}>${esc(x.p)}${abPlDesc(x)?' · '+esc(abPlDesc(x)):''}</option>`).join('')}
+
+/* ---------- ADM: placas cadastradas (editar placa, modelo, tipo, agregado) ---------- */
+const AB_PLF=[['*','Todas'],['frota','Frota própria'],['ag','Agregados'],['rap','Cadastro rápido']];
+function abPlFiltra(){const q=abPlUp(AB.pq||''),f=AB.pf||'*';return abPlacas().filter(x=>(f==='*'||f==='frota'&&x.src==='frota'||f==='ag'&&x.ag||f==='rap'&&x.src==='abast'&&!x.ag)&&(!q||x.p.includes(q)||abPlUp(x.modelo).includes(q)))}
+function abPlLista(){const e=document.getElementById('abpll');if(!e)return;const L=abPlFiltra(),N={};abDados('*').forEach(f=>abItens(f).forEach(x=>N[x.p]=(N[x.p]||0)+1));
+ document.getElementById('abplc').textContent=L.length+' placa(s)';
+ e.innerHTML=L.length?L.slice(0,300).map(x=>`<button type="button" class="abit abitb" onclick="abPlEd('${esc(x.p)}')"><div class="abitl">${xPl(x.p)}<span>${esc([x.modelo,x.tipo].filter(Boolean).join(' · ')||'Sem modelo e tipo')}</span><small>${N[x.p]?N[x.p]+' abastecimento(s)':'Sem abastecimentos'}</small></div><div class="abitr"><span class="abtag ${x.src==='frota'?'fr':x.ag?'ag':'rp'}">${x.src==='frota'?'FROTA PRÓPRIA':x.ag?'AGREGADO':'CADASTRO RÁPIDO'}</span><small>✏️ editar</small></div></button>`).join('')+(L.length>300?`<p class="abmut">Mostrando 300 de ${L.length}. Use a busca.</p>`:''):'<p class="abvz">Nenhuma placa encontrada.</p>'}
+function abVPl(){if(!isAdm())return'<p class="abvz">Só o ADM pode editar as placas.</p>';const A=abPlacas(),c=k=>k==='*'?A.length:k==='frota'?A.filter(x=>x.src==='frota').length:k==='ag'?A.filter(x=>x.ag).length:A.filter(x=>x.src==='abast'&&!x.ag).length;
+ setTimeout(()=>{abPlLista();const i=document.getElementById('abplq');if(i)abMaiusc(i)},0);
+ return`<header class="abph"><h1>Placas cadastradas</h1><p>Edite a placa, o modelo e o tipo dos caminhões do Abastecimentos</p></header>
+ <div class="abtool abplt"><input id="abplq" type="search" placeholder="🔎 Buscar placa ou modelo" value="${esc(AB.pq||'')}" autocomplete="off" autocapitalize="characters" oninput="AB.pq=this.value;abPlLista()"><button type="button" class="abaddp" onclick="abAddPlaca()">＋ Adicionar placa</button></div>
+ <div class="abseg2 abseg3" role="group" aria-label="Filtro">${AB_PLF.map(([k,t])=>`<button type="button" class="${(AB.pf||'*')===k?'on':''}" aria-pressed="${(AB.pf||'*')===k}" onclick="AB.pf='${k}';abTela()">${t} <small>${c(k)}</small></button>`).join('')}</div>
+ <p class="abmut" id="abplc"></p><div class="abls" id="abpll"></div>`}
+function abPlEd(p){if(!isAdm()){alert('Só o ADM pode editar placas.');return}const x=abPlInfo(p);if(!x)return;_abDlg=1;const fr=x.src==='frota',H=abHistP(p),u=H[H.length-1];
+ $('#fm').innerHTML=`<h3>✏️ Editar placa</h3><p>${xPl(p)} ${fr?'<span class="abtag fr">FROTA PRÓPRIA</span>':x.ag?'<span class="abtag ag">AGREGADO</span>':'<span class="abtag rp">CADASTRO RÁPIDO</span>'}</p>
+ <div class="fd w"><label for="pe_p">Placa</label><input id="pe_p" class="abplin" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(p)}"${fr?' disabled':''}>${fr?'<small class="abmut">A placa da frota própria está ligada aos pneus e só pode ser trocada no Sistema de Pneus.</small>':''}</div>
+ <div class="fd w"><label for="pe_m">Modelo</label><input id="pe_m" autocomplete="off" autocapitalize="characters" placeholder="Ex.: M.BENZ ATEGO 2426" value="${esc(x.modelo||'')}"></div>
+ <div class="fd w"><span class="ablab">Tipo do caminhão</span><div class="abchips" role="radiogroup" aria-label="Tipo do caminhão">${AB_TIPOS.map(t=>`<label class="abchip"><input type="radio" name="pe_t" value="${esc(t)}"${x.tipo===t?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>
+ ${fr?'':`<label class="fd w abchk"><input type="checkbox" id="pe_ag"${x.ag?' checked':''}><span><b>Agregado</b><small>Caminhão de terceiro que abastece na base</small></span></label>`}
+ <p class="fd w abmut">${H.length?`${H.length} abastecimento(s) · último em ${abDBR(u.dia)} (KM ${abK(u.km)})`:'Sem abastecimentos lançados.'}${!fr&&H.length?' Se trocar a placa, os abastecimentos dela passam para a placa nova.':''}</p>
+ <div class="fd w" id="pe_msg" role="alert"></div>
+ <div class="fa fd w"><button type="button" class="p" id="pe_ok">Salvar</button>${fr?'':`<button type="button" id="pe_del" class="abopd">🗑️ Excluir</button>`}<button type="button" onclick="dlg.close()">Cancelar</button></div>`;
+ const msg=t=>{$('#pe_msg').innerHTML=t?`<div class="abmsg">⚠ ${t}</div>`:''};abMaiusc($('#pe_p'),1);abMaiusc($('#pe_m'));
+ $('#pe_ok').onclick=()=>{const np=fr?p:abPlUp($('#pe_p').value),mo=$('#pe_m').value.trim().replace(/\s+/g,' ').toUpperCase(),tp=(document.querySelector('input[name=pe_t]:checked')||{}).value||'',ag=!fr&&!!($('#pe_ag')||{}).checked;
+  if(!abPlOk(np)){msg('Placa inválida. Use o formato <b>ABC1234</b> ou <b>ABC1D23</b>.');$('#pe_p').focus();return}
+  if(np!==p&&abPlInfo(np)){msg(`A placa <b>${np}</b> já existe. Escolha outra.`);$('#pe_p').focus();return}
+  const fim=()=>{const AV=ABAST.veic=ABAST.veic||{},em=Date.now(),ed={u:UN()||null,em};
+   if(fr){const v=V(p);if(v&&mo!==(v.modelo||'')&&P('sis_pneus')){v.modelo=mo;try{log('Veículo',p+': modelo → '+mo)}catch(e){}sv()}
+    const o={...(AV[p]||{}),p,tipo:tp,frota:true,ed};AV[p]=o;abSet('veic/'+p,o)}
+   else{const o={...(AV[p]||{p,u:'Cadastro inicial (agregados)',em}),p:np,modelo:mo,tipo:tp,ag,ed};if(np!==p){o.ant=[...(o.ant||[]),p];abPlRenomeia(p,np)}AV[np]=o;abSet('veic/'+np,o)}
+   lsS('rofe_abast',ABAST);dlg.close();abTela();toast(np!==p?'PLACA TROCADA: '+p+' → '+np:'PLACA '+np+' ATUALIZADA')};
+  if(np!==p)simNao({ic:'✏️',t:'Trocar a placa?',sim:'Trocar',nao:'Voltar',foco:'sim',m:`<b class="snx">${p}</b> → <b class="snx">${np}</b>${H.length?`<br>Os <b>${H.length}</b> abastecimento(s) desta placa passam para <b>${np}</b>.`:''}`}).then(ok=>{if(ok)fim()});else fim()};
+ if($('#pe_del'))$('#pe_del').onclick=()=>{if(H.length){msg(`Esta placa tem ${H.length} abastecimento(s) e não pode ser excluída. Se ela foi digitada errada, corrija a placa.`);return}
+  simNao({ic:'🗑️',tipo:'alerta',t:'Excluir a placa?',sim:'Excluir',nao:'Voltar',m:`A placa <b class="snx">${p}</b> sai da lista do Abastecimentos.`}).then(ok=>{if(!ok)return;const AV=ABAST.veic=ABAST.veic||{};
+   if(!abAgOk())abAgregGrava();delete AV[p];abSet('veic/'+p,null);lsS('rofe_abast',ABAST);dlg.close();abTela();toast('PLACA '+p+' EXCLUÍDA')})};
+ dlg.showModal()}
+/* troca a placa em tudo do Abastecimentos: abastecimentos, KM informado e pedidos de liberação */
+function abPlRenomeia(a,b){const AV=ABAST.veic||{};if(AV[a]&&a!==b){delete AV[a];abSet('veic/'+a,null)}
+ Object.entries((ABAST||{}).folhas||{}).forEach(([fk,g])=>Object.entries(g||{}).forEach(([d,f])=>Object.entries((f&&f.it)||{}).forEach(([id,x])=>{if(x&&x.p===a){x.p=b;abSet('folhas/'+fk+'/'+d+'/it/'+id+'/p',b)}})));
+ const K=ABAST.km||{},ka=K[abPk(a)];if(ka){delete K[abPk(a)];abSet('km/'+abPk(a),null);const o={...ka,p:b};K[abPk(b)]=o;abSet('km/'+abPk(b),o)}
+ Object.entries((ABAST||{}).lib||{}).forEach(([id,x])=>{if(x&&x.p===a){x.p=b;abSet('lib/'+id+'/p',b)}})}
 let _abIr=null;/* tela do Abastecimentos a abrir direto (ex.: liberações, pelo aviso da tela inicial) */
 /* ===== ABASTECIMENTOS — bloqueio de KM e liberação pelo ADM ===== */
 /* bloqueia KM menor que o último registrado ou salto maior que 1.500 km por dia desde o último registro (mínimo 3.000 km).
@@ -2438,7 +2531,7 @@ function abLibNotif(){try{const u=fbUser(),ok=u&&ativo()&&P('sis_abast'),adm=ok&
  const c=document.getElementById('ca');if(c){let g=c.querySelector('.cbdg');if(!g){g=document.createElement('span');g.className='cbdg';c.appendChild(g)}g.hidden=!(adm&&n);g.textContent=n;g.setAttribute('aria-label',n+' liberação(ões) de KM aguardando')}}catch(e){}}
 
 /* ===== ABASTECIMENTOS — telas (estilo app): menu lateral com ☰, Início, Folha em etapas, Histórico, Relatórios, Caminhão, Ajuda ===== */
-const ABM=[['ini','🏠','Início'],['folha','⛽','Folha de hoje'],['hist','📁','Histórico de folhas'],['rel','📊','Relatórios'],['placa','🚛','Consultar caminhão'],['lib','🔓','Liberações de KM'],['ajuda','❓','Como usar']];
+const ABM=[['ini','🏠','Início'],['folha','⛽','Folha de hoje'],['hist','📁','Histórico de folhas'],['rel','📊','Relatórios'],['placa','🚛','Consultar caminhão'],['lib','🔓','Liberações de KM'],['pl','🚛','Placas cadastradas'],['ajuda','❓','Como usar']];
 const AB_ST=[['Abertura','Preencha antes do primeiro abastecimento do dia.'],['Abastecimentos','Lance cada caminhão abastecido.'],['Recebimento','Chegou diesel no tanque hoje?'],['Fechamento','No fim do dia: bomba final, 2ª medição e saldo do tanque.']];
 const AB_FECHA=22;/* depois das 22:00 a folha do dia fecha sozinha */
 const AB_MOT=['Sem diesel no tanque','Bomba com defeito','Sem caminhões para abastecer','Outro motivo'];
@@ -2473,7 +2566,7 @@ function abDrawer(){const d=document.getElementById('abdr');if(!d)return;const f
  d.innerHTML=`<div class="abdrbk" onclick="abMenu(0)"></div><nav class="abdrp" aria-label="Menu de Abastecimentos">
  <div class="abdrh"><div class="abdrav">${u?avatar(PESSOAL,u.email,44):''}</div><div><b>${esc(nomeC()||'')}</b><small>${CONTA&&CATS[CONTA.cat]?esc(CATS[CONTA.cat].n):isAdm()?'Administrador':''}</small></div><button type="button" class="abdrx" onclick="abMenu(0)" aria-label="Fechar menu">✕</button></div>
  ${abTodas()&&fils.length>1?`<label class="abdrf"><span>📍 Filial</span><select onchange="AB.fil=this.value;abMenu(0);abTela()">${AB.v!=='folha'?`<option value="*"${AB.fil==='*'?' selected':''}>Todas as filiais</option>`:''}${fils.map(x=>`<option value="${esc(x)}"${x===AB.fil?' selected':''}>${esc(cidT(x))}</option>`).join('')}</select></label>`:`<div class="abdrf"><span>📍 Filial</span><b>${cidH(AB.fil)}</b></div>`}
- <div class="abdrm">${ABM.map(([k,ic,t])=>`<button type="button" class="abdi${AB.v===k?' on':''}" onclick="abIrV('${k}')"${AB.v===k?' aria-current="page"':''}><span aria-hidden="true">${ic}</span>${fl(k)||t}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`).join('')}</div>
+ <div class="abdrm">${ABM.filter(([k])=>k!=='pl'||isAdm()).map(([k,ic,t])=>`<button type="button" class="abdi${AB.v===k?' on':''}" onclick="abIrV('${k}')"${AB.v===k?' aria-current="page"':''}><span aria-hidden="true">${ic}</span>${fl(k)||t}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`).join('')}</div>
  <div class="abdrb">${appInst()?'':`<button type="button" class="abdi" onclick="abMenu(0);instalarApp()"><span aria-hidden="true">📲</span>Instalar aplicativo</button>`}<button type="button" class="abdi" onclick="abMenu(0);abSair()"><span aria-hidden="true">🚪</span>Sair do sistema</button></div></nav>`}
 function abIrV(v){AB.v=v;if(v==='folha'){AB.dia=abHoje();if(AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f?abEtapaSug(f):1}abMenu(0);abTela();abTopo()}
 function abAbrir(dia,fil){AB.v='folha';AB.dia=dia||abHoje();if(fil)AB.fil=fil;else if(!AB.fil||AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f&&!abLivre(f)?AB_ST.length:f?abEtapaSug(f):1;abMenu(0);abTela();abTopo()}
@@ -2521,7 +2614,7 @@ function abTela(){const m=document.getElementById('abm'),w=document.getElementBy
  if(!AB.dia)AB.dia=abHoje();if(!AB.fil)AB.fil=abFilIni();if(AB.v==='folha'&&AB.fil==='*')AB.fil=abFilIni();if(!ABM.some(x=>x[0]===AB.v))AB.v='ini';
  if(!document.getElementById('abdr')){const d=document.createElement('div');d.id='abdr';d.className='abdr';d.setAttribute('aria-hidden','true');w.appendChild(d)}
  const t=document.getElementById('abtt');if(t)t.textContent=AB.v==='lib'&&!isAdm()?'Pedidos de liberação':AB.v==='folha'?'Folha do dia':(ABM.find(x=>x[0]===AB.v)||[])[2]||'Abastecimentos';
- const V={ini:abVIni,folha:abVFolha,hist:abVHist,rel:abVRel,placa:abVPlaca,lib:abVLib,ajuda:abVAjuda}[AB.v];
+ const V={ini:abVIni,folha:abVFolha,hist:abVHist,rel:abVRel,placa:abVPlaca,lib:abVLib,pl:abVPl,ajuda:abVAjuda}[AB.v];
  m.innerHTML=`<div class="abpg abpg-${AB.v}">${V()}</div>`;if(document.getElementById('abdr').classList.contains('on'))abDrawer();
  if(AB.v==='folha')abResumo()}
 
@@ -2608,14 +2701,14 @@ function abCsv(){const ini=abPer(),FL=abDados(AB.fil).filter(f=>f.dia>=ini).sort
  dl(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),`Abastecimentos_${String(AB.fil==='*'?'Todas':canon(AB.fil)).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_')}_${abDBR(ini).replace(/\//g,'-')}_a_${abDBR(abHoje()).replace(/\//g,'-')}.csv`);toast('PLANILHA BAIXADA!')}
 
 /* ---------- CONSULTAR CAMINHÃO ---------- */
-function abVPlaca(){const all=abDados(AB.fil).flatMap(f=>abItens(f).map(x=>({...x,dia:f.dia}))),ps=[...new Set(S.veic.map(v=>v.placa).concat(all.map(x=>x.p)))].sort();if(AB.pp&&!ps.includes(AB.pp))AB.pp='';
+function abVPlaca(){const all=abDados(AB.fil).flatMap(f=>abItens(f).map(x=>({...x,dia:f.dia}))),ps=[...new Set(abPlacas().map(x=>x.p).concat(all.map(x=>x.p)))].sort();if(AB.pp&&!ps.includes(AB.pp))AB.pp='';
  const H=AB.pp?all.filter(x=>x.p===AB.pp).sort((a,b)=>(a.dia+(a.h||'')).localeCompare(b.dia+(b.h||''))):[],z=abConsumo(H).L[0],v=AB.pp&&V(AB.pp),ka=AB.pp?abKmAtual(AB.pp):null,AL={};
  if(AB.pp)abAlertas('0000','*').filter(a=>a.p===AB.pp).forEach(a=>AL[a.id]=a);
  let ant=null;const rows=H.map(x=>{const d=ant!=null&&+x.km>ant?+x.km-ant:null,kml=d!=null&&d<5000&&+x.l?d/+x.l:null;ant=+x.km;return{...x,d,kml}}).reverse();
  return`<header class="abph"><h1>Consultar caminhão</h1><p>Abastecimentos, KM, consumo e custo de uma placa</p></header>
- <div class="abtool"><select aria-label="Placa" onchange="AB.pp=this.value;abTela()"><option value="">Escolha a placa…</option>${ps.map(p=>`<option value="${esc(p)}"${p===AB.pp?' selected':''}>${esc(p)}${V(p)?' · '+esc(V(p).modelo||''):''}</option>`).join('')}</select></div>
+ <div class="abtool"><select aria-label="Placa" onchange="AB.pp=this.value;abTela()"><option value="">Escolha a placa…</option>${ps.map(p=>`<option value="${esc(p)}"${p===AB.pp?' selected':''}>${esc(p)}${abPlInfo(p)&&abPlDesc(abPlInfo(p))?' · '+esc(abPlDesc(abPlInfo(p))):''}</option>`).join('')}</select></div>
  ${!AB.pp?'<p class="abvz">Escolha uma placa para ver os abastecimentos.</p>':`
- <section class="abcd abcam"><div class="abcamh"><div>${xPl(AB.pp)}<small>${esc(v?(v.modelo||''):'')}</small></div>${P('ab_lancar')||P('sis_pneus')?`<button type="button" class="abbtn2" onclick="abKmEd()">🛣️ Informar KM</button>`:''}</div><div class="abkpis">
+ <section class="abcd abcam"><div class="abcamh"><div>${xPl(AB.pp)}<small>${esc(v?(v.modelo||''):abPlDesc(abPlInfo(AB.pp)))}</small></div>${P('ab_lancar')||P('sis_pneus')?`<button type="button" class="abbtn2" onclick="abKmEd()">🛣️ Informar KM</button>`:''}</div><div class="abkpis">
   <div class="abkpi"><span>KM atual</span><b>${ka&&ka.km?abK(ka.km):'—'}</b><small>${ka&&ka.km?(ka.o==='cadastro'?'cadastro dos pneus':ka.o==='informado'?'informado '+abDBR(ka.t.slice(0,10)):'abastecimento '+abDBR(ka.t.slice(0,10))):''}</small></div>
   <div class="abkpi"><span>Consumo</span><b>${abKml(z&&z.kml)}</b><small>km/L</small></div><div class="abkpi"><span>Abastecimentos</span><b>${H.length}</b><small>${abL(abSum(H))} L · ${abRS(abCusto(H))}</small></div></div></section>
  ${!H.length?`<p class="abvz">Esta placa ainda não tem abastecimentos lançados.</p>`:`<div class="abls">${rows.map(x=>{const a=AL[x.id];return`<div class="abit${a?' abale '+a.tipo:''}"><div class="abitl"><b>${abDBR(x.dia)} · ${esc(x.h||'')}</b><span>KM ${abK(x.km)}${x.d!=null?' · rodou '+abK(x.d)+' km':''}</span><small>${esc(x.n||'')} · ${abRS((+x.l||0)*abPr(x))}</small></div><div class="abitr"><b>${abL(x.l)} L</b><small>${x.kml!=null?abKml(x.kml)+' km/L':''}</small>${a?`<span class="abtag ${a.tipo}">${a.tipo==='baixo'?'▼ '+Math.round(a.pc)+'% abaixo':'▲ KM a conferir'}</span>`:''}</div></div>`}).join('')}</div>`}`}`}
@@ -2634,17 +2727,15 @@ function abVAjuda(){return`<header class="abph"><h1>Como usar</h1><p>A folha de 
  <li><b>Mais opções</b> da folha (ver, baixar, excluir) ficam no botão <b>⋮</b>.</li>
  <li><b>Consumo fora do padrão:</b> se o caminhão fizer bem menos km/L que a média dele, o sistema avisa na hora de lançar. O gestor vê todos os alertas em <b>Relatórios</b>.</li>
  <li><b>KM do caminhão:</b> o KM de cada abastecimento atualiza o caminhão no Sistema de Pneus. Para informar o KM sem abastecer, use <b>Consultar caminhão → 🛣️ Informar KM</b>.</li>
+ <li><b>Caminhão sem cadastro?</b> No lançamento, toque em <b>＋ Adicionar placa</b>, digite a placa e escolha o tipo. Ela fica cadastrada só no Abastecimentos.</li>
  <li><b>KM bloqueado:</b> se o KM for menor que o último do caminhão, ou um salto grande demais, o sistema não deixa lançar. Confira o hodômetro; se estiver certo, toque em <b>Pedir liberação ao ADM</b>. O abastecimento entra na folha quando o ADM liberar.</li>
  <li><b>Sem internet?</b> Pode continuar lançando. Os dados ficam guardados no aparelho e sobem sozinhos quando a internet voltar (veja o aviso no alto da tela).</li></ol></section>`}
 
 /* ---------- lançar / editar abastecimento ---------- */
 function abForm(id){if(!abPode()){alert(P('ab_lancar')?'Esta folha já foi encerrada (às '+AB_FECHA+':00). Para mudar, peça para reabrir.':'Você não tem acesso para lançar abastecimentos.');return}const f=abCur(),x=id?(((f&&f.it)||{})[id]):null;if(id&&!x){abTela();return}
- const vs=[...S.veic].sort((a,b)=>a.placa.localeCompare(b.placa)),fils=abFils(),ord=[AB.fil,...fils.filter(c=>c!==AB.fil)];
- const grp=ord.map(c=>[c,vs.filter(v=>canon(v.cid)===c)]).filter(g=>g[1].length),out=vs.filter(v=>!ord.includes(canon(v.cid)));
- const op=v=>`<option value="${esc(v.placa)}"${x&&x.p===v.placa?' selected':''}>${esc(v.placa)} · ${esc(v.modelo||'')}</option>`;
- const opts=`<option value="">Escolha a placa…</option>`+grp.map(([c,l])=>`<optgroup label="${esc(cidT(c))}">${l.map(op).join('')}</optgroup>`).join('')+(out.length?`<optgroup label="Outras">${out.map(op).join('')}</optgroup>`:'')+(x&&!V(x.p)?`<option value="${esc(x.p)}" selected>${esc(x.p)}</option>`:'');
+ const opts=abPlOpts(x?x.p:'');
  _abDlg=1;$('#fm').innerHTML=`<h3>${id?'✏️ Editar abastecimento':'⛽ Lançar abastecimento'}</h3><p>Folha de <b>${abDBR(AB.dia)}</b> · ${cidH(AB.fil)}${x&&P('ab_editar')||AB.dia!==abHoje()?'':` · <span class="abhtag">🕐 ${x?esc(x.h):'<span id="ab_hv">'+abAgora()+'</span>'} · data e hora automáticas</span>`}</p>
- <div class="fd w"><label for="ab_p">Placa</label><select id="ab_p">${opts}</select></div>
+ <div class="fd w"><div class="ablabr"><label for="ab_p">Placa</label>${P('ab_lancar')?`<button type="button" class="abaddp" onclick="abAddPlaca()">＋ Adicionar placa</button>`:''}</div><select id="ab_p" class="abplsel">${opts}</select></div>
  <div class="fd w abinfo" id="ab_pi" hidden></div>
  ${x&&P('ab_editar')||AB.dia!==abHoje()?`<div class="fd"><label for="ab_h">Hora</label><input id="ab_h" type="time" value="${x?esc(x.h):''}"></div>`:''}
  <div class="fd"><label for="ab_k">KM</label><input id="ab_k" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 783982" value="${x&&x.km!=null?esc(x.km):''}"></div>
@@ -2653,8 +2744,8 @@ function abForm(id){if(!abPode()){alert(P('ab_lancar')?'Esta folha já foi encer
  <div class="fd w" id="ab_m" role="alert"></div>
  <div class="fa fd w">${id?'':`<button type="button" id="ab_s2">Salvar e lançar outro</button>`}<button type="button" class="p" id="ab_s1">${id?'Salvar alteração':'Salvar'}</button><button type="button" id="ab_c">Cancelar</button></div>`;
  const pInfo=()=>{const p=$('#ab_p').value,b=$('#ab_pi');$('#ab_nl').innerHTML=abNomes(p).slice(0,40).map(n=>`<option value="${esc(n)}">`).join('');
-  if(!p){b.hidden=true;return}const h=abHistP(p).filter(y=>y.id!==id),u=h[h.length-1],v=V(p);
-  b.hidden=false;b.innerHTML=`${xPl(p)} <span>${esc(v?(v.modelo||''):'')}${v&&v.cid?' · '+cidH(v.cid):''}</span>`+(u?`<small>Último abastecimento: <b>${abDBR(u.dia)} às ${esc(u.h||'')}</b> · KM <b>${abK(u.km)}</b> · <b>${abL(u.l)} L</b>${u.n?' · '+esc(u.n):''}</small>`:'<small>Primeiro abastecimento desta placa no sistema.</small>');
+  if(!p){b.hidden=true;return}const h=abHistP(p).filter(y=>y.id!==id),u=h[h.length-1],v=V(p),pi=abPlInfo(p);
+  b.hidden=false;b.innerHTML=`${xPl(p)} <span>${esc(v?(v.modelo||''):pi?abPlDesc(pi):'')}${v&&v.cid?' · '+cidH(v.cid):''}</span>`+(u?`<small>Último abastecimento: <b>${abDBR(u.dia)} às ${esc(u.h||'')}</b> · KM <b>${abK(u.km)}</b> · <b>${abL(u.l)} L</b>${u.n?' · '+esc(u.n):''}</small>`:'<small>Primeiro abastecimento desta placa no sistema.</small>');
   if(u&&u.n&&!$('#ab_n').value)$('#ab_n').value=u.n};
  $('#ab_p').onchange=pInfo;pInfo();{const hv=$('#ab_hv');if(hv){clearInterval(window._abHT);window._abHT=setInterval(()=>{if(!document.body.contains(hv))return clearInterval(window._abHT);hv.textContent=abAgora()},15000)}}
  $('#ab_l').onblur=()=>{const v=abNum($('#ab_l').value);if(v!=null)$('#ab_l').value=abL(v)};
