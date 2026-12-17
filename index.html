@@ -311,6 +311,19 @@ dialog.fsd{border:0;border-radius:22px;padding:0;width:min(460px,calc(100% - 24p
 .fsfa{display:flex}.fsok{flex:1;min-height:50px;border-radius:14px;border:0;background:#1d4ed8!important;color:#fff!important;font-weight:800;font-size:16px;cursor:pointer}
 .appdg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:left;font-size:14px}.appdg li.no{color:#b91c1c;font-weight:700}.appdgm{margin:8px 0 0;font-size:14px;text-align:left}.appdgm.ok{color:#15803d;font-weight:700}
 /* ===== Abastecimentos (estilo app) ===== */
+.abgr{display:flex;flex-direction:column}.abgrh{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;background:none!important;border:0!important;box-shadow:none!important;font:inherit;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)!important;cursor:pointer;width:100%;text-align:left}
+.abgrh>span{font-size:18px;width:26px;text-align:center}.abgra{font-style:normal;margin-left:auto;font-size:20px;transition:transform .2s}.abgr.on .abgra{transform:rotate(90deg)}.abgrh .abnb{margin-left:auto}.abgrh .abnb+.abgra{margin-left:6px}
+.abgrl{display:flex;flex-direction:column;gap:2px;padding:0 0 6px 10px;margin-left:12px;border-left:2px solid var(--ln)}.abgrl[hidden]{display:none}.abgrl .abdi{min-height:48px}
+.assg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.assc{border:1.5px dashed var(--ln);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}.assc.ok{border-style:solid;border-color:rgba(22,163,74,.5)}
+.assh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.assimg{background:#fff;border-radius:10px;border:1px solid #e5e7eb;padding:6px;display:flex;justify-content:center}.assimg img{max-width:100%;max-height:90px}.assc small{color:var(--mut)}.assc .ablink{align-self:flex-start}
+#sigw{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100000;background:#fff;touch-action:none;overscroll-behavior:none}html.sigon,html.sigon body{overflow:hidden!important}
+.sigst{position:fixed;top:0;left:0;display:flex;flex-direction:column;background:#fff;color:#111}.sigst.rot{transform:rotate(90deg) translateY(-100%);transform-origin:0 0}
+.sigtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid #e5e7eb;flex:none}.sigti{min-width:0}.sigti b{display:block;font-size:16px;color:#111}.sigti small{color:#555;font-size:12px}
+.sigbt{display:flex;gap:8px;flex:none}.sigbt button{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid #d1d5db!important;background:#fff!important;color:#111!important;font:700 14px system-ui,sans-serif;box-shadow:none!important;cursor:pointer}.sigbt .sigok{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
+.sigpad{position:relative;flex:1;min-height:0;background:#fff;overflow:hidden}.sigpad canvas{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;z-index:2;cursor:crosshair}
+.sigln{position:absolute;left:6%;right:6%;top:70%;border-top:2px solid #111;z-index:1}.sigx{position:absolute;left:6%;top:calc(70% - 36px);font-size:26px;color:#9ca3af;z-index:1}
+.signm{position:absolute;left:0;right:0;top:calc(70% + 8px);text-align:center;font:600 14px system-ui,sans-serif;color:#6b7280;letter-spacing:.06em;z-index:1}
+.sighint{position:absolute;left:0;right:0;top:34%;text-align:center;color:#c0c4cc;font:600 20px system-ui,sans-serif;pointer-events:none;z-index:1}.sigmsg{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#b91c1c;font:700 15px system-ui,sans-serif;z-index:3}
 .abgrp{border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--pn)}.abgrp h4{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}.abgrp>.abmut{margin:-4px 0 0;font-size:13px}
 .abreg label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.abregr{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.abregr .abcmw{flex:1 1 120px;min-width:0}.abregr .abtrnv{flex:1.3 1 150px}.abgrp .abfg,.abpg .abfg{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 .abcmw{position:relative}.abcmw input{width:100%;min-height:58px;font-size:26px!important;font-weight:800;padding-right:48px!important;text-align:center}.abcmw span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--mut);pointer-events:none}
@@ -2620,6 +2633,62 @@ function abPlRenomeia(a,b){const AV=ABAST.veic||{};if(AV[a]&&a!==b){delete AV[a]
  Object.entries((ABAST||{}).folhas||{}).forEach(([fk,g])=>Object.entries(g||{}).forEach(([d,f])=>Object.entries((f&&f.it)||{}).forEach(([id,x])=>{if(x&&x.p===a){x.p=b;abSet('folhas/'+fk+'/'+d+'/it/'+id+'/p',b)}})));
  const K=ABAST.km||{},ka=K[abPk(a)];if(ka){delete K[abPk(a)];abSet('km/'+abPk(a),null);const o={...ka,p:b};K[abPk(b)]=o;abSet('km/'+abPk(b),o)}
  Object.entries((ABAST||{}).lib||{}).forEach(([id,x])=>{if(x&&x.p===a){x.p=b;abSet('lib/'+id+'/p',b)}})}
+/* ===== ASSINATURA NA TELA (com o dedo) =====
+   Abre em tela cheia, deitado (paisagem), fundo branco, tinta preta e uma linha para assinar.
+   Guarda a assinatura recortada e a posição da linha, para ela sair certinha na linha da folha. */
+const _sigC={};let _sig=null;
+const SIG_BASE=.7;/* posição da linha na área de assinatura (70% da altura) */
+function assAbrir(tipo){if(!abPode()){alert('Esta folha não pode mais ser alterada.');return}const f=abEnsure(),e=f.fe||{};
+ const nome=tipo==='F'?(e.fr||nomeC()||''):(e.resp||'');
+ if(tipo==='R'&&!nome){alert('Preencha o nome do responsável do transporte antes de assinar.');const i=document.getElementById('ab_fe_resp');if(i)i.focus();return}
+ const w=document.createElement('div');w.id='sigw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Assinatura');
+ w.innerHTML=`<div class="sigst"><div class="sigtop"><div class="sigti"><b>${tipo==='F'?'Assinatura do frentista':'Assinatura do responsável'}</b><small>${esc(nome.toUpperCase())} · ${abDBR(AB.dia)}</small></div>
+ <div class="sigbt"><button type="button" class="sigl">Limpar</button><button type="button" class="sigc">Cancelar</button><button type="button" class="sigok">✓ Confirmar</button></div></div>
+ <div class="sigpad"><canvas aria-label="Área para assinar com o dedo"></canvas><div class="sigln"></div><span class="sigx">✕</span><span class="signm">${esc(nome.toUpperCase())}</span><span class="sighint">Assine com o dedo sobre a linha</span><span class="sigmsg" role="alert"></span></div></div>`;
+ document.body.appendChild(w);document.documentElement.classList.add('sigon');
+ const st=w.querySelector('.sigst'),pad=w.querySelector('.sigpad'),cv=w.querySelector('canvas'),g=cv.getContext('2d');
+ _sig={tipo,nome,w,st,pad,cv,g,S:[],cur:null,rot:false,lock:false};
+ const lay=()=>{const W=innerWidth,H=innerHeight;_sig.rot=!_sig.lock&&H>W;st.classList.toggle('rot',_sig.rot);
+  st.style.width=(_sig.rot?H:W)+'px';st.style.height=(_sig.rot?W:H)+'px';
+  const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(pad.clientWidth*dpr);cv.height=Math.round(pad.clientHeight*dpr);_sig.dpr=dpr;assDesenha()};
+ _sig.lay=lay;lay();addEventListener('resize',lay);
+ /* tenta deitar a tela de verdade (Android/Chrome); se não der, a área de assinatura gira sozinha */
+ (async()=>{try{const de=document.documentElement;if(de.requestFullscreen&&!document.fullscreenElement)await de.requestFullscreen({navigationUI:'hide'});if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');_sig&&(_sig.lock=true)}}catch(x){}setTimeout(()=>{if(_sig)lay()},350)})();
+ const pt=ev=>{if(_sig.rot){/* área girada 90°: x da área = y da tela; y da área = largura da tela − x */const x=ev.clientY-pad.offsetLeft,y=(innerWidth-ev.clientX)-pad.offsetTop;return[x/pad.clientWidth,y/pad.clientHeight]}
+  const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height]};
+ cv.addEventListener('pointerdown',ev=>{ev.preventDefault();try{cv.setPointerCapture(ev.pointerId)}catch(x){}_sig.cur=[pt(ev)];_sig.S.push(_sig.cur);w.querySelector('.sighint').hidden=true;w.querySelector('.sigmsg').textContent='';assDesenha()});
+ cv.addEventListener('pointermove',ev=>{if(!_sig||!_sig.cur)return;ev.preventDefault();const es=ev.getCoalescedEvents?ev.getCoalescedEvents():[ev];es.forEach(e2=>_sig.cur.push(pt(e2)));assDesenha()});
+ const fim=()=>{if(_sig)_sig.cur=null};cv.addEventListener('pointerup',fim);cv.addEventListener('pointercancel',fim);
+ w.querySelector('.sigl').onclick=()=>{_sig.S=[];w.querySelector('.sighint').hidden=false;assDesenha()};
+ w.querySelector('.sigc').onclick=()=>assFecha();
+ w.querySelector('.sigok').onclick=()=>assSalva()}
+function assDesenha(){if(!_sig)return;const{cv,g,S,dpr}=_sig;g.clearRect(0,0,cv.width,cv.height);g.strokeStyle='#000';g.fillStyle='#000';g.lineCap='round';g.lineJoin='round';g.lineWidth=Math.max(2.6,cv.height/dpr*.012)*dpr;
+ S.forEach(s=>{const P=s.map(p=>[p[0]*cv.width,p[1]*cv.height]);if(P.length===1){g.beginPath();g.arc(P[0][0],P[0][1],g.lineWidth/2,0,7);g.fill();return}
+  g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;g.quadraticCurveTo(P[i][0],P[i][1],mx,my)}g.lineTo(P[P.length-1][0],P[P.length-1][1]);g.stroke()})}
+function assFecha(){if(!_sig)return;removeEventListener('resize',_sig.lay);try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(x){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(x){}
+ _sig.w.remove();_sig=null;document.documentElement.classList.remove('sigon')}
+/* recorta a assinatura e guarda onde fica a linha, para encaixar certinho na folha */
+function assSalva(){const s=_sig;if(!s)return;let n=0,x0=1,y0=1,x1=0,y1=0;s.S.forEach(t=>t.forEach(p=>{n++;x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}));
+ const pw=s.pad.clientWidth,ph=s.pad.clientHeight;if(n<8||(x1-x0)*pw<40){s.w.querySelector('.sigmsg').textContent='Faça a assinatura sobre a linha antes de confirmar.';return}
+ const EW=1200,EH=Math.round(EW*ph/pw),m=.02,cx0=Math.max(0,x0-m),cx1=Math.min(1,x1+m),cy0=Math.max(0,Math.min(y0,SIG_BASE-.04)-m),cy1=Math.min(1,Math.max(y1,SIG_BASE+.02)+m);
+ const sw=Math.round((cx1-cx0)*EW),sh=Math.round((cy1-cy0)*EH),k=Math.min(1,560/sw,220/sh),ow=Math.max(1,Math.round(sw*k)),oh=Math.max(1,Math.round(sh*k));
+ const c=document.createElement('canvas');c.width=ow;c.height=oh;const g=c.getContext('2d');g.strokeStyle='#000';g.fillStyle='#000';g.lineCap='round';g.lineJoin='round';g.lineWidth=Math.max(2.2,EH*.012*k);
+ s.S.forEach(t=>{const P=t.map(p=>[(p[0]-cx0)*EW*k,(p[1]-cy0)*EH*k]);if(P.length===1){g.beginPath();g.arc(P[0][0],P[0][1],g.lineWidth/2,0,7);g.fill();return}
+  g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;g.quadraticCurveTo(P[i][0],P[i][1],mx,my)}g.lineTo(P[P.length-1][0],P[P.length-1][1]);g.stroke()});
+ const o={img:c.toDataURL('image/png'),bl:+((SIG_BASE-cy0)/(cy1-cy0)).toFixed(4),ar:+(ow/oh).toFixed(4),nome:s.nome.toUpperCase(),h:abAgora(),dia:abHoje(),em:Date.now(),u:UN()||null};
+ const f=abEnsure();f.fe=f.fe||{};f.fe['ass'+s.tipo]=o;if(s.tipo==='F'&&!f.fe.fr){f.fe.fr=s.nome;abSet(abPath()+'/fe/fr',s.nome)}abSet(abPath()+'/fe/ass'+s.tipo,o);lsS('rofe_abast',ABAST);
+ const t=s.tipo;assFecha();abTela();toast((t==='F'?'ASSINATURA DO FRENTISTA':'ASSINATURA DO RESPONSÁVEL')+' SALVA ÀS '+o.h)}
+function assApaga(tipo){if(!abPode())return;simNao({ic:'✍️',t:'Refazer a assinatura?',sim:'Refazer',nao:'Voltar',m:'A assinatura atual será apagada e você assina de novo.'}).then(ok=>{if(!ok)return;const f=abEnsure();if(f.fe)delete f.fe['ass'+tipo];abSet(abPath()+'/fe/ass'+tipo,null);lsS('rofe_abast',ABAST);abTela();assAbrir(tipo)})}
+/* cartão da assinatura na etapa Fechamento */
+function assCard(tipo,dis){const e=((abCur()||{}).fe)||{},a=e['ass'+tipo],ob=tipo==='F';
+ return`<div class="assc${a?' ok':''}"><div class="assh"><b>${ob?'Frentista':'Responsável do transporte'}</b>${ob?'<span class="abtag baixo">OBRIGATÓRIA</span>':'<span class="abtag rp">OPCIONAL</span>'}</div>
+ ${a?`<div class="assimg"><img src="${a.img}" alt="Assinatura de ${esc(a.nome||'')}"></div><small>✅ Assinado por <b>${esc(a.nome||'')}</b> às <b>${esc(a.h||'')}</b>${a.dia&&a.dia!==AB.dia?' de '+abDBR(a.dia):''}</small>${dis?'':`<button type="button" class="ablink" onclick="assApaga('${tipo}')">Refazer assinatura</button>`}`
+ :dis?'<small>Sem assinatura.</small>':`<button type="button" class="abbtn1 ${ob?'':'sec'}" onclick="assAbrir('${tipo}')">✍️ Assinar</button>`}</div>`}
+/* prepara as imagens das assinaturas antes de montar a folha em PDF/JPG */
+function abSigPre(fil,dia){const f=abF(fil,dia),e=(f&&f.fe)||{};return Promise.all([e.assF,e.assR].filter(x=>x&&x.img).map(x=>new Promise(r=>{let im=_sigC[x.img];if(!im){im=new Image();_sigC[x.img]=im}if(im.complete&&im.naturalWidth)return r();im.onload=im.onerror=()=>r();if(!im.src)im.src=x.img;setTimeout(r,1500)})))}
+/* desenha a assinatura na folha com a linha da assinatura em cima da linha da folha */
+function abSigDraw(g,a,x,lineY,maxW,maxH){if(!a||!a.img)return false;const im=_sigC[a.img];if(!im||!im.naturalWidth)return false;
+ let h=maxH,w=h*(a.ar||im.naturalWidth/im.naturalHeight);if(w>maxW){w=maxW;h=w/(a.ar||1)}const top=lineY-(a.bl!=null?a.bl:.8)*h;g.drawImage(im,x-w/2,top,w,h);return true}
 let _abIr=null;/* tela do Abastecimentos a abrir direto (ex.: liberações, pelo aviso da tela inicial) */
 /* ===== ABASTECIMENTOS — bloqueio de KM e liberação pelo ADM ===== */
 /* bloqueia KM menor que o último registrado ou salto maior que 1.500 km por dia desde o último registro (mínimo 3.000 km).
@@ -2722,15 +2791,21 @@ function abDrawer(){const d=document.getElementById('abdr');if(!d)return;const f
  d.innerHTML=`<div class="abdrbk" onclick="abMenu(0)"></div><div class="abdrp" role="navigation" aria-label="Menu de Abastecimentos">
  <div class="abdrh"><div class="abdrav">${u?avatar(PESSOAL,u.email,44):''}</div><div><b>${esc(nomeC()||'')}</b><small>${CONTA&&CATS[CONTA.cat]?esc(CATS[CONTA.cat].n):isAdm()?'Administrador':''}</small></div><button type="button" class="abdrx" onclick="abMenu(0)" aria-label="Fechar menu">✕</button></div>
  ${abTodas()&&fils.length>1?`<label class="abdrf"><span>📍 Filial</span><select onchange="AB.fil=this.value;abMenu(0);abTela()">${AB.v!=='folha'?`<option value="*"${AB.fil==='*'?' selected':''}>Todas as filiais</option>`:''}${fils.map(x=>`<option value="${esc(x)}"${x===AB.fil?' selected':''}>${esc(cidT(x))}</option>`).join('')}</select></label>`:`<div class="abdrf"><span>📍 Filial</span><b>${cidH(AB.fil)}</b></div>`}
- <div class="abdrm">${ABM.filter(([k])=>k!=='pl'||isAdm()).map(([k,ic,t])=>`<button type="button" class="abdi${AB.v===k?' on':''}" onclick="abIrV('${k}')"${AB.v===k?' aria-current="page"':''}><span aria-hidden="true">${ic}</span>${fl(k)||t}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`).join('')}</div>
- <div class="abdrb"><button type="button" class="abdi" onclick="abMenu(0);fsAbrir()"><span aria-hidden="true">🔠</span>Tamanho da letra</button>${appInst()?'':`<button type="button" class="abdi" onclick="abMenu(0);instalarApp()"><span aria-hidden="true">📲</span>Instalar aplicativo</button>`}<button type="button" class="abdi" onclick="abMenu(0);abSair()"><span aria-hidden="true">🚪</span>Sair do sistema</button></div></div>`}
+ <div class="abdrm">${abGrupos().map(([gid,gic,gt,L])=>{const ab=abGrpAberto(gid,L);return`<div class="abgr${ab?' on':''}"><button type="button" class="abgrh" aria-expanded="${ab}" onclick="abGrp('${gid}')"><span aria-hidden="true">${gic}</span>${gt}${L.some(k=>k==='lib')&&nl?`<i class="abnb">${nl}</i>`:''}<i class="abgra" aria-hidden="true">›</i></button><div class="abgrl"${ab?'':' hidden'}>${L.map(k=>{const it=AB_IT[k];if(!it)return'';const vw=ABM.some(m=>m[0]===k),on=vw&&AB.v===k;
+  return`<button type="button" class="abdi${on?' on':''}" onclick="${vw?`abIrV('${k}')`:`abMenu(0);${it[2]}`}"${on?' aria-current="page"':''}><span aria-hidden="true">${it[0]}</span>${(vw&&fl(k))||it[1]}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`}).join('')}</div></div>`}).join('')}</div>
+ <div class="abdrb"><button type="button" class="abdi" onclick="abMenu(0);abSair()"><span aria-hidden="true">🚪</span>Sair do sistema</button></div></div>`}
+/* submenus por categoria (abrem e fecham; o aparelho lembra a escolha) */
+const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
+function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['lib','pl']:['lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs'].concat(appInst()?[]:['app'])]]}
+function abGrpAberto(g,L){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}return o[g]!=null?!!o[g]:g==='fol'||L.includes(AB.v)}
+function abGrp(g){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}const L=(abGrupos().find(x=>x[0]===g)||[])[3]||[];o[g]=!abGrpAberto(g,L);try{localStorage.setItem('rofe_abgrp',JSON.stringify(o))}catch(e){}abDrawer();setTimeout(()=>{const b=document.querySelector('#abdr .abgr button[onclick="abGrp(\''+g+'\')"]');if(b)b.focus()},20)}
 function abIrV(v){AB.v=v;if(v==='folha'){AB.dia=abHoje();if(AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f?abEtapaSug(f):1}abMenu(0);abTela();abTopo()}
 function abAbrir(dia,fil){AB.v='folha';AB.dia=dia||abHoje();if(fil)AB.fil=fil;else if(!AB.fil||AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f&&!abLivre(f)?AB_ST.length:f?abEtapaSug(f):1;abMenu(0);abTela();abTopo()}
 function abHomeIr(){abIrV('ini')}
 function abVoltar(){const d=document.getElementById('abdr');if(dlg.open&&_abDlg){dlg.close();return}if(d&&d.classList.contains('on')){abMenu(0);return}if(AB.v!=='ini')abIrV('ini');else abSair()}
 function abEtapa(n){AB.st=Math.max(1,Math.min(AB_ST.length,n));abTela();abTopo()}
 /* etapas completas e a próxima sugerida */
-function abOk(f){const c=f.cab||{},r=f.rec||{},e=f.fe||{},k=abCalc(f);return[c.bi!=null&&c.m1!=null,k.n>0,r.no===true||!!(r.on&&r.nf&&r.al!=null&&r.dl!=null),f.st==='fechada'||e.bf!=null&&c.m2!=null]}
+function abOk(f){const c=f.cab||{},r=f.rec||{},e=f.fe||{},k=abCalc(f);return[c.bi!=null&&c.m1!=null,k.n>0,r.no===true||!!(r.on&&r.nf&&r.al!=null&&r.dl!=null),f.st==='fechada'||e.bf!=null&&c.m2!=null&&!!e.assF]}
 function abEtapaSug(f){const o=abOk(f);if(!o[0])return 1;return 2}
 function abIniciar(){if(!P('ab_lancar'))return;if(abTarde()){alert('Depois das '+AB_FECHA+':00 a folha do dia é encerrada automaticamente.\nA folha de hoje não pode mais ser iniciada.');return}
  AB.dia=abHoje();if(AB.fil==='*')AB.fil=abFilIni();const nf=abEnsure();if(!(nf.cab&&nf.cab.hi))abCampo('cab','hi',abAgora());lsS('rofe_abast',ABAST);AB.v='folha';AB.st=1;abTela();abTopo();toast('FOLHA DE HOJE INICIADA!')}
@@ -2814,6 +2889,7 @@ function abVFolha(){const hj=abHoje(),f=abCur(),NS=AB_ST.length;
   <section class="abgrp"><h4><span aria-hidden="true">📊</span>Conferência do tanque</h4><p class="abmut">Abertura + recebido − abastecimentos, comparado com a régua do fechamento.</p><div class="abcalc abdif" data-ab="est"></div></section>
   <div class="abfd"><label for="ab_fe_obs">Observação do dia</label><textarea id="ab_fe_obs" data-s="fe" data-k="obs" data-t="txt" rows="2" placeholder="Ex.: Bomba travou às 14h. Diesel acabou às 16h."${dis?' disabled':''}>${esc(e.obs||'')}</textarea></div>
   <div class="abfg">${abInp('fe','fr','Frentista','txt',nomeC()||'',dis)}${abInp('fe','resp','Responsável do transporte','txt','',dis)}</div>
+  <section class="abgrp"><h4><span aria-hidden="true">✍️</span>Assinaturas</h4><p class="abmut">A assinatura do frentista é obrigatória para fechar a folha. Ao tocar em Assinar, a tela fica deitada para assinar com o dedo.</p><div class="assg">${assCard('F',dis)}${assCard('R',dis)}</div></section>
   ${!fech?`<div class="abchkl">${AB_ST.slice(0,NS-1).map(([t],i)=>`<span class="${ok[i]?'ok':'pd'}">${ok[i]?'✓':'!'} ${t}</span>`).join('')}</div>`:''}`;
  const seg=`<div class="abprog" role="navigation" aria-label="Etapas da folha"><div class="abprogt"><span>Etapa ${st} de ${NS}</span><b>${AB_ST[st-1][0]}</b></div><div class="abseg">${AB_ST.map(([t],i)=>`<button type="button" class="${i+1===st?'on':''}${ok[i]?' ok':''}" onclick="abEtapa(${i+1})" aria-label="Etapa ${i+1}: ${t}${ok[i]?' (completa)':''}"${i+1===st?' aria-current="step"':''}><i></i><small>${t}</small></button>`).join('')}</div></div>`;
  const bot=`<div class="abbot">${st>1?`<button type="button" class="abbtn2" onclick="abEtapa(${st-1})">‹ Voltar</button>`:'<span></span>'}${st<NS?`<button type="button" class="abbtn1" onclick="abEtapa(${st+1})">Próximo ›</button>`:!fech&&pode?`<button type="button" class="abbtn1 ok" onclick="abFechar()">🔒 Fechar folha</button>`:`<button type="button" class="abbtn1" onclick="abVer(AB.fil,AB.dia)">👁️ Ver folha</button>`}</div>`;
@@ -2877,6 +2953,7 @@ function abVAjuda(){return`<header class="abph"><h1>Como usar</h1><p>A folha de 
  <li><b>Abastecimentos:</b> toque em <b>＋ Lançar abastecimento</b> a cada caminhão: placa, KM, litros e motorista. A hora é automática.</li>
  <li><b>Repetidos:</b> se a placa já tiver um abastecimento com o mesmo KM ou horário, o sistema avisa para não lançar duplicado.</li>
  <li><b>Recebimento:</b> se chegou diesel, toque em <b>Sim</b> e preencha a nota fiscal, o fornecedor, a medida e os litros inicial e final. O sistema calcula a diferença.</li>
+ <li><b>Assinatura:</b> no fechamento, toque em <b>✍️ Assinar</b>. A tela fica deitada: assine com o dedo sobre a linha e toque em <b>Confirmar</b>. A assinatura do frentista é obrigatória e sai na folha com o horário.</li>
  <li><b>Fechamento:</b> no fim do dia, anote a bomba final, a 2ª medição e o saldo do tanque e toque em <b>🔒 Fechar folha</b>. Depois baixe em PDF ou JPG.</li>
  <li><b>Chegou caminhão depois de fechar?</b> Pode lançar normalmente até as ${AB_FECHA}:00. Às ${AB_FECHA}:00 a folha é encerrada sozinha, mesmo que ninguém tenha fechado.</li>
  <li><b>Não teve abastecimento?</b> Use <b>⛔ Hoje não teve abastecimento</b> e escreva o motivo (ex.: sem diesel).</li>
@@ -2957,6 +3034,7 @@ function abDel(id){const f=abCur(),x=f&&f.it&&f.it[id];if(!x||!abPode())return;
  simNao({ic:'🗑️',tipo:'alerta',t:'Apagar abastecimento',sim:'Apagar',nao:'Não',m:`Apagar o abastecimento da placa <b class="snx">${esc(x.p)}</b> às <b>${esc(x.h||'')}</b> (${abL(x.l)} L)?`}).then(ok=>{if(!ok)return;delete f.it[id];abSet(abPath()+'/it/'+id,null);lsS('rofe_abast',ABAST);abTela();toast('ABASTECIMENTO APAGADO')})}
 /* ---------- fechar / reabrir / apagar folha ---------- */
 function abFechar(){if(!abPode())return;const f=abEnsure(),c=f.cab||{},e=f.fe||{},k=abCalc(f),falta=[];
+ if(!e.assF){simNao({ic:'✍️',t:'Falta a assinatura do frentista',sim:'Assinar agora',nao:'Voltar',foco:'sim',m:'A <b>assinatura do frentista é obrigatória</b> para fechar a folha. Toque em <b>Assinar agora</b>, vire o celular deitado e assine com o dedo sobre a linha.'}).then(ok=>{if(ok)assAbrir('F')});return}
  if(c.bi==null)falta.push('Leitura inicial da bomba');if(c.m1==null)falta.push('1ª medição da régua');if(e.bf==null)falta.push('Leitura final da bomba');if(c.m2==null)falta.push('2ª medição da régua');if(!e.resp)falta.push('Responsável do transporte');if(!k.n)falta.push('Nenhum abastecimento lançado');
  simNao({ic:'🔒',t:'Fechar a folha do dia?',sim:'Fechar folha',nao:'Voltar',m:`Folha de <b class="snx">${abDBR(AB.dia)}</b> · ${esc(cidT(AB.fil))}<br><b>${k.n}</b> abastecimento(s) · total de saída <b>${abL(k.tot)} L</b>.${falta.length?`<p class="snl">⚠ Ainda falta: ${falta.map(esc).join(', ')}.</p>`:''}<p>Mesmo fechada, você ainda pode lançar abastecimentos até as ${AB_FECHA}:00. Às ${AB_FECHA}:00 a folha é encerrada.</p>`}).then(ok=>{if(!ok)return;
   if(!e.fr&&nomeC()){f.fe=f.fe||{};f.fe.fr=nomeC();abSet(abPath()+'/fe/fr',f.fe.fr)}
@@ -2966,7 +3044,7 @@ function abApagaFolha(){const f=abCur();if(!f)return;simNao({ic:'🗑️',tipo:'
 
 /* ---------- folha para baixar (desenhada igual à folha de papel) ---------- */
 function abCanvas(fil,dia){const f=abF(fil,dia);if(!f)return null;const it=abItens(f),c=f.cab||{},r=f.rec||{},e=f.fe||{},k=abCalc(f);
- const W=1240,M=50,X0=M,X1=W-M,LW=X1-X0,RH=46,nR=Math.max(it.length,16),H0=Math.round(150+4*58+30+48+nR*RH+RH+30+(r.on?6*56:56)+30+48+86+130+200);
+ const W=1240,M=50,X0=M,X1=W-M,LW=X1-X0,RH=46,nR=Math.max(it.length,16),H0=Math.round(150+4*58+30+48+nR*RH+RH+30+(r.on?6*56:56)+30+48+86+150+200);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H0;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H0);g.strokeStyle='#111';g.fillStyle='#111';g.lineWidth=2;g.textBaseline='middle';
  const F=(sz,b)=>g.font=(b?'700 ':'400 ')+sz+'px Arial, Helvetica, sans-serif';
  const box=(x,y,w,h)=>g.strokeRect(x+.5,y+.5,w,h);
@@ -2994,8 +3072,10 @@ function abCanvas(fil,dia){const f=abF(fil,dia);if(!f)return null;const it=abIte
  else{box(X0,y,LW,rh);tx('Sem descarga de diesel neste dia.',X0+14,y+rh/2,{s:19,c:'#555'});y+=rh}
  y+=30;g.fillStyle='#eef1f6';g.fillRect(X0,y,LW,44);box(X0,y,LW,44);tx('FECHAMENTO DO DIA',W/2,y+22,{s:17,b:1,a:'center'});y+=44;
  lab('OBS',X0,y,L1,86);box(X0+L1,y,LW-L1,86);{F(19);g.textAlign='left';g.fillStyle='#0b2a6b';const ws=String(e.obs||'').split(/\s+/);let ln='',yy=y+26;for(const w2 of ws){if(g.measureText(ln+' '+w2).width>LW-L1-30){g.fillText(ln,X0+L1+12,yy);ln=w2;yy+=28;if(yy>y+80)break}else ln=ln?ln+' '+w2:w2}if(yy<=y+80)g.fillText(ln,X0+L1+12,yy)}y+=86;
- const sw=LW/3,sh=130;[['ASS. FRENTISTA',e.fr||''],['ASS. RESPONSÁVEL TRANSPORTE',e.resp||''],['TOTAL DE SAÍDA EM LITROS','']].forEach((a,i)=>{const x=X0+i*sw;box(x,y,sw,sh);tx(a[0],x+12,y+22,{s:15,b:1,c:'#333',mw:sw-20});
-  if(i<2){g.beginPath();g.moveTo(x+24,y+sh-30);g.lineTo(x+sw-24,y+sh-30);g.lineWidth=1;g.stroke();g.lineWidth=2;tx(a[1],x+sw/2,y+sh-52,{s:24,a:'center',c:'#0b2a6b',mw:sw-40})}else tx(abL(k.tot),x+sw/2,y+sh/2+14,{s:42,b:1,a:'center',c:'#0b2a6b'})});y+=sh+26;
+ const sw=LW/3,sh=150;[['ASS. FRENTISTA',e.fr||'',e.assF],['ASS. RESPONSÁVEL TRANSPORTE',e.resp||'',e.assR],['TOTAL DE SAÍDA EM LITROS','']].forEach((a,i)=>{const x=X0+i*sw;box(x,y,sw,sh);tx(a[0],x+12,y+22,{s:15,b:1,c:'#333',mw:sw-20});
+  if(i<2){const ly=y+sh-40;g.beginPath();g.moveTo(x+24,ly);g.lineTo(x+sw-24,ly);g.lineWidth=1;g.stroke();g.lineWidth=2;
+   if(abSigDraw(g,a[2],x+sw/2,ly,sw-48,86)){tx(String(a[2].nome||a[1]).toUpperCase()+' · assinado às '+(a[2].h||''),x+sw/2,ly+20,{s:14,a:'center',c:'#333',mw:sw-30})}
+   else{tx(a[1],x+sw/2,ly-22,{s:24,a:'center',c:'#0b2a6b',mw:sw-40});if(i===0)tx('SEM ASSINATURA',x+sw/2,ly+20,{s:13,a:'center',c:'#b00020'})}}else tx(abL(k.tot),x+sw/2,y+sh/2+14,{s:42,b:1,a:'center',c:'#0b2a6b'})});y+=sh+26;
  tx(k.bomba!=null?`Marcador: final − inicial = ${abL(k.bomba)} L · abastecimentos lançados = ${abL(k.tot)} L · diferença ${k.conf>0?'+':''}${abL(k.conf)} L`:k.vira?'Marcador: leitura final menor que a inicial (conferir).':'Marcador: leitura inicial ou final não informada.',X0,y,{s:16,c:'#333'});y+=26;
  if(k.est!=null){tx(`Tanque (régua TRN): abertura ${abLi(k.v1)}${k.rec?' + recebido '+abLi(k.rec):''} − abastecimentos ${abL(k.tot)} L = ${abLi(k.esp)} · fechamento ${abLi(k.v2)} · ${k.est>=0?'sobra':'falta'} ${abLi(Math.abs(k.est))}`,X0,y,{s:16,c:'#333'});y+=26}
  tx((f.st==='fechada'&&f.fch?`Folha fechada por ${f.fch.u||''} em ${new Date(f.fch.em).toLocaleString('pt-BR')}`:'FOLHA AINDA ABERTA (RASCUNHO)')+` · Gerado pelo ROFE - Gestão de Frota em ${new Date().toLocaleString('pt-BR')}`,X0,y,{s:15,c:f.st==='fechada'?'#555':'#b00020',b:f.st!=='fechada'});
@@ -3009,11 +3089,13 @@ function abPdf(jpg,wp,hp){const W=595.28,H=W*hp/wp,enc=new TextEncoder(),parts=[
  const xr=len;let t='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';add(t+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`);
  return new Blob(parts,{type:'application/pdf'})}
 const abNome=(fil,dia,ext)=>`Folha_Abastecimento_${String(canon(fil)).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_')}_${abDBR(dia).replace(/\//g,'-')}.${ext}`;
-function abBaixar(fil,dia,tp){const cv=abCanvas(fil,dia);if(!cv){alert('Esta folha ainda não tem informações.');return}
+function abBaixar(fil,dia,tp){abSigPre(fil,dia).then(()=>_abBaixar(fil,dia,tp))}
+function _abBaixar(fil,dia,tp){const cv=abCanvas(fil,dia);if(!cv){alert('Esta folha ainda não tem informações.');return}
  cv.toBlob(async b=>{if(!b){alert('Não foi possível gerar a folha.');return}
   if(tp==='jpg'){dl(b,abNome(fil,dia,'jpg'));toast('FOLHA BAIXADA EM JPG!');return}
   const u=new Uint8Array(await b.arrayBuffer());dl(abPdf(u,cv.width,cv.height),abNome(fil,dia,'pdf'));toast('FOLHA BAIXADA EM PDF!')},'image/jpeg',0.92)}
-function abVer(fil,dia){const cv=abCanvas(fil,dia);if(!cv){alert('Esta folha ainda não tem informações.');return}_abDlg=1;
+function abVer(fil,dia){abSigPre(fil,dia).then(()=>_abVer(fil,dia))}
+function _abVer(fil,dia){const cv=abCanvas(fil,dia);if(!cv){alert('Esta folha ainda não tem informações.');return}_abDlg=1;
  $('#fm').innerHTML=`<h3>👁️ Folha de ${abDBR(dia)}</h3><p>${cidH(fil)}</p><div class="fd w abprev"><img alt="Folha de abastecimento de ${abDBR(dia)}" src="${cv.toDataURL('image/jpeg',0.85)}"></div>
  <div class="fa fd w"><button type="button" class="p" onclick="abBaixar('${esc(fil)}','${dia}','pdf')">⬇ Baixar PDF</button><button type="button" class="p" onclick="abBaixar('${esc(fil)}','${dia}','jpg')">⬇ Baixar JPG</button><button type="button" onclick="dlg.close()">Fechar</button></div>`;
  dlg.showModal();dlg.scrollTop=0}
@@ -3119,6 +3201,7 @@ let _hgOn=0,_hgL=0,_sai=0;
 function hgArma(){try{if(vis('lg')||!fbUser())return;const n=(history.state&&history.state.rofeG)||0;for(let i=n+1;i<=2;i++)history.pushState({rofeG:i},'');_hgL=2;_hgOn=1}catch(e){}}
 const vis=i=>{const e=document.getElementById(i);return!!e&&!e.hidden&&getComputedStyle(e).display!=='none'};
 function voltarApp(){
+ if(typeof _sig!=='undefined'&&_sig){assFecha();return}
  const ds=[...document.querySelectorAll('dialog[open]')];
  if(ds.length){const d=ds[ds.length-1],n=d.querySelector('#snN');if(n)n.click();else d.close();return}
  if(vis('lg'))return'lg';
