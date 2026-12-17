@@ -311,6 +311,7 @@ dialog.fsd{border:0;border-radius:22px;padding:0;width:min(460px,calc(100% - 24p
 .fsfa{display:flex}.fsok{flex:1;min-height:50px;border-radius:14px;border:0;background:#1d4ed8!important;color:#fff!important;font-weight:800;font-size:16px;cursor:pointer}
 .appdg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:left;font-size:14px}.appdg li.no{color:#b91c1c;font-weight:700}.appdgm{margin:8px 0 0;font-size:14px;text-align:left}.appdgm.ok{color:#15803d;font-weight:700}
 /* ===== Abastecimentos (estilo app) ===== */
+.abrelb{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.abcpk{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--ln);padding-top:10px}.abcpk h4{margin:0;font-size:15px}.abcpk .abkpis{grid-template-columns:repeat(3,minmax(0,1fr))}.abkpi.tot b{color:#1d4ed8}.abcpk .abkpi b{font-size:18px;overflow-wrap:anywhere}.rmfil{display:flex;flex-direction:column;gap:2px}.rmfil b{font-size:17px}
 .abgr{display:flex;flex-direction:column}.abgrh{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;background:none!important;border:0!important;box-shadow:none!important;font:inherit;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)!important;cursor:pointer;width:100%;text-align:left}
 .abgrh>span{font-size:18px;width:26px;text-align:center}.abgra{font-style:normal;margin-left:auto;font-size:20px;transition:transform .2s}.abgr.on .abgra{transform:rotate(90deg)}.abgrh .abnb{margin-left:auto}.abgrh .abnb+.abgra{margin-left:6px}
 .abgrl{display:flex;flex-direction:column;gap:2px;padding:0 0 6px 10px;margin-left:12px;border-left:2px solid var(--ln)}.abgrl[hidden]{display:none}.abgrl .abdi{min-height:48px}
@@ -1978,7 +1979,8 @@ pn(){const N={todos:'Todos os pneus',estoque:'Estoque',frota:'Rodando (montados 
  return`<h2>${N[flt]}</h2><p class="sub">${{estoque:'Pneus guardados, prontos para instalar.',frota:'Pneus que estão montados nos caminhões agora, em uso. O Mapa mostra caminhão por caminhão; aqui ficam todos juntos para filtrar e ordenar, por exemplo pelo menor sulco ou por quem está sem inspeção.',recapagem:'Pneus que estão na recapadora.',descartado:'Pneus que saíram de uso, com o laudo.'}[flt]||''} ${l.length} de ${cnt} pneu(s).</p>`+(kp?`<div class="kp">${kp.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:'')+por+`<div class="tb">${srch()}${sel('dim','Todas as dimensões',u(b.map(t=>t.dim)))}${sel('mar','Todas as marcas',u(b.map(t=>t.marca)))}${flt==='frota'?sel('cid','Todas as filiais',u(b.map(cd))):''}<select aria-label="Ordenar" onchange="pf.o=this.value;draw()">${[['id','Ordem: fogo'],['sulco','Menor sulco'],['km','Mais km rodados'],['vida','Maior vida'],...(flt==='recapagem'?[['dias','Mais dias na recapagem']]:[])].map(o=>`<option value="${o[0]}"${o[0]===pf.o?' selected':''}>${o[1]}</option>`).join('')}</select><label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" style="width:auto" ${pf.al?'checked':''} onchange="pf.al=this.checked;draw()">Só com alerta</label>${(P('pn_cadastrar')?bt('＋ Novo pneu','np()','p'):'')+(P('pn_relatorios')?`<details class="dd"><summary>⬇️ Exportar</summary><div>${bt('🖨️ Imprimir / PDF','prPdf()')}${bt('📄 Planilha (CSV)','csvF()')}${bt('🖼️ Imagem','prImg()')}</div></details>`:'')+(flt==='todos'&&P('pn_excluir')?`<details class="dd"><summary>⋯</summary><div>${bt('🧹 Apagar todos os pneus cadastrados','zerar()','d')}</div></details>`:'')}</div>`+tbl(['Pneu','Dimensão / DOT','Vida','Local',...(xh?[xh]:[]),'Situação',''],l.map(t=>[nm(t),esc(t.dim)+' · '+esc(t.dot),t.vida,t.status==='frota'?esc(t.veiculo)+' · '+esc(t.pos)+(cd(t)?' · '+esc(cd(t)):''):t.status==='descartado'?esc(t.laudo):t.status==='recapagem'?'recapagem'+antesH(t):t.status,...(xh?[xc(t)]:[]),t.status==='descartado'?'':tags(t),`<div class="ra">${act1(t)}</div>`]),'Nenhum pneu encontrado. Use “Novo pneu” para cadastrar ou limpe os filtros.')},
 cpk(){return V_.gra().replace('<h2>Gráficos</h2>','<h2>Custos e CPK</h2>').replace('Visão geral da frota. Os gráficos se atualizam com os dados cadastrados.','Quanto a frota gasta com pneus e quanto custa cada km rodado.')+V_.cpk2()},
 cpk2(){const g={};S.tires.forEach(t=>{const k=t.marca;g[k]=g[k]||[0,0,0];g[k][0]++;g[k][1]+=+t.custo||0;g[k][2]+=rod(t)});
- return`<h3>CPK por marca</h3><p class="sub">Custo por km rodado (compra, recapagem e consertos).</p>`+tbl(['Marca','Pneus','Custo','KM','CPK'],Object.entries(g).map(([k,x])=>[esc(k),x[0],brl(x[1]),x[2].toLocaleString('pt-BR'),x[2]?brl(x[1]/x[2]):'—']),'Cadastre pneus para ver o CPK.')+`<h3>CPK por pneu</h3>`+tbl(['Pneu','Situação','Custo','KM','CPK'],S.tires.map(t=>{const k=rod(t);return[nm(t),t.status,brl(t.custo),k.toLocaleString('pt-BR'),k?brl((+t.custo||0)/k):'—']}),'Sem pneus.')},
+ const ab=P('sis_abast'),CV=S.veic.map(v=>{const pn=cpkPneusV(v.placa),dz=ab?cpkDieselV(v.placa):null;return{v,pn,dz,tot:pn.rpk!=null||dz?(pn.rpk||0)+(dz?dz.rpk:0):null}}).filter(x=>x.pn.n).sort((a,b)=>(b.tot||0)-(a.tot||0));
+ return`<h3>Custo por km de cada caminhão</h3><p class="sub">Pneus: soma do CPK dos pneus instalados no caminhão. O KM do caminhão é atualizado sozinho pelos abastecimentos${ab?'; o diesel vem do sistema de Abastecimentos (últimos 90 dias)':''}.</p>`+tbl(['Caminhão','Pneus','Pneus/km',...(ab?['Diesel/km','Total/km']:[]),'KM atual'],CV.map(x=>[`<b>${esc(x.v.placa)}</b> · ${esc(x.v.modelo||'')}`,x.pn.ok+'/'+x.pn.n,x.pn.rpk!=null?brl2(x.pn.rpk):'—',...(ab?[x.dz?brl2(x.dz.rpk):'—',x.tot!=null?`<b>${brl2(x.tot)}</b>`:'—']:[]),(+x.v.km||0).toLocaleString('pt-BR')]),'Instale pneus nos caminhões para ver o custo por km.')+`<h3>CPK por marca</h3><p class="sub">Custo por km rodado (compra, recapagem e consertos).</p>`+tbl(['Marca','Pneus','Custo','KM','CPK'],Object.entries(g).map(([k,x])=>[esc(k),x[0],brl(x[1]),x[2].toLocaleString('pt-BR'),x[2]?brl(x[1]/x[2]):'—']),'Cadastre pneus para ver o CPK.')+`<h3>CPK por pneu</h3>`+tbl(['Pneu','Situação','Custo','KM','CPK'],S.tires.map(t=>{const k=rod(t);return[nm(t),t.status,brl(t.custo),k.toLocaleString('pt-BR'),k?brl((+t.custo||0)/k):'—']}),'Sem pneus.')},
 ocu(){const cs=[...new Set([...CID,...S.veic.map(v=>v.cid).filter(Boolean)])],
  all=S.veic.map(v=>{const P=PL(v.tipo),oc=new Set(S.tires.filter(t=>t.veiculo===v.placa).map(t=>t.pos)),n=P.length,c=P.filter(p=>oc.has(p)).length;return{v,n,c,pct:n?c/n*100:0,f:P.filter(p=>!oc.has(p))}}),
  l=all.filter(x=>(ft==='todos'||x.v.tipo===ft)&&(fc==='todos'||x.v.cid===fc)&&(x.v.placa+x.v.modelo+(x.v.cid||'')).toLowerCase().includes(q.toLowerCase())),
@@ -2532,7 +2534,7 @@ function abKmUlt(){const M={},put=(p,km,t,o)=>{if(!p||!(+km>0))return;const m=M[
 function abKmAtual(p){const v=V(p),m=abKmUlt()[p],k=v?+v.km||0:0;return m&&m.km>k?{km:m.km,o:m.o,t:m.t}:{km:k||null,o:'cadastro'}}
 let _kmSyncT=0;
 function abKmSync(){if(!_ini||!_abOk||!P('sis_pneus')||!P('sis_abast'))return 0;const M=abKmUlt();let n=0;
- (S.veic||[]).forEach(v=>{const m=M[v.placa];if(!m)return;const k=+v.km||0;if(m.km>k&&(k<=0||m.km-k<30000)){v.km=m.km;n++;try{log('KM',v.placa+' → '+m.km.toLocaleString('pt-BR')+' (pelo '+m.o+' em Abastecimentos)')}catch(e){}}});
+ (S.veic||[]).forEach(v=>{const m=M[v.placa];if(!m)return;const k=+v.km||0;if(m.km>k&&(k<=0||m.km-k<30000)){if(k<=0)(S.tires||[]).forEach(t=>{if(t.status==='frota'&&t.veiculo===v.placa){if(!(+t.kmIn>0))t.kmIn=m.km;if(t.kmP!=null&&!(+t.kmP>0))t.kmP=m.km}});v.km=m.km;n++;try{log('KM',v.placa+' → '+m.km.toLocaleString('pt-BR')+' (pelo '+m.o+' em Abastecimentos)')}catch(e){}}});
  if(n){sv();try{if(!document.getElementById('in').classList.contains('off')||document.getElementById('abw').hidden)draw()}catch(e){}}return n}
 function abKmSyncL(){clearTimeout(_kmSyncT);_kmSyncT=setTimeout(()=>{try{abKmSync()}catch(e){}},400)}
 function abKmEd(p){if(!P('ab_lancar')&&!P('sis_pneus')){alert('Você não tem acesso para informar KM.');return}p=p||AB.pp;if(!p)return;_abDlg=1;const a=abKmAtual(p);
@@ -2689,6 +2691,92 @@ function abSigPre(fil,dia){const f=abF(fil,dia),e=(f&&f.fe)||{};return Promise.a
 /* desenha a assinatura na folha com a linha da assinatura em cima da linha da folha */
 function abSigDraw(g,a,x,lineY,maxW,maxH){if(!a||!a.img)return false;const im=_sigC[a.img];if(!im||!im.naturalWidth)return false;
  let h=maxH,w=h*(a.ar||im.naturalWidth/im.naturalHeight);if(w>maxW){w=maxW;h=w/(a.ar||1)}const top=lineY-(a.bl!=null?a.bl:.8)*h;g.drawImage(im,x-w/2,top,w,h);return true}
+/* ===== PDF com várias páginas (cada página é uma imagem JPEG A4) ===== */
+function abPdfN(pgs){const enc=new TextEncoder(),parts=[],off=[];let len=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ const obj=(n,s)=>{off[n]=len;add(n+' 0 obj\n'+s+'\nendobj\n')};add('%PDF-1.4\n');const N=pgs.length,kid=i=>3+i*3;
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Kids [${pgs.map((_,i)=>kid(i)+' 0 R').join(' ')}] /Count ${N} >>`);
+ pgs.forEach((p,i)=>{const W=595.28,H=W*p.h/p.w,n=kid(i);
+  obj(n,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /XObject << /Im0 ${n+1} 0 R >> >> /Contents ${n+2} 0 R >>`);
+  off[n+1]=len;add(`${n+1} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);add(p.jpg);add('\nendstream\nendobj\n');
+  const ct=`q ${W.toFixed(2)} 0 0 ${H.toFixed(2)} 0 0 cm /Im0 Do Q`;obj(n+2,`<< /Length ${ct.length} >>\nstream\n${ct}\nendstream`)});
+ const tot=3+N*3,xr=len;let t='xref\n0 '+tot+'\n0000000000 65535 f \n';for(let i=1;i<tot;i++)t+=String(off[i]).padStart(10,'0')+' 00000 n \n';add(t+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`);
+ return new Blob(parts,{type:'application/pdf'})}
+
+/* ===== PNEUS × ABASTECIMENTOS: custo por km de cada caminhão (pneus + diesel) ===== */
+/* pneus: soma do CPK (custo ÷ km rodado) dos pneus instalados no caminhão = quanto o caminhão gasta de pneu por km */
+function cpkPneusV(placa){const L=(S.tires||[]).filter(t=>t.status==='frota'&&t.veiculo===placa);let rs=0,n=0,sem=0;
+ L.forEach(t=>{const k=rod(t),c=+t.custo||0;if(k>0&&c>0){rs+=c/k;n++}else sem++});return{n:L.length,ok:n,sem,rpk:n?rs:null}}
+/* diesel: R$ por km do caminhão (preço de cada abastecimento ÷ km/L), pelos abastecimentos dos últimos 90 dias */
+function cpkDieselV(placa){if(typeof ABAST==='undefined'||!ABAST||!ABAST.folhas)return null;const I=abIntervalos().filter(x=>x.p===placa&&x.dia>=abDd(89));if(!I.length)return null;
+ const km=I.reduce((a,x)=>a+x.rod,0),rs=I.reduce((a,x)=>a+(+x.l||0)*abPr(x),0);return km?{rpk:rs/km,km,kml:I.reduce((a,x)=>a+(+x.l||0),0)?km/I.reduce((a,x)=>a+(+x.l||0),0):null}:null}
+const brl2=v=>v==null||!isFinite(v)?'—':'R$ '+(+v).toLocaleString('pt-BR',{minimumFractionDigits:3,maximumFractionDigits:3});
+
+/* ===== RELATÓRIO DO MÊS EM PDF (Abastecimentos) ===== */
+const AB_MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const abMesTx=m=>AB_MES[+m.slice(5,7)-1]+'/'+m.slice(0,4);
+function abMensalAbrir(){const FL=abDados(AB.fil),ms=[...new Set(FL.map(f=>f.dia.slice(0,7)).concat(abHoje().slice(0,7)))].sort().reverse();_abDlg=1;
+ $('#fm').innerHTML=`<h3>📄 Relatório do mês</h3><p>PDF com o resumo do mês: litros, custo, consumo e custo por km de cada caminhão (diesel + pneus), folhas do dia, recebimentos e alertas.</p>
+ <div class="fd w"><label for="rm_m">Mês</label><select id="rm_m">${ms.map(m=>`<option value="${m}">${abMesTx(m)}</option>`).join('')}</select></div>
+ <div class="fd w rmfil"><span class="ablab">Filial</span><b>${AB.fil==='*'?'Todas as filiais':esc(cidT(AB.fil))}</b><small class="abmut">Para trocar a filial, use o menu ☰.</small></div>
+ <div class="fd w" id="rm_msg" role="status"></div>
+ <div class="fa fd w"><button type="button" class="p" id="rm_ok">⬇ Baixar PDF</button><button type="button" onclick="dlg.close()">Cancelar</button></div>`;
+ $('#rm_ok').onclick=()=>{const m=$('#rm_m').value;$('#rm_ok').disabled=true;$('#rm_msg').textContent='Montando o relatório…';setTimeout(()=>{try{abMensalPdf(m,AB.fil);dlg.close()}catch(e){$('#rm_msg').textContent='Não foi possível gerar: '+e.message;$('#rm_ok').disabled=false}},40)};
+ dlg.showModal()}
+function abMensalDados(m,fil){const ini=m+'-01',fim=m+'-31',FL=abDados(fil).filter(f=>f.dia>=ini&&f.dia<=fim).sort((a,b)=>a.dia.localeCompare(b.dia)),IT=FL.flatMap(f=>abItens(f).map(x=>({...x,dia:f.dia,fil:f.fil}))),
+ IA=abIntervalos().filter(x=>x.dia>=ini&&x.dia<=fim&&(fil==='*'||canon(x.fil||'')===canon(fil))),PZ={};
+ IT.forEach(x=>{const z=PZ[x.p]=PZ[x.p]||{p:x.p,n:0,l:0,r:0,km:0,lk:0,rk:0};z.n++;z.l+=+x.l||0;z.r+=(+x.l||0)*abPr(x)});
+ IA.forEach(x=>{const z=PZ[x.p];if(z){z.km+=x.rod;z.lk+=+x.l||0;z.rk+=(+x.l||0)*abPr(x)}});
+ const cam=Object.values(PZ).map(z=>{const pn=cpkPneusV(z.p),dk=z.km?z.rk/z.km:null;return{...z,kml:z.lk?z.km/z.lk:null,dk,pk:pn.rpk,tk:dk!=null?dk+(pn.rpk||0):null,pi:abPlInfo(z.p)}}).sort((a,b)=>b.l-a.l);
+ const mot={};IT.forEach(x=>{const n=String(x.n||'—').trim().toUpperCase();const z=mot[n]=mot[n]||{n,q:0,l:0,r:0};z.q++;z.l+=+x.l||0;z.r+=(+x.l||0)*abPr(x)});
+ const km=cam.reduce((a,z)=>a+z.km,0),lk=cam.reduce((a,z)=>a+z.lk,0),rk=cam.reduce((a,z)=>a+z.rk,0);
+ const dias=FL.map(f=>{const k=abCalc(f);return{f,k}});
+ return{m,fil,FL,IT,cam,mot:Object.values(mot).sort((a,b)=>b.l-a.l),dias,tl:abSum(IT),rs:abCusto(IT),kml:lk?km/lk:null,rpk:km?rk/km:null,
+  rec:dias.filter(d=>d.f.rec&&d.f.rec.on),sd:FL.filter(f=>f.sd),al:abAlertas(ini,fil).filter(a=>a.dia<=fim).reverse()}}
+function abMensalPdf(m,fil){const D=abMensalDados(m,fil);if(!D.FL.length&&!D.IT.length){alert('Não há folhas neste mês.');return}
+ const W=1240,H=1754,M=60,LW=W-2*M,pgs=[];let g,y,cv;const BL='#0b2a6b',CZ='#eef1f6';
+ const F=(sz,b)=>g.font=(b?'700 ':'400 ')+sz+'px Arial, Helvetica, sans-serif';
+ const tx=(s,x,yy,o={})=>{F(o.s||20,o.b);g.fillStyle=o.c||'#111';g.textAlign=o.a||'left';g.textBaseline='middle';let t=String(s??'');if(o.mw)while(t.length>1&&g.measureText(t).width>o.mw)t=t.slice(0,-2)+'…';g.fillText(t,x,yy)};
+ const nova=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);pgs.push(cv);
+  g.fillStyle=BL;g.fillRect(0,0,W,8);tx('ROFE Distribuidora · Relatório mensal de abastecimento · '+abMesTx(m)+' · '+(fil==='*'?'Todas as filiais':cidT(fil)),M,40,{s:16,c:'#555'});y=80};
+ const precisa=h=>{if(y+h>H-80){nova();return true}return false};
+ const tit=t=>{precisa(80);y+=18;tx(t,M,y+16,{s:26,b:1,c:BL});g.fillStyle=BL;g.fillRect(M,y+38,LW,3);y+=56};
+ const tabela=(cols,rows,vazio)=>{const RH=40,hdr=()=>{g.fillStyle=CZ;g.fillRect(M,y,LW,RH);let x=M;cols.forEach(c=>{tx(c.t,c.a==='right'?x+c.w-10:x+10,y+RH/2,{s:15,b:1,c:'#333',a:c.a==='right'?'right':'left',mw:c.w-16});x+=c.w});y+=RH};
+  if(!rows.length){precisa(50);tx(vazio||'Sem registros no mês.',M+10,y+20,{s:17,c:'#666'});y+=50;return}
+  precisa(RH*2);hdr();rows.forEach((r,i)=>{if(precisa(RH))hdr();if(i%2){g.fillStyle='#f8fafc';g.fillRect(M,y,LW,RH)}let x=M;
+   cols.forEach((c,j)=>{const v=r[j],o=typeof v==='object'&&v?v:{t:v};tx(o.t,c.a==='right'?x+c.w-10:x+10,y+RH/2,{s:16,a:c.a==='right'?'right':'left',mw:c.w-16,c:o.c||'#111',b:o.b});x+=c.w});
+   g.strokeStyle='#e5e7eb';g.lineWidth=1;g.beginPath();g.moveTo(M,y+RH);g.lineTo(M+LW,y+RH);g.stroke();y+=RH})};
+ nova();
+ /* capa */
+ tx('RELATÓRIO MENSAL DE ABASTECIMENTO',W/2,y+30,{s:36,b:1,a:'center',c:BL});tx(abMesTx(m).toUpperCase()+' · '+(fil==='*'?'TODAS AS FILIAIS':cidT(fil).toUpperCase()),W/2,y+78,{s:24,a:'center',c:'#333'});y+=120;
+ const K=[['Litros abastecidos',abL(D.tl)+' L'],['Custo do diesel',abRS(D.rs)],['Abastecimentos',String(D.IT.length)],['Caminhões abastecidos',String(D.cam.length)],
+  ['Consumo médio',D.kml?abKml(D.kml)+' km/L':'—'],['Diesel por km',D.rpk?brl2(D.rpk):'—'],['Diesel recebido',abLi(D.rec.reduce((a,d)=>a+(d.k.rec||0),0))],['Dias sem abastecimento',String(D.sd.length)]];
+ const cw=LW/4,ch=110;K.forEach((k,i)=>{const x=M+(i%4)*cw,yy=y+Math.floor(i/4)*(ch+14);g.fillStyle=CZ;g.fillRect(x+6,yy,cw-12,ch);tx(k[0].toUpperCase(),x+20,yy+30,{s:14,b:1,c:'#555',mw:cw-40});tx(k[1],x+20,yy+74,{s:30,b:1,c:BL,mw:cw-40})});y+=2*(ch+14)+10;
+ /* gráfico por dia */
+ const nd=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),vd=[...Array(nd)].map((_,i)=>abSum(D.IT.filter(x=>+x.dia.slice(8)===i+1))),mx=Math.max(1,...vd);
+ tit('Litros por dia');const gh=200,bw=LW/nd;vd.forEach((v,i)=>{const h=v/mx*(gh-30);g.fillStyle='#2563eb';g.fillRect(M+i*bw+3,y+gh-h,bw-6,h);tx(String(i+1),M+i*bw+bw/2,y+gh+16,{s:12,a:'center',c:'#666'})});y+=gh+40;
+ /* conferência do mês */
+ const sm=D.dias.filter(d=>d.k.bomba!=null),est=D.dias.filter(d=>d.k.est!=null),ass=D.dias.filter(d=>d.f.fe&&d.f.fe.assF).length;
+ tit('Conferência do mês');[[`Saída pelo marcador da bomba (${sm.length} dia(s) com leitura inicial e final)`,abL(sm.reduce((a,d)=>a+d.k.bomba,0))+' L'],['Abastecimentos lançados nesses dias',abL(sm.reduce((a,d)=>a+d.k.tot,0))+' L'],
+  [`Sobra / falta no tanque pela régua TRN (${est.length} dia(s) conferido(s))`,(()=>{const v=est.reduce((a,d)=>a+d.k.est,0);return(v>0?'+':'')+abLi(v)})()],['Folhas assinadas pelo frentista',ass+' de '+D.FL.filter(f=>!f.sd).length]].forEach(r=>{precisa(40);tx(r[0],M+10,y+18,{s:18,c:'#333',mw:LW-260});tx(r[1],M+LW-10,y+18,{s:20,b:1,a:'right',c:BL});y+=40});
+ /* caminhões */
+ tit('Consumo e custo por km de cada caminhão');tx('Custo por km = diesel (R$ por km rodado no mês) + pneus (soma do CPK dos pneus instalados, do Sistema de Pneus).',M,y+10,{s:15,c:'#555',mw:LW});y+=34;
+ tabela([{t:'Placa',w:120},{t:'Modelo / tipo',w:180},{t:'Abast.',w:70,a:'right'},{t:'Litros',w:110,a:'right'},{t:'KM rod.',w:100,a:'right'},{t:'km/L',w:70,a:'right'},{t:'Diesel',w:130,a:'right'},{t:'Diesel/km',w:110,a:'right'},{t:'Pneus/km',w:110,a:'right'},{t:'Total/km',w:LW-1000,a:'right'}],
+  D.cam.map(z=>[{t:z.p,b:1},abPlDesc(z.pi)||'—',z.n,abL(z.l),z.km?abK(z.km):'—',z.kml?abKml(z.kml):'—',abRS(z.r),z.dk!=null?brl2(z.dk):'—',z.pk!=null?brl2(z.pk):'—',{t:z.tk!=null?brl2(z.tk):'—',b:1,c:BL}]));
+ /* motoristas */
+ tit('Abastecimentos por motorista');tabela([{t:'Motorista',w:560},{t:'Abastecimentos',w:200,a:'right'},{t:'Litros',w:180,a:'right'},{t:'Valor',w:LW-940,a:'right'}],D.mot.map(z=>[z.n,z.q,abL(z.l),abRS(z.r)]));
+ /* folhas */
+ tit('Folhas do dia');tabela([{t:'Data',w:140},{t:'Abast.',w:90,a:'right'},{t:'Litros',w:140,a:'right'},{t:'Marcador',w:150,a:'right'},{t:'Recebido',w:150,a:'right'},{t:'Sobra/falta',w:160,a:'right'},{t:'Assinada',w:130},{t:'Situação',w:LW-960}],
+  D.dias.map(({f,k})=>f.sd?[abDBR(f.dia),'—','—','—','—','—','—',{t:'Sem abastecimento: '+f.sd.m,c:'#b00020'}]:[abDBR(f.dia),k.n,abL(k.tot),k.bomba!=null?abL(k.bomba):k.vira?'conferir':'—',k.rec?abLi(k.rec):'—',k.est!=null?{t:(k.est>0?'+':'')+abLi(k.est),c:Math.abs(k.est)>100?'#b00020':'#111'}:'—',f.fe&&f.fe.assF?'Sim · '+f.fe.assF.h:{t:'Não',c:'#b00020'},f.st==='fechada'?(f.fch&&f.fch.auto?'Fechada às 22:00':'Fechada'):'Aberta']));
+ /* recebimentos */
+ tit('Recebimentos de diesel');tabela([{t:'Data',w:160},{t:'Nota fiscal',w:240},{t:'Fornecedor',w:360},{t:'Litros (régua TRN)',w:LW-760,a:'right'}],D.rec.map(({f,k})=>[abDBR(f.dia),f.rec.nf||'—',f.rec.forn||'—',k.rec!=null?abLi(k.rec):'—']),'Nenhuma descarga de diesel no mês.');
+ /* alertas */
+ tit('Alertas de consumo');tabela([{t:'Data',w:140},{t:'Placa',w:140},{t:'Motorista',w:300},{t:'km/L',w:120,a:'right'},{t:'Média',w:120,a:'right'},{t:'Situação',w:LW-820}],D.al.map(a=>[abDBR(a.dia),{t:a.p,b:1},a.n||'—',abKml(a.kml),abKml(a.base),{t:a.tipo==='baixo'?Math.round(a.pc)+'% abaixo da média':'KM a conferir',c:'#b00020'}]),'Nenhum alerta de consumo no mês.');
+ if(D.sd.length){tit('Dias sem abastecimento');tabela([{t:'Data',w:160},{t:'Motivo',w:400},{t:'Observação',w:LW-560}],D.sd.map(f=>[abDBR(f.dia),f.sd.m,f.sd.obs||'—']))}
+ /* rodapé com página */
+ pgs.forEach((c,i)=>{g=c.getContext('2d');g.fillStyle='#e5e7eb';g.fillRect(M,H-56,LW,1);tx('Gerado pelo ROFE - Gestão de Frota em '+new Date().toLocaleString('pt-BR'),M,H-34,{s:14,c:'#666'});tx('Página '+(i+1)+' de '+pgs.length,M+LW,H-34,{s:14,c:'#666',a:'right'})});
+ const out=pgs.map(c=>{const b64=c.toDataURL('image/jpeg',.9).split(',')[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return{jpg:u,w:W,h:H}});
+ const nome=`Relatorio_Abastecimento_${abMesTx(m).replace('/','_')}_${String(fil==='*'?'Todas':canon(fil)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_')}.pdf`;
+ dl(abPdfN(out),nome);toast('RELATÓRIO DO MÊS BAIXADO ('+pgs.length+' PÁGINA'+(pgs.length>1?'S':'')+')');return pgs.length}
 let _abIr=null;/* tela do Abastecimentos a abrir direto (ex.: liberações, pelo aviso da tela inicial) */
 /* ===== ABASTECIMENTOS — bloqueio de KM e liberação pelo ADM ===== */
 /* bloqueia KM menor que o último registrado ou salto maior que 1.500 km por dia desde o último registro (mínimo 3.000 km).
@@ -2926,7 +3014,7 @@ function abVRel(){const ini=abPer(),FA=abDados(AB.fil),FL=FA.filter(f=>f.dia>=in
  <details class="abcd abdet"><summary>👤 Litros por motorista</summary>${ML.length?`<div class="abls">${ML.map(([n,z])=>`<div class="abit"><div class="abitl"><b>${esc(n)}</b><span>${z.n} abastecimento(s)</span></div><div class="abitr"><b>${abL(z.l)} L</b><small>${abRS(z.r)}</small></div></div>`).join('')}</div>`:'<p class="abvz">—</p>'}</details>
  <details class="abcd abdet"><summary>🚚 Recebimentos de diesel</summary>${rec.length?`<div class="abls">${rec.map(f=>{const q=abCalc(f);return`<div class="abit"><div class="abitl"><b>${abDBR(f.dia)}</b><span>NF ${esc(f.rec.nf||'—')} · ${esc(f.rec.forn||'')}</span></div><div class="abitr"><b>${q.rec==null?'—':(q.rec>0?'+':'')+abL(q.rec)+' L'}</b><small>${q.recm==null?'':'medida '+(q.recm>0?'+':'')+abL(q.recm)}</small></div></div>`}).join('')}</div>`:'<p class="abvz">Nenhuma descarga no período.</p>'}</details>
  ${sd.length?`<details class="abcd abdet"><summary>⛔ Dias sem abastecimento</summary><div class="abls">${sd.map(f=>`<div class="abit"><div class="abitl"><b>${abDBR(f.dia)}</b><span>${esc(f.sd.m)}${f.sd.obs?' · '+esc(f.sd.obs):''}</span></div></div>`).join('')}</div></details>`:''}
- <button type="button" class="abbtn2 wide" onclick="abCsv()">⬇ Baixar planilha (Excel)</button>`}
+ <div class="abrelb"><button type="button" class="abbtn1" onclick="abMensalAbrir()">📄 Relatório do mês (PDF)</button><button type="button" class="abbtn2" onclick="abCsv()">⬇ Planilha (Excel)</button></div>`}
 function abCsv(){const ini=abPer(),FL=abDados(AB.fil).filter(f=>f.dia>=ini).sort((a,b)=>a.dia.localeCompare(b.dia)),n=v=>v==null||v===''?'':String(Math.round(+v*100)/100).replace('.',','),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const L=[['Data','Hora','Filial','Placa','KM','Litros','Preço/L (R$)','Valor (R$)','Motorista','Situação da folha','Observação'].join(';')];FL.forEach(f=>{if(f.sd){L.push([abDBR(f.dia),'',q(f.fil||''),'','','','','','',q('Sem abastecimento'),q(f.sd.m+(f.sd.obs?' — '+f.sd.obs:''))].join(';'));return}abItens(f).forEach(x=>L.push([abDBR(f.dia),x.h||'',q(f.fil||''),x.p,x.km??'',n(x.l),String(abPr(x)).replace('.',','),n((+x.l||0)*abPr(x)),q(x.n||''),f.st==='fechada'?'Fechada':'Aberta',q('')].join(';')))});
  if(L.length<2){alert('Não há abastecimentos no período escolhido.');return}
@@ -2942,7 +3030,8 @@ function abVPlaca(){const all=abDados(AB.fil).flatMap(f=>abItens(f).map(x=>({...
  ${!AB.pp?'<p class="abvz">Escolha uma placa para ver os abastecimentos.</p>':`
  <section class="abcd abcam"><div class="abcamh"><div>${xPl(AB.pp)}<small>${esc(v?(v.modelo||''):abPlDesc(abPlInfo(AB.pp)))}</small></div>${P('ab_lancar')||P('sis_pneus')?`<button type="button" class="abbtn2" onclick="abKmEd()">🛣️ Informar KM</button>`:''}</div><div class="abkpis">
   <div class="abkpi"><span>KM atual</span><b>${ka&&ka.km?abK(ka.km):'—'}</b><small>${ka&&ka.km?(ka.o==='cadastro'?'cadastro dos pneus':ka.o==='informado'?'informado '+abDBR(ka.t.slice(0,10)):'abastecimento '+abDBR(ka.t.slice(0,10))):''}</small></div>
-  <div class="abkpi"><span>Consumo</span><b>${abKml(z&&z.kml)}</b><small>km/L</small></div><div class="abkpi"><span>Abastecimentos</span><b>${H.length}</b><small>${abL(abSum(H))} L · ${abRS(abCusto(H))}</small></div></div></section>
+  <div class="abkpi"><span>Consumo</span><b>${abKml(z&&z.kml)}</b><small>km/L</small></div><div class="abkpi"><span>Abastecimentos</span><b>${H.length}</b><small>${abL(abSum(H))} L · ${abRS(abCusto(H))}</small></div></div>
+ ${(()=>{const dz=cpkDieselV(AB.pp),pn=cpkPneusV(AB.pp),tot=dz?dz.rpk+(pn.rpk||0):null;return`<div class="abcpk"><h4>💰 Custo por km rodado</h4><div class="abkpis"><div class="abkpi"><span>Diesel</span><b>${dz?brl2(dz.rpk):'—'}</b><small>últimos 90 dias</small></div><div class="abkpi"><span>Pneus</span><b>${pn.rpk!=null?brl2(pn.rpk):'—'}</b><small>${pn.n?pn.ok+' de '+pn.n+' pneu(s) com custo e KM':'sem pneus no Sistema de Pneus'}</small></div><div class="abkpi tot"><span>Total</span><b>${tot!=null?brl2(tot):'—'}</b><small>diesel + pneus</small></div></div></div>`})()}</section>
  ${!H.length?`<p class="abvz">Esta placa ainda não tem abastecimentos lançados.</p>`:`<div class="abls">${rows.map(x=>{const a=AL[x.id];return`<div class="abit${a?' abale '+a.tipo:''}"><div class="abitl"><b>${abDBR(x.dia)} · ${esc(x.h||'')}</b><span>KM ${abK(x.km)}${x.d!=null?' · rodou '+abK(x.d)+' km':''}</span><small>${esc(x.n||'')} · ${abRS((+x.l||0)*abPr(x))}</small></div><div class="abitr"><b>${abL(x.l)} L</b><small>${x.kml!=null?abKml(x.kml)+' km/L':''}</small>${a?`<span class="abtag ${a.tipo}">${a.tipo==='baixo'?'▼ '+Math.round(a.pc)+'% abaixo':'▲ KM a conferir'}</span>`:''}</div></div>`}).join('')}</div>`}`}`}
 
 /* ---------- COMO USAR ---------- */
