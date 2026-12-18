@@ -934,6 +934,29 @@ button.abate{cursor:pointer}button.abate:hover{border-color:#1d4ed8!important}
 .abtool input[type=search]{flex:1;min-width:180px;min-height:46px}
 .abperd{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:1px solid #f59e0b!important;border-radius:16px;background:rgba(245,158,11,.14)!important;color:var(--ink)!important;font:inherit;text-align:left;cursor:pointer;box-shadow:none!important}
 .abperd span{flex:1}.abperd b{display:block}.abperd small{display:block;color:var(--mut)}.abperd i{font-style:normal;font-size:20px}
+
+/* ===== etapas da folha (visual novo) ===== */
+.abprog{display:flex;flex-direction:column;gap:14px;padding:14px 16px 12px;border-radius:18px;background:var(--pn);border:1px solid var(--ln);box-shadow:0 6px 18px rgba(13,35,64,.06)}
+.abprogt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.abprogt span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.abprogt b{font-size:18px;font-weight:800;color:var(--ink)}
+.abstk{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.abstk::before,.abstk::after{content:"";position:absolute;top:19px;height:4px;border-radius:99px;left:12.5%;right:12.5%}
+.abstk::before{background:var(--ln)}
+.abstk::after{left:12.5%;width:calc((100% - 25%) * var(--f,0));background:linear-gradient(90deg,#16a34a,#1d4ed8);transition:width .6s cubic-bezier(.3,.7,.2,1)}
+.abstk li{display:flex;justify-content:center;min-width:0}
+.abstk button{position:relative;z-index:1;background:none!important;border:0!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 2px;cursor:pointer;min-height:64px;color:inherit;transition:transform .15s}
+.abstk button:active{transform:scale(.93)}
+.abdot2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;background:var(--pn);border:2px solid var(--ln);color:var(--mut);transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+.abstk button small{font-size:12px;font-weight:700;color:var(--mut);text-align:center;line-height:1.2;transition:color .3s}
+.abstk li.ok .abdot2{background:#16a34a;border-color:#16a34a;color:#fff}
+.abstk li.ok button small{color:#15803d}
+.abstk li.on .abdot2{background:linear-gradient(135deg,#1d4ed8,#2f8fe8);border-color:#1d4ed8;color:#fff;box-shadow:0 0 0 5px rgba(37,99,235,.18),0 6px 14px rgba(29,78,216,.35)}
+.abstk li.on button small{color:var(--ink);font-weight:800}
+.abstk button:focus-visible{outline:2px solid #1d4ed8;outline-offset:4px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){.abstk li.on .abdot2{animation:abpulse 2.4s ease-in-out infinite}}
+@keyframes abpulse{50%{box-shadow:0 0 0 9px rgba(37,99,235,.08),0 6px 14px rgba(29,78,216,.35)}}
+@media(max-width:480px){.abdot2{width:34px;height:34px;font-size:13px}.abstk::before,.abstk::after{top:16px}.abstk button small{font-size:11px}.abprog{padding:12px 10px 10px}}
 </style>
 </head>
 <body>
@@ -2549,7 +2572,7 @@ function abIntervalos(){const PZ={};abDados('*').flatMap(f=>abItens(f).map(x=>({
  const o=[];for(const p in PZ){const L=PZ[p];for(let i=1;i<L.length;i++){const d=+L[i].km-+L[i-1].km;if(d>0&&d<5000&&+L[i].l>0)o.push({...L[i],rod:d,kml:d/+L[i].l})}}return o}
 /* média de referência do caminhão: mediana dos últimos 120 dias (precisa de pelo menos 3 trechos) */
 function abBase(I,p,sem){const r=I.filter(y=>y.p===p&&y.id!==sem&&y.dia>=abDd(120)).map(y=>y.kml);return r.length>=3?abMediana(r):null}
-function abAlertas(ini,fil){const I=abIntervalos(),o=[];I.forEach(x=>{if(x.dia<ini||fil&&fil!=='*'&&canon(x.fil||'')!==canon(fil))return;const b=abBase(I,x.p,x.id);if(!b)return;
+function abAlertas(ini,fil,fim){const I=abIntervalos(),o=[];I.forEach(x=>{if(x.dia<ini||(fim&&x.dia>fim)||fil&&fil!=='*'&&canon(x.fil||'')!==canon(fil))return;const b=abBase(I,x.p,x.id);if(!b)return;
   if(x.kml<b*(1-AB_ALE))o.push({...x,base:b,tipo:'baixo',pc:(1-x.kml/b)*100});else if(x.kml>b*1.5)o.push({...x,base:b,tipo:'alto',pc:(x.kml/b-1)*100})});
  return o.sort((a,b)=>(b.dia+(b.h||'')).localeCompare(a.dia+(a.h||'')))}
 function abAleItem(a){return`<div class="abit abale ${a.tipo}"><div class="abitl">${xPl(a.p)}<span>${abDBR(a.dia)} · ${esc(a.h||'')} · rodou ${abK(a.rod)} km com ${abL(a.l)} L</span><small>${esc(a.n||'')}${a.fil&&AB.fil==='*'?' · '+esc(cidT(a.fil)):''}</small></div><div class="abitr"><b>${abKml(a.kml)}</b><small>km/L · média ${abKml(a.base)}</small><span class="abtag ${a.tipo}">${a.tipo==='baixo'?'▼ '+Math.round(a.pc)+'% abaixo':'▲ KM a conferir'}</span></div></div>`}
@@ -3103,7 +3126,8 @@ function abVFolha(){const hj=abHoje(),f=abCur(),NS=AB_ST.length;
   <div class="abfg">${abInp('fe','fr','Frentista','txt',nomeC()||'',dis)}${abInp('fe','resp','Responsável do transporte','txt','',dis)}</div>
   <section class="abgrp"><h4><span aria-hidden="true">✍️</span>Assinaturas</h4><p class="abmut">A assinatura do frentista é obrigatória para fechar a folha. Ao tocar em Assinar, a tela fica deitada para assinar com o dedo.</p><div class="assg">${assCard('F',dis)}${assCard('R',dis)}</div></section>
   ${!fech?`<div class="abchkl">${AB_ST.slice(0,NS-1).map(([t],i)=>`<span class="${ok[i]?'ok':'pd'}">${ok[i]?'✓':'!'} ${t}</span>`).join('')}</div>`:''}`;
- const seg=`<div class="abprog" role="navigation" aria-label="Etapas da folha"><div class="abprogt"><span>Etapa ${st} de ${NS}</span><b>${AB_ST[st-1][0]}</b></div><div class="abseg">${AB_ST.map(([t],i)=>`<button type="button" class="${i+1===st?'on':''}${ok[i]?' ok':''}" onclick="abEtapa(${i+1})" aria-label="Etapa ${i+1}: ${t}${ok[i]?' (completa)':''}"${i+1===st?' aria-current="step"':''}><i></i><small>${t}</small></button>`).join('')}</div></div>`;
+ const NSt=AB_ST.length,pct=(st-1)/(NSt-1);
+ const seg=`<nav class="abprog" aria-label="Etapas da folha"><div class="abprogt"><span>Etapa ${st} de ${NSt}</span><b>${AB_ST[st-1][0]}</b></div><ol class="abstk" style="--f:${pct}">${AB_ST.map(([t],i)=>{const cls=i+1===st?'on':ok[i]?'ok':'';return`<li class="${cls}"><button type="button" onclick="abEtapa(${i+1})" aria-label="Etapa ${i+1}: ${t}${ok[i]?' (completa)':''}"${i+1===st?' aria-current="step"':''}><span class="abdot2">${ok[i]&&i+1!==st?'✓':i+1}</span><small>${t}</small></button></li>`}).join('')}</ol></nav>`;
  const bot=`<div class="abbot">${st>1?`<button type="button" class="abbtn2" onclick="abEtapa(${st-1})">‹ Voltar</button>`:'<span></span>'}${st<NS?`<button type="button" class="abbtn1" onclick="abEtapa(${st+1})">Próximo ›</button>`:!fech&&pode?`<button type="button" class="abbtn1 ok" onclick="abFechar()">🔒 Fechar folha</button>`:`<button type="button" class="abbtn1" onclick="abVer(AB.fil,AB.dia)">👁️ Ver folha</button>`}</div>`;
  const pill=!fech?'<span class="abpill ab">Aberta</span>':livre?'<span class="abpill ab">Fechada · lançamentos até '+AB_FECHA+':00</span>':'<span class="abpill fc">Encerrada</span>';
  return head(`${esc(cidT(AB.fil))} · ${pill}${f.fch&&f.fch.auto?' <small class="abmut">(encerrada automaticamente às '+AB_FECHA+':00)</small>':''}`)+
@@ -3121,15 +3145,17 @@ function abVHist(){const FL=abDados(AB.fil),meses=[...new Set(FL.map(f=>f.dia.sl
  ${L.length?`<div class="abls">${L.map(f=>{const k=abCalc(f);return`<button type="button" class="abhrow" onclick="abAbrir('${f.dia}','${esc(f.fil)}')"><div class="abhd3"><b>${f.dia.slice(8)}</b><small>${abSem(f.dia).slice(0,3)}</small></div><div class="abhtx"><b>${abDBR(f.dia)}${AB.fil==='*'?' · '+esc(cidT(f.fil||'')):''}</b><span>${f.sd?'⛔ Sem abastecimento · '+esc(f.sd.m):`${k.n} abastecimento(s)${f.rec&&f.rec.on?' · 🚚 descarga':''}`}</span></div><div class="abhrr"><b>${f.sd?'—':abL(k.tot)+' L'}</b><span class="abpill ${f.st==='fechada'?'fc':'ab'}">${f.st==='fechada'?'Fechada':'Aberta'}</span></div><span class="abchev">›</span></button>`}).join('')}</div>`:'<p class="abvz">Nenhuma folha neste mês.</p>'}`}
 
 /* ---------- RELATÓRIOS ---------- */
-const AB_PER=[['7','7 dias'],['30','30 dias'],['90','90 dias'],['mes','Este mês']];
-function abPer(){const p=AB.rp||'30';return p==='mes'?abHoje().slice(0,7)+'-01':abDd(+p-1)}
-function abVRel(){const ini=abPer(),FA=abDados(AB.fil),FL=FA.filter(f=>f.dia>=ini),IT=FL.flatMap(f=>abItens(f).map(x=>({...x,dia:f.dia}))),
- C=abConsumo(FA.filter(f=>f.dia>=abDd(Math.max(60,+(AB.rp)||30))).flatMap(f=>abItens(f).map(x=>({...x,dia:f.dia})))),tl=abSum(IT),rs=abCusto(IT),rec=FL.filter(f=>f.rec&&f.rec.on),rL=rec.reduce((a,f)=>a+(abCalc(f).rec||0),0),sd=FL.filter(f=>f.sd),AL=abAlertas(ini,AB.fil);
+const AB_PER=[['7','7 dias'],['30','30 dias'],['90','90 dias'],['mes','Este mês'],['custom','📅 Escolher datas']];
+function abPer(){const p=AB.rp||'30';if(p==='custom')return AB.ri||abHoje();return p==='mes'?abHoje().slice(0,7)+'-01':abDd(+p-1)}
+function abFim(){return AB.rp==='custom'?(AB.rf||abHoje()):abHoje()}
+function abRelData(k,v){if(!v)return;AB[k]=v;if(AB.ri&&AB.rf&&AB.ri>AB.rf){const t=AB.ri;AB.ri=AB.rf;AB.rf=t}abTela()}
+function abVRel(){const ini=abPer(),fim=abFim(),FA=abDados(AB.fil),FL=FA.filter(f=>f.dia>=ini&&f.dia<=fim),IT=FL.flatMap(f=>abItens(f).map(x=>({...x,dia:f.dia}))),
+ C=abConsumo(FA.filter(f=>f.dia>=abDd(Math.max(60,+(AB.rp)||30))).flatMap(f=>abItens(f).map(x=>({...x,dia:f.dia})))),tl=abSum(IT),rs=abCusto(IT),rec=FL.filter(f=>f.rec&&f.rec.on),rL=rec.reduce((a,f)=>a+(abCalc(f).rec||0),0),sd=FL.filter(f=>f.sd),AL=abAlertas(ini,AB.fil,fim);
  const mot={};IT.forEach(x=>{const n=String(x.n||'—').trim();const z=mot[n]=mot[n]||{n:0,l:0,r:0};z.n++;z.l+=+x.l||0;z.r+=(+x.l||0)*abPr(x)});const ML=Object.entries(mot).sort((a,b)=>b[1].l-a[1].l).slice(0,10);
  const cons=C.L.filter(c=>IT.some(x=>x.p===c.p)).map(c=>{const L=IT.filter(x=>x.p===c.p);return{...c,l:abSum(L),n:L.length,r:abCusto(L),rkm:c.kml?abPr(L[L.length-1])/c.kml:null}}).sort((a,b)=>b.l-a.l),med=C.med,kpi=(t,v,s,cl)=>`<div class="abkpi${cl?' '+cl:''}"><span>${t}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
  const ab=AL.filter(a=>a.tipo==='baixo').length,ck=AL.length-ab;
- return`<header class="abph"><h1>Relatórios</h1><p>📍 ${AB.fil==='*'?'Todas as filiais':esc(cidT(AB.fil))} · ${abDBR(ini)} a ${abDBR(abHoje())}</p></header>
- <div class="abseg2" role="group" aria-label="Período">${AB_PER.map(([v,t])=>`<button type="button" class="${v===(AB.rp||'30')?'on':''}" onclick="AB.rp='${v}';abTela()"${v===(AB.rp||'30')?' aria-pressed="true"':' aria-pressed="false"'}>${t}</button>`).join('')}</div>
+ return`<header class="abph"><h1>Relatórios</h1><p>📍 ${AB.fil==='*'?'Todas as filiais':esc(cidT(AB.fil))} · ${ini===fim?abDBR(ini):abDBR(ini)+' a '+abDBR(fim)}</p></header>
+ <div class="abseg2" role="group" aria-label="Período">${AB_PER.map(([v,t])=>`<button type="button" class="${v===(AB.rp||'30')?'on':''}" onclick="AB.rp='${v}';abTela()"${v===(AB.rp||'30')?' aria-pressed="true"':' aria-pressed="false"'}>${t}</button>`).join('')}</div>${AB.rp==='custom'?`<div class="abfilt"><label>De <input type="date" value="${ini}" max="${abHoje()}" onchange="abRelData('ri',this.value)"></label><label>Até <input type="date" value="${fim}" max="${abHoje()}" onchange="abRelData('rf',this.value)"></label><button type="button" onclick="AB.ri=AB.rf=abHoje();abTela()">Hoje</button><button type="button" onclick="AB.ri=AB.rf=abDd(1);abTela()">Ontem</button></div>`:''}
  <div class="abkpis">${kpi('Litros',abL(tl)+' L',IT.length+' abastecimento(s)')}${kpi('Custo do diesel',abRS(rs),tl?abRS(rs/tl)+' por litro':'')}${kpi('Consumo médio',med?abKml(med)+' km/L':'—',med?abRS(abPreco()/med)+' por km':'')}${kpi('Alertas de consumo',String(AL.length),AL.length?ab+' consumo baixo'+(ck?' · '+ck+' KM a conferir':''):'tudo normal',AL.length?'warn':'')}${kpi('Diesel recebido',abL(rL)+' L',rec.length?rec.length+' descarga(s)':'')}${kpi('Dias sem abastecimento',String(sd.length))}</div>
  <section class="abcd abpreco"><div><span>💲 Preço do diesel</span><b>${abRS(abPreco())}<small> /litro</small></b></div>${abPodePreco()?`<button type="button" class="abbtn2" onclick="abPrecoEd()">Alterar</button>`:''}</section>
  <section class="abcd"><h3>⚠️ Consumo fora do padrão${AL.length?` <span class="abcnt warn">${AL.length}</span>`:''}</h3><p class="abmut">Abastecimentos em que o caminhão fez ${Math.round(AB_ALE*100)}% menos km/L que a média dele, ou bem mais (sinal de KM digitado errado).</p>
