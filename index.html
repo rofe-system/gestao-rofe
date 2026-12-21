@@ -311,6 +311,27 @@ dialog.fsd{border:0;border-radius:22px;padding:0;width:min(460px,calc(100% - 24p
 .fsfa{display:flex}.fsok{flex:1;min-height:50px;border-radius:14px;border:0;background:#1d4ed8!important;color:#fff!important;font-weight:800;font-size:16px;cursor:pointer}
 .appdg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:left;font-size:14px}.appdg li.no{color:#b91c1c;font-weight:700}.appdgm{margin:8px 0 0;font-size:14px;text-align:left}.appdgm.ok{color:#15803d;font-weight:700}
 /* ===== Abastecimentos (estilo app) ===== */
+.tqcard{position:relative;overflow:hidden;border-radius:22px;padding:16px;color:#e8f7ff;border:1px solid rgba(95,216,255,.35);
+ background:radial-gradient(120% 90% at 35% 40%,#0d2c5c 0%,#071733 55%,#040c1d 100%);box-shadow:0 0 0 1px rgba(95,216,255,.08) inset,0 10px 30px rgba(3,12,30,.35);display:flex;flex-direction:column;gap:12px}
+.tqcard::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(95,216,255,.06) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(95,216,255,.06) 0 1px,transparent 1px 28px)}
+.tqcard>*{position:relative}.tqhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.tqhd h2{margin:0;font-size:20px;color:#fff}.tqhd p{margin:2px 0 0;color:#9fd8f0;font-size:13px}
+.tqhd .abbtn2{background:rgba(95,216,255,.12)!important;color:#dff7ff!important;border:1px solid rgba(95,216,255,.4)!important;min-height:42px}
+.tqgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(118px,1fr);gap:10px;align-items:center}.tqsvg{width:100%;height:auto;display:block;overflow:visible}
+.tqholo{animation:tqfl 6s ease-in-out infinite}.tqwave{animation:tqwv 3s linear infinite}.tqscan{animation:tqsc 4s linear infinite}
+@keyframes tqwv{to{transform:translateX(60px)}}@keyframes tqsc{0%{transform:translateY(0)}100%{transform:translateY(220px)}}@keyframes tqfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.tqholo,.tqwave,.tqscan{animation:none}}
+.tqnum{display:flex;flex-direction:column;gap:4px;min-width:0}.tqlab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fd8f0}
+.tqv{font-size:clamp(30px,7.5vw,56px);line-height:1;font-weight:900;letter-spacing:-.01em;text-shadow:0 0 18px currentColor}.tqv small{font-size:.45em;font-weight:800}
+.tq-g .tqv{color:#3df08a}.tq-a .tqv{color:#ffd24a}.tq-r .tqv{color:#ff4d5e}.tq-n .tqv{color:#9fd8f0}
+.tqpc{font-size:13px;color:#cfeefb}.tqst{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;margin-top:2px}
+.tq-g .tqst{background:rgba(61,240,138,.15);color:#3df08a}.tq-a .tqst{background:rgba(255,210,74,.15);color:#ffd24a}.tq-r .tqst{background:rgba(255,77,94,.18);color:#ff8a95}
+.tqbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}.tqbar i{display:block;height:100%;border-radius:99px}.tq-g .tqbar i{background:#3df08a}.tq-a .tqbar i{background:#ffd24a}.tq-r .tqbar i{background:#ff4d5e}
+.tqmov{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.tqmov>div{background:rgba(95,216,255,.07);border:1px solid rgba(95,216,255,.18);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tqmov span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9fd8f0}.tqmov b{font-size:20px;color:#fff}.tqmov small{font-size:12px;color:#a9cde0}.tqmov b.out{color:#ffb4bb}.tqmov b.in{color:#9ff5c2}.tqmov .tot{border-color:rgba(95,216,255,.5);background:rgba(95,216,255,.14)}
+.tqhoje{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:#cfeefb}.tqhoje span{font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.06em;color:#9fd8f0}.tqhoje b{font-weight:700}
+.tqwarn{margin:0;padding:8px 12px;border-radius:12px;background:rgba(255,210,74,.12);color:#ffe08a;font-size:13px}
+.tqleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:700}.tqleg .g{color:#3df08a}.tqleg .a{color:#ffd24a}.tqleg .r{color:#ff4d5e}
+@media(max-width:420px){.tqgrid{grid-template-columns:minmax(0,1.45fr) minmax(96px,1fr)}.tqv{font-size:clamp(24px,8vw,40px)}}
 .abrelb{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.abcpk{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--ln);padding-top:10px}.abcpk h4{margin:0;font-size:15px}.abcpk .abkpis{grid-template-columns:repeat(3,minmax(0,1fr))}.abkpi.tot b{color:#1d4ed8}.abcpk .abkpi b{font-size:18px;overflow-wrap:anywhere}.rmfil{display:flex;flex-direction:column;gap:2px}.rmfil b{font-size:17px}
 .abgr{display:flex;flex-direction:column}.abgrh{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;background:none!important;border:0!important;box-shadow:none!important;font:inherit;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)!important;cursor:pointer;width:100%;text-align:left}
 .abgrh>span{font-size:18px;width:26px;text-align:center}.abgra{font-style:normal;margin-left:auto;font-size:20px;transition:transform .2s}.abgr.on .abgra{transform:rotate(90deg)}.abgrh .abnb{margin-left:auto}.abgrh .abnb+.abgra{margin-left:6px}
@@ -2829,6 +2850,70 @@ function abMensalPdf(m,fil){const D=abMensalDados(m,fil);if(!D.FL.length&&!D.IT.
  const out=pgs.map(c=>{const b64=c.toDataURL('image/jpeg',.9).split(',')[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return{jpg:u,w:W,h:H}});
  const nome=`Relatorio_Abastecimento_${abMesTx(m).replace('/','_')}_${String(fil==='*'?'Todas':canon(fil)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_')}.pdf`;
  dl(abPdfN(out),nome);toast('RELATÓRIO DO MÊS BAIXADO ('+pgs.length+' PÁGINA'+(pgs.length>1?'S':'')+')');return pgs.length}
+/* ===== DIESEL: tanque da ROFE (15.000 L) em holograma, com o nível calculado pela folha =====
+   Ponto de partida: a medição mais recente da régua (tabela TRN) — 1ª medição da abertura, 2ª do fechamento ou um ajuste do ADM.
+   Depois dela: − abastecimentos lançados + diesel recebido. Atualiza sozinho a cada lançamento. */
+const AB_TQ_CAP=15000,AB_TQ_VERM=6000,AB_TQ_AMAR=9000;
+const abTqCor=v=>v<=AB_TQ_VERM?'r':v<=AB_TQ_AMAR?'a':'g';
+const abTqTx={r:'Nível baixo',a:'Nível médio',g:'Nível bom'};
+/* altura do diesel (cm) para um volume, pela tabela TRN — para desenhar o nível no tanque */
+function abTqCm(v){if(!(v>0))return 0;for(let i=0;i<AB_TRN.length;i++)if(AB_TRN[i]>=v)return i+(i?(v-AB_TRN[i-1])/(AB_TRN[i]-AB_TRN[i-1]):v/AB_TRN[0]);return AB_TRN.length}
+function abTanque(fil){const hj=abHoje(),F=abDados(fil).filter(f=>f.dia<=hj&&!f.sd).sort((a,b)=>a.dia.localeCompare(b.dia)),A=[];
+ F.forEach(f=>{const c=f.cab||{};const v1=abTRN(c.m1);if(v1!=null)A.push({t:f.dia+' '+(c.m1h||c.hi||'00:00'),v:v1,cm:c.m1,tipo:'m1',dia:f.dia,h:c.m1h||c.hi||''});
+  const v2=c.m2!=null?abVolR(c.m2,c.sal):null;if(v2!=null)A.push({t:f.dia+' '+(c.m2h||'23:59'),v:v2,cm:c.m2,tipo:'m2',dia:f.dia,h:c.m2h||''})});
+ const aj=(((ABAST||{}).tanque)||{})[abFk(fil)];if(aj&&aj.v!=null&&aj.dia<=hj)A.push({t:aj.dia+' '+(aj.h||'00:00'),v:+aj.v,cm:aj.cm,tipo:'aj',dia:aj.dia,h:aj.h||'',u:aj.u});
+ if(!A.length)return null;A.sort((a,b)=>a.t.localeCompare(b.t));const an=A[A.length-1];let sai=0,ent=0,ns=0;
+ F.forEach(f=>{if(f.dia<an.dia)return;abItens(f).forEach(x=>{if(f.dia+' '+(x.h||'00:00')>an.t){sai+=+x.l||0;ns++}});
+  const r=f.rec&&f.rec.on?abCalc(f).rec:null;if(r>0&&(f.dia>an.dia||f.dia===an.dia&&an.tipo==='m1'))ent+=r});
+ const v=Math.max(0,an.v+ent-sai),ft=F.find(f=>f.dia===hj),kh=ft?abCalc(ft):null;
+ return{v,an,sai,ent,ns,velho:an.dia<abDd(2),hoje:{sai:kh?kh.tot:0,ent:kh&&kh.rec>0?kh.rec:0}}}
+/* holograma do tanque (SVG): cilindro deitado, diesel na cor do nível, linhas de 6.000 e 9.000 L */
+function abTqSvg(v,id){const cor=abTqCor(v),C={r:['#ff4d5e','#b3121f'],a:['#ffd24a','#d88a00'],g:['#3df08a','#0d9e4f']}[cor],
+ X0=120,X1=500,TY=70,BY=290,RX=46,H=BY-TY,lv=y=>BY-Math.min(1,abTqCm(y)/AB_TRN.length)*H,ly=lv(v),
+ sil=`M${X0},${TY} L${X1},${TY} A${RX},${H/2} 0 0 1 ${X1},${BY} L${X0},${BY} A${RX},${H/2} 0 0 1 ${X0},${TY} Z`;
+ const mk=(val,t,c)=>{const y=lv(val);return`<line x1="${X0-RX}" y1="${y}" x2="${X1+RX}" y2="${y}" stroke="${c}" stroke-width="1.5" stroke-dasharray="6 6" opacity=".8"/>`},mt=(val,t,c)=>{const y=lv(val);return`<line x1="${X1+RX+2}" y1="${y}" x2="${X1+RX+14}" y2="${y}" stroke="${c}" stroke-width="2"/><text x="${X1+RX+18}" y="${y+5}" fill="${c}" font-size="15" font-weight="800">${t}</text>`};
+ return`<svg class="tqsvg" viewBox="0 0 640 390" role="img" aria-label="Tanque de diesel com ${Math.round(v).toLocaleString('pt-BR')} litros de ${AB_TQ_CAP.toLocaleString('pt-BR')}">
+ <defs><linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}" stop-opacity=".95"/><stop offset="1" stop-color="${C[1]}" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe7ff" stop-opacity=".35"/><stop offset=".45" stop-color="#7fe7ff" stop-opacity=".06"/><stop offset="1" stop-color="#2aa8ff" stop-opacity=".22"/></linearGradient>
+  <radialGradient id="${id}p" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5fd8ff" stop-opacity=".55"/><stop offset="1" stop-color="#5fd8ff" stop-opacity="0"/></radialGradient>
+  <clipPath id="${id}c"><path d="${sil}"/></clipPath><filter id="${id}g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <ellipse cx="310" cy="362" rx="250" ry="20" fill="url(#${id}p)"/><path d="M90,362 L150,${BY} L470,${BY} L530,362 Z" fill="#5fd8ff" opacity=".07"/>
+ <g stroke="#5fd8ff" stroke-width="2" fill="none" opacity=".6"><path d="M175,${BY+4} l-18,52 h56 l-18,-52"/><path d="M445,${BY+4} l-18,52 h56 l-18,-52"/></g>
+ <ellipse cx="${X0}" cy="${TY+H/2}" rx="${RX}" ry="${H/2}" fill="#0b2a55" opacity=".55" stroke="#5fd8ff" stroke-opacity=".5"/>
+ <g clip-path="url(#${id}c)"><rect class="tqliq" x="${X0-RX}" y="${ly}" width="${X1-X0+2*RX}" height="${BY-ly+2}" fill="url(#${id}l)"/>
+  <path class="tqwave" d="M${X0-RX-60},${ly} q15,-6 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 v8 H${X0-RX-60} Z" fill="#fff" opacity=".28"/>
+  <rect x="${X0-RX}" y="${TY}" width="${X1-X0+2*RX}" height="${H}" fill="url(#${id}s)"/>
+  ${mk(AB_TQ_AMAR,'9.000','#ffd24a')}${mk(AB_TQ_VERM,'6.000','#ff4d5e')}
+  <rect class="tqscan" x="${X0-RX}" y="${TY}" width="${X1-X0+2*RX}" height="10" fill="#bff3ff" opacity=".18"/></g>
+ <path d="${sil}" fill="none" stroke="#7fe7ff" stroke-width="2.5" filter="url(#${id}g)"/>${mt(AB_TQ_AMAR,'9.000 L','#ffd24a')}${mt(AB_TQ_VERM,'6.000 L','#ff4d5e')}
+ <g stroke="#7fe7ff" stroke-opacity=".35" fill="none"><path d="M${X0+127},${TY} A${RX},${H/2} 0 0 1 ${X0+127},${BY}"/><path d="M${X0+254},${TY} A${RX},${H/2} 0 0 1 ${X0+254},${BY}"/></g>
+ <ellipse cx="${X1}" cy="${TY+H/2}" rx="${RX}" ry="${H/2}" fill="none" stroke="#7fe7ff" stroke-width="2.5" filter="url(#${id}g)"/>
+ <rect x="${X0+40}" y="${TY+24}" width="150" height="40" rx="6" fill="#123B78" opacity=".85" stroke="#7fe7ff" stroke-opacity=".5"/><rect x="${X0+40}" y="${TY+24}" width="10" height="40" rx="3" fill="#D62836"/>
+ <text x="${X0+118}" y="${TY+52}" text-anchor="middle" fill="#fff" font-size="24" font-weight="900" letter-spacing="3">ROFE</text>
+ <text x="${X0+205}" y="${TY+42}" fill="#bff3ff" font-size="13" font-weight="700" letter-spacing="2">DIESEL</text><text x="${X0+205}" y="${TY+60}" fill="#bff3ff" font-size="13" opacity=".8">15.000 L</text>
+ <path d="M${X0+300},${TY} v-18 h40 v18" stroke="#7fe7ff" stroke-width="2" fill="#0b2a55" opacity=".8"/><path d="M${X1-30},${TY+8} v-36 q0,-10 10,-10 h40" stroke="#7fe7ff" stroke-width="2" fill="none" opacity=".7"/>
+ </svg>`}
+function abTqCard(fil,t){const v=t?t.v:null,cor=t?abTqCor(v):'n',pc=t?Math.min(100,v/AB_TQ_CAP*100):0,an=t&&t.an,orig={m1:'1ª medição da abertura',m2:'2ª medição do fechamento',aj:'ajuste do nível'};
+ return`<section class="tqcard tq-${cor}"><div class="tqhd"><div><h2>🛢️ Tanque de diesel</h2><p>${esc(cidT(fil))} · capacidade ${AB_TQ_CAP.toLocaleString('pt-BR')} L</p></div>${isAdm()||P('ab_lancar')?`<button type="button" class="abbtn2" onclick="abTqAjusta('${esc(fil)}')">📏 Medir agora</button>`:''}</div>
+ <div class="tqgrid"><div class="tqholo">${abTqSvg(v||0,'tq'+abFk(fil))}</div>
+ <div class="tqnum" aria-live="polite">${t?`<span class="tqlab">Diesel no tanque</span><b class="tqv">${Math.round(v).toLocaleString('pt-BR')}<small> L</small></b><span class="tqpc">${pc.toFixed(0)}% da capacidade</span><span class="tqst">${abTqTx[cor]}</span>
+  <div class="tqbar" aria-hidden="true"><i style="width:${pc}%"></i></div>`:'<span class="tqlab">Sem medição</span><b class="tqv">—</b><span class="tqpc">Faça a 1ª medição da régua na folha ou toque em Medir agora.</span>'}</div></div>
+ ${t?`<div class="tqmov"><div><span>Medição da régua</span><b>${abLi(an.v)}</b><small>${an.cm!=null?abCm(an.cm)+' cm · ':''}${orig[an.tipo]} · ${abDBR(an.dia)}${an.h?' '+esc(an.h):''}</small></div>
+  <div><span>Saídas depois</span><b class="out">− ${abLi(t.sai)}</b><small>${t.ns} abastecimento(s) lançados</small></div><div><span>Entradas depois</span><b class="in">+ ${abLi(t.ent)}</b><small>diesel recebido</small></div>
+  <div class="tot"><span>Tem agora</span><b>${abLi(v)}</b><small>atualiza sozinho a cada lançamento</small></div></div>
+  ${t.velho?`<p class="tqwarn">⚠ A última medição da régua tem mais de 2 dias. Para o número ficar exato, faça uma nova medição.</p>`:''}
+  <div class="tqhoje"><span>Hoje</span><b>Saídas: ${abLi(t.hoje.sai)}</b><b>Entradas: ${abLi(t.hoje.ent)}</b></div>`:''}
+ <div class="tqleg"><span class="g">● acima de 9.000 L</span><span class="a">● de 6.001 a 9.000 L</span><span class="r">● 6.000 L ou menos</span></div></section>`}
+function abVDsl(){const fs=AB.fil==='*'?abFils().filter(f=>abDados(f).length):[AB.fil];
+ return`<header class="abph"><h1>Diesel</h1><p>Nível do tanque calculado pela régua e pelos lançamentos da folha</p></header>${fs.length?fs.map(f=>abTqCard(f,abTanque(f))).join(''):'<p class="abvz">Nenhuma folha ainda.</p>'}`}
+/* medir agora: nova medição da régua vira o ponto de partida do nível */
+function abTqAjusta(fil){if(!isAdm()&&!P('ab_lancar'))return;_abDlg=1;
+ $('#fm').innerHTML=`<h3>📏 Medir o tanque agora</h3><p>${esc(cidT(fil))}. Meça a altura do diesel com a régua. Essa medição passa a ser o ponto de partida do nível.</p>
+ <div class="fd w abreg"><label for="tq_cm">Medição da régua</label><div class="abregr"><div class="abcmw"><input id="tq_cm" type="text" inputmode="numeric" maxlength="3" autocomplete="off" data-t="cm" placeholder="0"><span>cm</span></div><div class="abtrnv" data-trnv="tq_cm">${abTrnTxt(null)}</div></div><small class="abtrnm" data-trnm="tq_cm"></small></div>
+ <div class="fa fd w"><button type="button" class="p" id="tq_ok">Salvar medição</button><button type="button" onclick="dlg.close()">Cancelar</button></div>`;
+ $('#tq_ok').onclick=()=>{const d=$('#tq_cm').value.replace(/\D/g,''),cm=d?parseInt(d,10):null,v=abTRN(cm);if(v==null){$('[data-trnm="tq_cm"]').textContent='Use um número inteiro de 1 a 191 cm.';return}
+  const o={cm,v,dia:abHoje(),h:abAgora(),u:UN()||null,em:Date.now()};ABAST.tanque=ABAST.tanque||{};ABAST.tanque[abFk(fil)]=o;abSet('tanque/'+abFk(fil),o);lsS('rofe_abast',ABAST);dlg.close();abTela();toast('MEDIÇÃO SALVA: '+cm+' CM = '+abLi(v))};
+ dlg.showModal();setTimeout(()=>$('#tq_cm').focus(),60)}
 let _abIr=null;/* tela do Abastecimentos a abrir direto (ex.: liberações, pelo aviso da tela inicial) */
 /* ===== ABASTECIMENTOS — bloqueio de KM e liberação pelo ADM ===== */
 /* bloqueia KM menor que o último registrado ou salto maior que 1.500 km por dia desde o último registro (mínimo 3.000 km).
@@ -2896,7 +2981,7 @@ function abLibNotif(){try{const u=fbUser(),ok=u&&ativo()&&P('sis_abast'),adm=ok&
  const c=document.getElementById('ca');if(c){let g=c.querySelector('.cbdg');if(!g){g=document.createElement('span');g.className='cbdg';c.appendChild(g)}g.hidden=!(adm&&n);g.textContent=n;g.setAttribute('aria-label',n+' liberação(ões) de KM aguardando')}}catch(e){}}
 
 /* ===== ABASTECIMENTOS — telas (estilo app): menu lateral com ☰, Início, Folha em etapas, Histórico, Relatórios, Caminhão, Ajuda ===== */
-const ABM=[['ini','🏠','Início'],['folha','⛽','Folha de hoje'],['hist','📁','Histórico de folhas'],['ativ','🕘','Histórico geral'],['rel','📊','Relatórios'],['placa','🚛','Consultar caminhão'],['lib','🔓','Liberações de KM'],['pl','🚛','Placas cadastradas'],['ajuda','❓','Como usar']];
+const ABM=[['ini','🏠','Início'],['folha','⛽','Folha de hoje'],['hist','📁','Histórico de folhas'],['ativ','🕘','Histórico geral'],['rel','📊','Relatórios'],['placa','🚛','Consultar caminhão'],['dsl','🛢️','Diesel'],['lib','🔓','Liberações de KM'],['pl','🚛','Placas cadastradas'],['ajuda','❓','Como usar']];
 const AB_ST=[['Abertura','Preencha antes do primeiro abastecimento do dia.'],['Abastecimentos','Lance cada caminhão abastecido.'],['Recebimento','Chegou diesel no tanque hoje?'],['Fechamento','No fim do dia: bomba final, 2ª medição e saldo do tanque.']];
 const AB_FECHA=22;/* depois das 22:00 a folha do dia fecha sozinha */
 const AB_MOT=['Sem diesel no tanque','Bomba com defeito','Sem caminhões para abastecer','Outro motivo'];
@@ -3030,8 +3115,8 @@ function abDrawer(){const d=document.getElementById('abdr');if(!d)return;const f
   return`<button type="button" class="abdi${on?' on':''}" onclick="${vw?`abIrV('${k}')`:`abMenu(0);${it[2]}`}"${on?' aria-current="page"':''}><span aria-hidden="true">${it[0]}</span>${(vw&&fl(k))||it[1]}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`}).join('')}</div></div>`}).join('')}</div>
  <div class="abdrb"><button type="button" class="abdi" onclick="abMenu(0);abSair()"><span aria-hidden="true">🚪</span>Sair do sistema</button></div></div>`}
 /* submenus por categoria (abrem e fecham; o aparelho lembra a escolha) */
-const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
-function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['lib','pl']:['lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs'].concat(appInst()?[]:['app'])]]}
+const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],dsl:['🛢️','Diesel'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
+function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['dsl','lib','pl']:['dsl','lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs'].concat(appInst()?[]:['app'])]]}
 function abGrpAberto(g,L){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}return o[g]!=null?!!o[g]:g==='fol'||L.includes(AB.v)}
 function abGrp(g){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}const L=(abGrupos().find(x=>x[0]===g)||[])[3]||[];o[g]=!abGrpAberto(g,L);try{localStorage.setItem('rofe_abgrp',JSON.stringify(o))}catch(e){}abDrawer();setTimeout(()=>{const b=document.querySelector('#abdr .abgr button[onclick="abGrp(\''+g+'\')"]');if(b)b.focus()},20)}
 function abIrV(v){AB.v=v;if(v==='folha'){AB.dia=abHoje();if(AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f?abEtapaSug(f):1}abMenu(0);abTela();abTopo()}
@@ -3080,7 +3165,7 @@ function abTela(){const m=document.getElementById('abm'),w=document.getElementBy
  if(!AB.dia)AB.dia=abHoje();if(!AB.fil)AB.fil=abFilIni();if(AB.v==='folha'&&AB.fil==='*')AB.fil=abFilIni();if(!ABM.some(x=>x[0]===AB.v))AB.v='ini';
  if(!document.getElementById('abdr')){const d=document.createElement('div');d.id='abdr';d.className='abdr';d.setAttribute('aria-hidden','true');w.appendChild(d)}
  const t=document.getElementById('abtt');if(t)t.textContent=AB.v==='lib'&&!isAdm()?'Pedidos de liberação':AB.v==='folha'?'Folha do dia':(ABM.find(x=>x[0]===AB.v)||[])[2]||'Abastecimentos';
- const V={ini:abVIni,folha:abVFolha,hist:abVHist,ativ:abVAtiv,rel:abVRel,placa:abVPlaca,lib:abVLib,pl:abVPl,ajuda:abVAjuda}[AB.v];
+ const V={ini:abVIni,folha:abVFolha,hist:abVHist,ativ:abVAtiv,rel:abVRel,placa:abVPlaca,lib:abVLib,pl:abVPl,dsl:abVDsl,ajuda:abVAjuda}[AB.v];
  m.innerHTML=`<div class="abpg abpg-${AB.v}">${AB.v==='folha'?'':abAvisoPerd()}${V()}</div>`;if(document.getElementById('abdr').classList.contains('on'))abDrawer();
  if(AB.v==='folha')abResumo()}
 
@@ -3200,6 +3285,7 @@ function abVAjuda(){return`<header class="abph"><h1>Como usar</h1><p>A folha de 
  <li><b>Consumo fora do padrão:</b> se o caminhão fizer bem menos km/L que a média dele, o sistema avisa na hora de lançar. O gestor vê todos os alertas em <b>Relatórios</b>.</li>
  <li><b>KM do caminhão:</b> o KM de cada abastecimento atualiza o caminhão no Sistema de Pneus. Para informar o KM sem abastecer, use <b>Consultar caminhão → 🛣️ Informar KM</b>.</li>
  <li><b>Caminhão sem cadastro?</b> No lançamento, toque em <b>＋ Adicionar placa</b>, digite a placa e escolha o tipo. Ela fica cadastrada só no Abastecimentos.</li>
+ <li><b>Diesel no tanque:</b> em <b>Gestão → Diesel</b> aparece o tanque de 15.000 L com quanto diesel tem agora. O número parte da última medição da régua e desconta sozinho cada abastecimento lançado, somando o diesel recebido. Verde acima de 9.000 L, amarelo de 6.001 a 9.000 L e vermelho com 6.000 L ou menos.</li>
  <li><b>KM bloqueado:</b> se o KM for menor que o último do caminhão, ou um salto grande demais, o sistema não deixa lançar. Confira o hodômetro; se estiver certo, toque em <b>Pedir liberação ao ADM</b>. O abastecimento entra na folha quando o ADM liberar.</li>
  <li><b>Sem internet?</b> Pode continuar lançando. Os dados ficam guardados no aparelho e sobem sozinhos quando a internet voltar (veja o aviso no alto da tela).</li></ol></section>`}
 
