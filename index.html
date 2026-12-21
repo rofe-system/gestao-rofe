@@ -291,8 +291,8 @@ html.ovl #tp,html.ovl #ov,html.ovl body>aside,html.ovl #ph,html.ovl #m{visibilit
 .abpbtn.sel{border-style:solid!important;border-color:#1d4ed8!important;background:rgba(37,99,235,.06)!important}.abpbi{font-size:24px;flex:none}
 .abpbt{display:flex;flex-direction:column;min-width:0;flex:1}.abpbt b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.abpbt small{color:var(--mut);font-size:13px}
 .abpbc{font-size:13px;font-weight:800;color:#1d4ed8;flex:none}
-.abfg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.abfd2{display:flex;flex-direction:column;gap:6px}.abfd2 label,.abfrm .ablab{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.abfd2 label small{text-transform:none;letter-spacing:0;font-weight:600}.abfd2 input{min-height:52px;font-size:19px;font-weight:700;border-radius:14px}#ab_n{text-transform:uppercase}
+.abfg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.abfd2{display:flex;flex-direction:column;gap:6px}.abfd2 label,.abfrm .ablab{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px;font-weight:900;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}.abfd2 label::before,.abfrm .ablab::before{content:"";width:4px;height:15px;border-radius:2px;background:#3b82f6;flex:none}
+.abfd2 label small{text-transform:none;letter-spacing:0;font-weight:600;color:var(--mut)}#ab_ku{align-self:flex-start;white-space:nowrap;max-width:100%;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.6);color:var(--ink);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;line-height:1.3;padding:5px 12px}#ab_ku b{font-weight:900;color:var(--ink)}#ab_ku:empty{display:none}.abfd2 input{min-height:52px;font-size:19px;font-weight:700;border-radius:14px}#ab_n{text-transform:uppercase}
 .abfrb{display:flex;flex-direction:column;align-items:stretch;gap:2px}.abfrb .abbtn1{width:100%}
 dialog.abps{border:0;padding:0;width:min(560px,100%);max-width:100%;height:min(720px,100%);max-height:100%;border-radius:22px;background:var(--pn);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}dialog.abps::backdrop{background:rgba(5,15,35,.55)}
 .abpsw{display:flex;flex-direction:column;height:100%}.abpsh{display:flex;gap:10px;align-items:center;padding:14px;border-bottom:1px solid var(--ln)}
@@ -3301,7 +3301,7 @@ function abForm(id){if(!abPode()){alert(P('ab_lancar')?'Esta folha já foi encer
  <span class="ablab" id="ab_pl">Placa</span>
  <button type="button" class="abpbtn" id="ab_pb" aria-labelledby="ab_pl ab_pb" onclick="abPlBusca()"></button>
  <div class="abfg2">${hora?`<div class="abfd2"><label for="ab_h">Hora</label><input id="ab_h" type="time" value="${x?esc(x.h):''}"></div>`:''}
-  <div class="abfd2"><label for="ab_k">KM <small id="ab_ku"></small></label><input id="ab_k" type="text" inputmode="numeric" autocomplete="off" placeholder="KM do painel" value="${x&&x.km!=null?esc(x.km):''}"></div>
+  <div class="abfd2"><label for="ab_k">KM</label><input id="ab_k" type="text" inputmode="numeric" autocomplete="off" placeholder="KM do painel" aria-describedby="ab_ku" value="${x&&x.km!=null?esc(x.km):''}"><small id="ab_ku" role="note"></small></div>
   <div class="abfd2"><label for="ab_l">Litros</label><div class="abuw"><input id="ab_l" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${x?esc(abL(x.l)):''}"><span aria-hidden="true">L</span></div></div></div>
  <div class="abfd2"><label for="ab_n">Motorista</label><input id="ab_n" type="text" list="ab_nl" autocomplete="off" autocapitalize="characters" placeholder="Nome do motorista" value="${x?esc(x.n||''):''}"><datalist id="ab_nl"></datalist></div>
  <div id="ab_m" role="alert"></div>
@@ -3310,7 +3310,7 @@ function abForm(id){if(!abPode()){alert(P('ab_lancar')?'Esta folha já foi encer
   if(!p){b.classList.remove('sel');b.innerHTML='<span class="abpbi">🔎</span><span class="abpbt"><b>Buscar placa</b><small>Toque e digite a placa ou o modelo</small></span>';$('#ab_ku').textContent='';return}
   const h=abHistP(p).filter(y=>y.id!==id),u=h[h.length-1],pi=abPlInfo(p);b.classList.add('sel');
   b.innerHTML=`${xPl(p)}<span class="abpbt"><b>${esc(abPlDesc(pi)||'—')}</b><small>${u?`Último: ${abDBR(u.dia)} · KM ${abK(u.km)} · ${abL(u.l)} L`:'Primeiro abastecimento desta placa'}</small></span><span class="abpbc">Trocar</span>`;
-  $('#ab_ku').textContent=u?'· último '+abK(u.km):'';if(u&&u.n&&!$('#ab_n').value)$('#ab_n').value=u.n};
+  $('#ab_ku').innerHTML=u?'<span aria-hidden="true">🛣️</span>Último: <b>'+abK(u.km)+'</b>':'';if(u&&u.n&&!$('#ab_n').value)$('#ab_n').value=u.n};
  $('#ab_p').onchange=pInfo;pInfo();{const hv=$('#ab_hv');if(hv){clearInterval(window._abHT);window._abHT=setInterval(()=>{if(!document.body.contains(hv))return clearInterval(window._abHT);hv.textContent=abAgora()},15000)}}
  abMaiusc($('#ab_n'));
  abLitMask($('#ab_l'));
