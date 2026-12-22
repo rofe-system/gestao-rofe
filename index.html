@@ -1052,6 +1052,10 @@ button.abate{cursor:pointer}button.abate:hover{border-color:#1d4ed8!important}
 .dslck input{width:20px;height:20px;flex:none}
 .dslpe label span{display:flex;flex-direction:column;min-width:0}.dslpe small{color:var(--mut);font-size:12px}
 
+
+.abdifr b.abdmed{color:#b45309}.abdifr b small{font-size:.75em;font-weight:600;opacity:.8}.abdtot{font-size:1.15em}.abdnt{margin:6px 0 0;font-size:13px}.tqrd{display:block;color:#ffd24a!important;margin-top:2px}
+
+.abdres{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:10px 0;padding:12px;border-radius:12px;background:var(--pn);border:2px solid var(--ln)}.abdres>span{font-weight:800;font-size:15px}.abdres>b{font-size:30px;font-weight:900;line-height:1.1}.abdres>small{color:var(--mut);font-size:13px}.abdres .abdfx{font-size:15px;color:inherit;font-weight:600;opacity:.85}.abdres b.abdmed{color:#c2410c}.abdres b.abbad{color:#c8102e}.abdres b.abok{color:#15803d}html.dark .abdres b.abdmed{color:#fb923c}html.dark .abdres b.abbad{color:#ff6b78}html.dark .abdres b.abok{color:#4ade80}
 </style>
 </head>
 <body>
@@ -1148,7 +1152,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var l=document.getEl
 <div id="in1"><p class="iq">Qual sistema você quer abrir?</p><div id="ust" hidden></div>
 <div class="ch2 ch3"><button type="button" id="cp" onclick="escolha('pneus')"><svg class="ti" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 5.8V8M12 16v2.2M5.8 12H8M16 12h2.2" stroke-linecap="round"/></svg><b>Sistema de Pneus</b><small>Estoque, frota, recapagem e medições.</small></button><button type="button" id="cm2" onclick="abrirManut()">🔧<b>Manutenção de Frota</b><small>Inspeção e manutenção dos veículos da frota.</small></button><button type="button" id="cn" onclick="abrirNF()">🧾<b>Notas Fiscais</b><small>NFs dos caminhões da base, com foto ou digitadas.</small></button><button type="button" id="ca" onclick="abrirAbast()">⛽<b>Abastecimentos</b><small>Folha diária de entrada e saída de combustível.</small></button></div>
 <p class="devt">🚧 Projeto em Desenvolvimento. Aguarde atualizações para melhores experiências :)</p>
-<p class="devt devv" id="rofever">Versão 4.8</p>
+<p class="devt devv" id="rofever">Versão 5.0</p>
 </div>
 <div id="in3" hidden><p class="iq" id="in3q">Como você quer usar o sistema de pneus?</p><div class="ch2"><button type="button" id="cm" onclick="modo('mobile')">📱<b>Versão mobile</b><small>Menu compacto, botões grandes. Ideal para celular e tablet.</small></button><button type="button" id="cd" onclick="modo('desktop')">🖥️<b>Versão desktop</b><small>Menu lateral e tabelas completas. Ideal para computador.</small></button></div><label class="vsem"><input type="checkbox" id="vsem"><span><b>📌 Usar sempre esta versão neste aparelho</b><small>Marque e escolha acima: da próxima vez o sistema já abre direto nela, sem perguntar. Dá para mudar quando quiser no menu da sua foto › <b>Versão do sistema</b>.</small></span></label><button type="button" class="bk" onclick="voltarEsc()">← Voltar</button></div>
 <div id="in2" hidden><h2 id="in2t">Preparando o sistema…</h2><div class="pb"><i id="pbi"></i></div><ul id="ls"></ul></div>
@@ -2531,7 +2535,8 @@ function fecharNF(){const w=document.getElementById('nfw');if(w)w.hidden=true}
    fil, dia, st:'aberta'|'fechada', cri:{u,em}, fch:{u,em}
    cab: {bi: bomba inicial, sal: saldo do tanque (L), m1/m2/m3: medições (régua), m1h/m2h/m3h: horários}
    it/{id}: {h: hora, p: placa, km, l: litros, n: motorista, u: quem lançou, em}
-   rec: {on, nf, forn, lnf: litros da NF, am/al: antes da descarga (medição/litros), dm/dl: após a descarga}
+   rec: {on, nf, forn, lnf: litros da NF, am/al/amh: antes da descarga (medição/litros/hora), dm/dl/dmh: após a descarga}
+        tanque depois da descarga = litros antes (régua) + litros da NF; a régua depois só mostra a diferença
    fe:  {bf: bomba final, obs, fr: frentista, resp: responsável do transporte}
  Acessos: sis_abast (abrir) · ab_lancar (preencher a folha aberta) · ab_editar (reabrir folha fechada)
           ab_excluir (apagar folha inteira) · ab_relatorio (ver todas as filiais) */
@@ -2617,7 +2622,7 @@ function abTrnTxt(v,gravado){if(v==null||v==='')return'<b class="abtrn0">— L</
  return gravado!=null?`<b>${abLi(gravado)}</b><small>valor gravado</small>`:'<b class="abbad">fora da tabela</b><small>use de 1 a 191 cm</small>'}
 /* campo da régua: medida inteira em cm e, ao lado, os litros pela tabela TRN */
 function abRegua(sec,k,lab,dis,lk,hr){const f=abCur(),o=((f&&f[sec])||{}),v=o[k],id='ab_'+sec+'_'+k,c=((f&&f.cab)||{});
- return`<div class="abfd abreg"><label for="${id}">${lab}${hr?`<span class="abauto" data-ab="${k}h">${c[k+'h']?'🕐 '+esc(c[k+'h']):'🕐 automático'}</span>`:''}</label>
+ return`<div class="abfd abreg"><label for="${id}">${lab}${hr?`<span class="abauto" data-ab="${k}h">${(sec==='cab'?c:o)[k+'h']?'🕐 '+esc((sec==='cab'?c:o)[k+'h']):'🕐 automático'}</span>`:''}</label>
  <div class="abregr"><div class="abcmw"><input id="${id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" data-s="${sec}" data-k="${k}" data-t="cm"${lk?` data-lk="${lk}"`:''} value="${esc(abCm(v))}" placeholder="0"${dis?' disabled':''}><span>cm</span></div>
  <div class="abtrnv" data-trnv="${id}" aria-live="polite">${abTrnTxt(v,lk?o[lk]:null)}</div></div><small class="abtrnm" data-trnm="${id}" role="alert"></small></div>`}
 /* enquanto digita: só números e mostra os litros na hora */
@@ -2635,7 +2640,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.closest||!t.cl
   if(m)m.textContent='';t.value=v==null?'':String(v);abCampo(t.dataset.s,t.dataset.k,v);
   /* litros pela tabela TRN gravados junto: saldo do tanque (2ª medição) e litros antes/depois da descarga */
   const lk=t.dataset.lk;if(lk)abCampo(t.dataset.s,lk,abTRN(v));
-  if(t.dataset.s==='cab'&&/^m[123]$/.test(t.dataset.k)){const hk=t.dataset.k+'h',h=v!=null?abAgora():null;abCampo('cab',hk,h);const sp=document.querySelector('#abm [data-ab="'+hk+'"]');if(sp)sp.textContent=h?'🕐 '+h:'🕐 automático'}
+  if(t.dataset.s==='cab'&&/^m[123]$/.test(t.dataset.k)||t.dataset.s==='rec'&&/^(am|dm)$/.test(t.dataset.k)){const hk=t.dataset.k+'h',h=v!=null?abAgora():null;abCampo(t.dataset.s,hk,h);const ti=document.getElementById('ab_'+t.dataset.s+'_'+hk);if(ti)ti.value=h||'';const sp=document.querySelector('#abm [data-ab="'+hk+'"]');if(sp)sp.textContent=h?'🕐 '+h:'🕐 automático'}
   abResumo();return}
  if(t.type==='checkbox')v=t.checked?true:null;
  else if(tp==='time'||tp==='txt')v=t.value.trim().replace(/\s+/g,' ')||null;
@@ -2648,15 +2653,29 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.closest||!t.cl
 document.addEventListener('focusout',e=>{if(!_abSujo||!e.target.closest||!e.target.closest('#abm'))return;setTimeout(()=>{const a=document.activeElement;if(_abSujo&&!(a&&a.closest&&a.closest('#abm')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){_abSujo=0;abTela()}},250)});
 /* números calculados (total, diferença de recebimento, conferência da bomba) */
 function abCalc(f){const c=(f&&f.cab)||{},r=(f&&f.rec)||{},e=(f&&f.fe)||{},tot=abTot(f),o={tot,n:abItens(f).length};
- const al=r.on?abVolR(r.am,r.al):null,dl=r.on?abVolR(r.dm,r.dl):null;if(dl!=null&&al!=null)o.dif=o.rec=dl-al;if(r.dm!=null&&r.am!=null)o.recm=+r.dm-+r.am;
+ const al=r.on?abVolR(r.am,r.al):null,dl=r.on?abVolR(r.dm,r.dl):null,nf=r.on&&r.lnf!=null&&+r.lnf>0?+r.lnf:null;o.ra=al;o.rd=dl;o.lnf=nf;o.cma=r.on&&r.am!=null?+r.am:null;o.cmd=r.on&&r.dm!=null?+r.dm:null;
+ /* descarga: o tanque fica com (régua antes + litros da nota fiscal). A régua depois da descarga é aproximada: só mostra a diferença */
+ if(dl!=null&&al!=null)o.regua=dl-al;o.rec=nf!=null?nf:o.regua!=null?o.regua:null;if(nf!=null&&al!=null){o.esd=al+nf;if(dl!=null)o.rdif=dl-o.esd}if(r.dm!=null&&r.am!=null)o.recm=+r.dm-+r.am;
  /* marcador da bomba: número acumulado. Saída do dia = leitura final − leitura inicial (nunca é o volume do tanque) */
  o.mi=c.bi!=null?+c.bi:null;o.mf=e.bf!=null?+e.bf:null;/* marcador da bomba: só registro, não entra em nenhum cálculo */
  /* régua (tabela TRN): volume do tanque na abertura e no fechamento; conferência do estoque */
  o.v1=abVolR(c.m1,null);o.v2=abVolR(c.m2,c.sal);if(o.v1!=null){o.esp=o.v1+(o.rec||0)-tot;if(o.v2!=null)o.est=o.v2-o.esp}return o}
+/* resumo da descarga (igual à folha de papel):
+   diferença de recebimento = (saldo após a descarga − litros da NF) − saldo antes da descarga */
+function abDifH(k){const sg=x=>(x>0?'+':x<0?'−':'')+abLi(Math.abs(x)),cm=x=>x!=null?abCm(x)+' cm · ':'',row=(a,sm,b,c)=>`<div class="abdifr${c&&/abdtot|abdres/.test(c)?' '+c:''}"><span>${a}${sm?'<small>'+sm+'</small>':''}</span><b${c?' class="'+c+'"':''}>${b}</b></div>`;
+ if(k.ra==null&&k.rd==null&&k.lnf==null)return'<span class="xmu">Preencha os litros da nota fiscal e a medida antes e depois da descarga.</span>';
+ let h=row('Saldo antes da descarga',cm(k.cma)+'régua (tabela TRN)',k.ra!=null?abLi(k.ra):'—')+row('Nota fiscal','litros comprados',k.lnf!=null?abLi(k.lnf):'<span class="abbad">informe</span>')
+  +row('Saldo após a descarga',cm(k.cmd)+'régua (tabela TRN)',k.rd!=null?abLi(k.rd):'—');
+ if(k.rdif!=null){const p=k.lnf?Math.abs(k.rdif)/k.lnf*100:0,c=Math.abs(k.rdif)<.5?'abok':p>2?'abbad':'abdmed';
+  h+=`<div class="abdres"><span>Diferença de recebimento</span><small class="abdfx">(${(x=>Math.round(x).toLocaleString('pt-BR'))(k.rd)} − ${(x=>Math.round(x).toLocaleString('pt-BR'))(k.lnf)}) − ${(x=>Math.round(x).toLocaleString('pt-BR'))(k.ra)} =</small><b class="${c}">${sg(k.rdif)}</b><small>${p.toFixed(1).replace('.',',')}% da nota fiscal${k.rdif<0?' · veio a menos pela régua':k.rdif>0?' · veio a mais pela régua':''}</small></div>`;
+  h+=row('Tanque fica com','saldo antes + nota fiscal (entra no estoque)',abLi(k.esd),'abok abdtot')+'<p class="abmut abdnt">A régua logo depois da descarga é aproximada. O estoque usa os litros da nota fiscal; a diferença de recebimento fica registrada na folha, no PDF e no relatório do mês.</p>'}
+ else if(k.lnf==null&&k.regua!=null)h+=row('Recebido pela régua','saldo após − saldo antes',sg(k.regua))+'<p class="abmut abdnt">Informe os litros da nota fiscal para calcular a diferença de recebimento.</p>';
+ else if(k.esd!=null)h+=row('Tanque fica com','saldo antes + nota fiscal',abLi(k.esd),'abok abdtot');
+ return h}
 function abResumo(){const f=abCur(),k=abCalc(f),q=s=>document.querySelector('#abm [data-ab="'+s+'"]');
  const set=(s,h)=>{const e=q(s);if(e)e.innerHTML=h};
  set('tot',abL(k.tot)+' L');set('rs',abRS(abCusto(abItens(f))));set('tot2',abL(k.tot)+' L');set('n',String(k.n));
- set('dif',k.rec==null&&k.recm==null?'<span class="xmu">Preencha a medida antes e depois da descarga.</span>':`<div class="abdifr"><span>Diesel recebido<small>litros depois − litros antes (tabela TRN)</small></span><b class="${k.rec!=null&&k.rec<0?'abbad':'abok'}">${k.rec==null?'—':(k.rec>0?'+':'')+abLi(k.rec)}</b></div><div class="abdifr"><span>Diferença da medida<small>medida depois − medida antes</small></span><b>${k.recm==null?'—':(k.recm>0?'+':'')+abCm(k.recm)+' cm'}</b></div>`);
+ set('dif',abDifH(k));
  const c=(f&&f.cab)||{},e=(f&&f.fe)||{},L=(t,v,cl)=>`<div class="abdifr${cl?' '+cl:''}"><span>${t}</span><b>${v}</b></div>`;
  set('conf',L('Leitura inicial<small>abertura</small>',k.mi!=null?abNF(k.mi):'—')+L('Leitura final<small>fechamento</small>',k.mf!=null?abNF(k.mf):'—')+'<p class="abmut" style="margin:6px 0 0">Só para registro. Não entra nos cálculos da folha.</p>');
  set('est',k.v1==null?'<span class="xmu">Preencha a 1ª medição da régua na abertura.</span>':
@@ -2939,7 +2958,7 @@ function abMensalPdf(m,fil){const D=abMensalDados(m,fil);if(!D.FL.length&&!D.IT.
  tit('Folhas do dia');tabela([{t:'Data',w:140},{t:'Abast.',w:90,a:'right'},{t:'Litros',w:140,a:'right'},{t:'Marcador final',w:150,a:'right'},{t:'Recebido',w:150,a:'right'},{t:'Sobra/falta',w:160,a:'right'},{t:'Assinada',w:130},{t:'Situação',w:LW-960}],
   D.dias.map(({f,k})=>f.sd?[abDBR(f.dia),'—','—','—','—','—','—',{t:'Sem abastecimento: '+f.sd.m,c:'#b00020'}]:[abDBR(f.dia),k.n,abL(k.tot),k.mf!=null?abNF(k.mf):'—',k.rec?abLi(k.rec):'—',k.est!=null?{t:(k.est>0?'+':'')+abLi(k.est),c:Math.abs(k.est)>100?'#b00020':'#111'}:'—',f.fe&&f.fe.assF?'Sim · '+f.fe.assF.h:{t:'Não',c:'#b00020'},f.st==='fechada'?(f.fch&&f.fch.auto?'Fechada às 22:00':'Fechada'):'Aberta']));
  /* recebimentos */
- tit('Recebimentos de diesel');tabela([{t:'Data',w:160},{t:'Nota fiscal',w:240},{t:'Fornecedor',w:360},{t:'Litros (régua TRN)',w:LW-760,a:'right'}],D.rec.map(({f,k})=>[abDBR(f.dia),f.rec.nf||'—',f.rec.forn||'—',k.rec!=null?abLi(k.rec):'—']),'Nenhuma descarga de diesel no mês.');
+ tit('Recebimentos de diesel');tabela([{t:'Data',w:140},{t:'Nota fiscal',w:180},{t:'Fornecedor',w:250},{t:'Litros da NF',w:180,a:'right'},{t:'Saldo após',w:180,a:'right'},{t:'Dif. recebimento',w:LW-930,a:'right'}],D.rec.map(({f,k})=>[abDBR(f.dia),f.rec.nf||'—',f.rec.forn||'—',k.lnf!=null?abLi(k.lnf):k.rec!=null?abLi(k.rec)+' (régua)':'—',k.rd!=null?abLi(k.rd):'—',k.rdif!=null?(k.rdif>0?'+':k.rdif<0?'−':'')+abLi(Math.abs(k.rdif)):'—']),'Nenhuma descarga de diesel no mês.');
  /* alertas */
  tit('Alertas de consumo');tabela([{t:'Data',w:140},{t:'Placa',w:140},{t:'Motorista',w:300},{t:'km/L',w:120,a:'right'},{t:'Média',w:120,a:'right'},{t:'Situação',w:LW-820}],D.al.map(a=>[abDBR(a.dia),{t:a.p,b:1},a.n||'—',abKml(a.kml),abKml(a.base),{t:a.tipo==='baixo'?Math.round(a.pc)+'% abaixo da média':'KM a conferir',c:'#b00020'}]),'Nenhum alerta de consumo no mês.');
  if(D.sd.length){tit('Dias sem abastecimento');tabela([{t:'Data',w:160},{t:'Motivo',w:400},{t:'Observação',w:LW-560}],D.sd.map(f=>[abDBR(f.dia),f.sd.m,f.sd.obs||'—']))}
@@ -2959,10 +2978,12 @@ function abTqCm(v){if(!(v>0))return 0;for(let i=0;i<AB_TRN.length;i++)if(AB_TRN[
 function abTanque(fil){const hj=abHoje(),F=abDados(fil).filter(f=>f.dia<=hj&&!f.sd).sort((a,b)=>a.dia.localeCompare(b.dia)),A=[];
  F.forEach(f=>{const c=f.cab||{};const v1=abTRN(c.m1);if(v1!=null)A.push({t:f.dia+' '+(c.m1h||c.hi||'00:00'),v:v1,cm:c.m1,tipo:'m1',dia:f.dia,h:c.m1h||c.hi||''});
   const v2=c.m2!=null?abVolR(c.m2,c.sal):null;if(v2!=null)A.push({t:f.dia+' '+(c.m2h||'23:59'),v:v2,cm:c.m2,tipo:'m2',dia:f.dia,h:c.m2h||''})});
+ F.forEach(f=>{const r=f.rec||{},c=f.cab||{};if(!r.on)return;const k=abCalc(f);if(k.ra==null||!r.amh)return;const h=r.amh,v=k.esd!=null?k.esd:k.rd!=null?k.rd:null;if(v==null)return;
+  A.push({t:f.dia+' '+h,v,tipo:'rec',dia:f.dia,h,cm:null,ra:k.ra,lnf:k.lnf,rd:k.rd,rdif:k.rdif})});
  const aj=(((ABAST||{}).tanque)||{})[abFk(fil)];if(aj&&aj.v!=null&&aj.dia<=hj)A.push({t:aj.dia+' '+(aj.h||'00:00'),v:+aj.v,cm:aj.cm,tipo:'aj',dia:aj.dia,h:aj.h||'',u:aj.u});
  if(!A.length)return null;A.sort((a,b)=>a.t.localeCompare(b.t));const an=A[A.length-1];let sai=0,ent=0,ns=0;
  F.forEach(f=>{if(f.dia<an.dia)return;abItens(f).forEach(x=>{if(f.dia+' '+(x.h||'00:00')>an.t){sai+=+x.l||0;ns++}});
-  const r=f.rec&&f.rec.on?abCalc(f).rec:null;if(r>0&&(f.dia>an.dia||f.dia===an.dia&&an.tipo==='m1'))ent+=r});
+  const k=f.rec&&f.rec.on?abCalc(f):null,r=k?k.rec:null;if(r>0&&!(k.ra!=null&&f.rec.amh)&&(f.dia>an.dia||f.dia===an.dia&&an.tipo==='m1'))ent+=r});
  const v=Math.max(0,an.v+ent-sai),ft=F.find(f=>f.dia===hj),kh=ft?abCalc(ft):null;
  return{v,an,sai,ent,ns,velho:an.dia<abDd(2),hoje:{sai:kh?kh.tot:0,ent:kh&&kh.rec>0?kh.rec:0}}}
 /* holograma do tanque (SVG): cilindro deitado, diesel na cor do nível, linhas de 6.000 e 9.000 L */
@@ -3000,12 +3021,12 @@ function abTqPrevH(fil,t){const p=abTqPrev(fil,t);if(!p)return t?'<div class="tq
  const d=Math.floor(p.dias),c=p.dias<=3?'r':p.dias<=7?'a':'g',q=x=>x<1?'menos de 1 dia':Math.floor(x)+' dia'+(Math.floor(x)===1?'':'s'),dm=x=>abDBR(x).slice(0,5)+' ('+abSem(x).slice(0,3)+')';
  return`<div class="tqprev tqp-${c}"><span>Previsão</span><b>${d<1?'Acaba hoje':'Dura ~'+q(p.dias)}</b><small>${d<1?'Peça diesel agora':'acaba por volta de '+dm(p.fim)}</small>
  <div class="tqpg"><div><i>Média por dia</i><em>${abL(p.med)} L</em><small>últimos ${p.n} dia(s)</small></div><div><i>Chega a ${AB_TQ_VERM.toLocaleString('pt-BR')} L</i><em>${t.v<=AB_TQ_VERM?'já chegou':p.dv<1?'hoje':dm(p.ver)}</em><small>${t.v<=AB_TQ_VERM?'nível vermelho':'em '+q(p.dv)}</small></div><div><i>Para encher</i><em>${abLi(p.encher)}</em><small>até ${AB_TQ_CAP.toLocaleString('pt-BR')} L</small></div></div></div>`}
-function abTqCard(fil,t){const v=t?t.v:null,cor=t?abTqCor(v):'n',pc=t?Math.min(100,v/AB_TQ_CAP*100):0,an=t&&t.an,orig={m1:'1ª medição da abertura',m2:'2ª medição do fechamento',aj:'ajuste do nível'};
+function abTqCard(fil,t){const v=t?t.v:null,cor=t?abTqCor(v):'n',pc=t?Math.min(100,v/AB_TQ_CAP*100):0,an=t&&t.an,orig={m1:'1ª medição da abertura',m2:'2ª medição do fechamento',aj:'ajuste do nível',rec:'descarga de diesel'};
  return`<section class="tqcard tq-${cor}"><div class="tqhd"><div><h2>🛢️ Tanque de diesel</h2><p>${esc(cidT(fil))} · capacidade ${AB_TQ_CAP.toLocaleString('pt-BR')} L</p></div><div class="tqbt">${isAdm()||P('ab_lancar')?`<button type="button" class="abbtn2" onclick="abTqAjusta('${esc(fil)}')">📏 Medir agora</button>`:''}${P('sis_abast')?`<button type="button" class="abbtn2 tqntf" onclick="dslNotificar('${esc(fil)}')">📣 Notificar</button>`:''}</div></div>
  <div class="tqgrid"><div class="tqholo">${abTqSvg(v||0,'tq'+abFk(fil))}</div>
  <div class="tqnum" aria-live="polite">${t?`<span class="tqlab">Diesel no tanque</span><b class="tqv">${Math.round(v).toLocaleString('pt-BR')}<small> L</small></b><span class="tqpc">${pc.toFixed(0)}% da capacidade</span><span class="tqst">${abTqTx[cor]}</span>
   <div class="tqbar" aria-hidden="true"><i style="width:${pc}%"></i></div>`:'<span class="tqlab">Sem medição</span><b class="tqv">—</b><span class="tqpc">Faça a 1ª medição da régua na folha ou toque em Medir agora.</span>'}</div></div>
- ${t?`<div class="tqmov"><div><span>Medição da régua</span><b>${abLi(an.v)}</b><small>${an.cm!=null?abCm(an.cm)+' cm · ':''}${orig[an.tipo]} · ${abDBR(an.dia)}${an.h?' '+esc(an.h):''}</small></div>
+ ${t?`<div class="tqmov">${an.tipo==='rec'?`<div><span>Depois da descarga</span><b>${abLi(an.v)}</b><small>${an.lnf!=null?'régua antes '+abLi(an.ra)+' + NF '+abLi(an.lnf):'régua depois da descarga'} · ${abDBR(an.dia)}${an.h?' '+esc(an.h):''}</small>${an.rdif!=null?`<small class="tqrd">saldo após (régua) ${abLi(an.rd)} · diferença de recebimento ${an.rdif>0?'+':an.rdif<0?'−':''}${abLi(Math.abs(an.rdif))}</small>`:''}</div>`:`<div><span>Medição da régua</span><b>${abLi(an.v)}</b><small>${an.cm!=null?abCm(an.cm)+' cm · ':''}${orig[an.tipo]} · ${abDBR(an.dia)}${an.h?' '+esc(an.h):''}</small></div>`}
   <div><span>Saídas depois</span><b class="out">− ${abLi(t.sai)}</b><small>${t.ns} abastecimento(s) lançados</small></div><div><span>Entradas depois</span><b class="in">+ ${abLi(t.ent)}</b><small>diesel recebido</small></div>
   <div class="tot"><span>Tem agora</span><b>${abLi(v)}</b><small>atualiza sozinho a cada lançamento</small></div></div>
   ${t.velho?`<p class="tqwarn">⚠ A última medição da régua tem mais de 2 dias. Para o número ficar exato, faça uma nova medição.</p>`:''}
@@ -3481,9 +3502,9 @@ function abVFolha(){const hj=abHoje(),f=abCur(),NS=AB_ST.length;
   ${it.length?`<div class="abls">${it.map(x=>`<div class="abit"><div class="abitl">${xPl(x.p)}<span>${esc(x.h||'')} · KM ${abK(x.km)}</span><small>${esc(x.n||'')}</small></div><div class="abitr"><b>${abL(x.l)} L</b>${pode?`<span><button type="button" onclick="abForm('${x.id}')" aria-label="Editar abastecimento da placa ${esc(x.p)}">✏️</button><button type="button" onclick="abDel('${x.id}')" aria-label="Apagar abastecimento da placa ${esc(x.p)}">🗑️</button></span>`:''}</div></div>`).join('')}</div>`:`<p class="abvz">Nenhum abastecimento lançado ainda.</p>`}
   <div class="abtot"><span>Total de saída<small data-ab="rs">${abRS(abCusto(it))}</small></span><b data-ab="tot">${abL(k.tot)} L</b></div>`;
  if(st===3)corpo=`<div class="absn"><button type="button" class="${r.on?'on':''}" onclick="abRec(true)"${dis?' disabled':''}>✅ Sim, teve descarga</button><button type="button" class="${r.no?'on':''}" onclick="abRec(false)"${dis?' disabled':''}>Não teve</button></div>
-  ${r.on?`<div class="abfg">${abInp('rec','nf','Nº da nota fiscal','txt','Ex.: 425249',dis)}${abInp('rec','forn','Fornecedor','txt','Ex.: ALE',dis)}</div>
+  ${r.on?`<div class="abfg">${abInp('rec','nf','Nº da nota fiscal','txt','Ex.: 425249',dis)}${abInp('rec','forn','Fornecedor','txt','Ex.: ALE',dis)}${abInp('rec','lnf','Litros da nota fiscal','num','Ex.: 10.000',dis)}${abInp('rec','amh','Horário da descarga','time','',dis)}</div>
   <section class="abgrp"><h4><span aria-hidden="true">⬇</span>Antes da descarga</h4>${abRegua('rec','am','Medida inicial',dis,'al')}</section>
-  <section class="abgrp"><h4><span aria-hidden="true">⬆</span>Depois da descarga</h4>${abRegua('rec','dm','Medida final',dis,'dl')}</section>
+  <section class="abgrp"><h4><span aria-hidden="true">⬆</span>Depois da descarga</h4>${abRegua('rec','dm','Medida final',dis,'dl',1)}</section>
   <div class="abcalc abdif" data-ab="dif"></div>`:''}`;
  if(st===4)corpo=`${fech&&livre?`<p class="abdica ok">🔒 Folha fechada${f.fch&&f.fch.em?' às '+new Date(f.fch.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}. Você ainda pode lançar abastecimentos até as ${AB_FECHA}:00.</p>`:''}
   <section class="abgrp"><h4><span aria-hidden="true">🔢</span>Marcador da bomba</h4><p class="abmut">Leitura do visor no fim do dia. Fica só registrada, não entra nos cálculos.</p><div class="abfg"><div class="abfd abro"><span class="ablab">Leitura inicial</span><b>${c.bi!=null?abNF(c.bi):'—'}</b><small>da abertura</small></div>${abInp('fe','bf','Leitura final','num','Ex.: 931.250',dis)}</div><div class="abcalc abdif" data-ab="conf"></div></section>
@@ -3529,7 +3550,7 @@ function abVRel(){const ini=abPer(),fim=abFim(),FA=abDados(AB.fil),FL=FA.filter(
   ${AL.length?`<div class="abls">${AL.slice(0,20).map(abAleItem).join('')}</div>${AL.length>20?`<p class="abmut">+ ${AL.length-20} alerta(s) no período.</p>`:''}`:'<p class="abvz">✅ Nenhum caminhão com consumo fora do padrão no período.</p>'}</section>
  <section class="abcd"><h3>🚛 Consumo e custo por caminhão</h3>${cons.length?`<div class="abls">${cons.slice(0,15).map(c=>`<button type="button" class="abit abitb" onclick="AB.pp='${esc(c.p)}';abIrV('placa')"><div class="abitl">${xPl(c.p)}<span>${c.n} abastecimento(s) · ${abL(c.l)} L</span><small>${abRS(c.r)}${c.rkm?' · '+abRS(c.rkm)+' por km':''}</small></div><div class="abitr"><b class="${med&&c.kml&&c.kml<med*.85?'abbad':med&&c.kml&&c.kml>med*1.1?'abok':''}">${abKml(c.kml)}</b><small>km/L</small></div></button>`).join('')}</div>`:'<p class="abvz">Sem abastecimentos no período.</p>'}</section>
  <details class="abcd abdet"><summary>👤 Litros por motorista</summary>${ML.length?`<div class="abls">${ML.map(([n,z])=>`<div class="abit"><div class="abitl"><b>${esc(n)}</b><span>${z.n} abastecimento(s)</span></div><div class="abitr"><b>${abL(z.l)} L</b><small>${abRS(z.r)}</small></div></div>`).join('')}</div>`:'<p class="abvz">—</p>'}</details>
- <details class="abcd abdet"><summary>🚚 Recebimentos de diesel</summary>${rec.length?`<div class="abls">${rec.map(f=>{const q=abCalc(f);return`<div class="abit"><div class="abitl"><b>${abDBR(f.dia)}</b><span>NF ${esc(f.rec.nf||'—')} · ${esc(f.rec.forn||'')}</span></div><div class="abitr"><b>${q.rec==null?'—':(q.rec>0?'+':'')+abL(q.rec)+' L'}</b><small>${q.recm==null?'':'medida '+(q.recm>0?'+':'')+abL(q.recm)}</small></div></div>`}).join('')}</div>`:'<p class="abvz">Nenhuma descarga no período.</p>'}</details>
+ <details class="abcd abdet"><summary>🚚 Recebimentos de diesel</summary>${rec.length?`<div class="abls">${rec.map(f=>{const q=abCalc(f);return`<div class="abit"><div class="abitl"><b>${abDBR(f.dia)}</b><span>NF ${esc(f.rec.nf||'—')} · ${esc(f.rec.forn||'')}</span></div><div class="abitr"><b>${q.rec==null?'—':(q.rec>0?'+':'')+abL(q.rec)+' L'}</b><small>${q.rdif!=null?'diferença de recebimento '+(q.rdif>0?'+':q.rdif<0?'−':'')+abL(Math.abs(q.rdif))+' L':q.lnf==null&&q.rec!=null?'pela régua (sem litros da NF)':''}</small></div></div>`}).join('')}</div>`:'<p class="abvz">Nenhuma descarga no período.</p>'}</details>
  ${sd.length?`<details class="abcd abdet"><summary>⛔ Dias sem abastecimento</summary><div class="abls">${sd.map(f=>`<div class="abit"><div class="abitl"><b>${abDBR(f.dia)}</b><span>${esc(f.sd.m)}${f.sd.obs?' · '+esc(f.sd.obs):''}</span></div></div>`).join('')}</div></details>`:''}
  <div class="abrelb"><button type="button" class="abbtn1" onclick="abMensalAbrir()">📄 Relatório do mês (PDF)</button><button type="button" class="abbtn2" onclick="abCsv()">⬇ Planilha (Excel)</button></div>`}
 function abCsv(){const ini=abPer(),FL=abDados(AB.fil).filter(f=>f.dia>=ini).sort((a,b)=>a.dia.localeCompare(b.dia)),n=v=>v==null||v===''?'':String(Math.round(+v*100)/100).replace('.',','),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
@@ -3681,10 +3702,10 @@ function abCanvas(fil,dia){const f=abF(fil,dia);if(!f)return null;const it=abIte
  g.fillStyle='#eef1f6';g.fillRect(tc[0],y,LW,RH);box(tc[0],y,tw[0]+tw[1]+tw[2],RH);tx(`TOTAL: ${it.length} ABASTECIMENTO(S)`,tc[0]+12,y+RH/2,{s:17,b:1});box(tc[3],y,tw[3],RH);tx(abL(k.tot),tc[3]+tw[3]/2,y+RH/2,{s:22,b:1,a:'center',c:'#0b2a6b'});box(tc[4],y,tw[4],RH);tx('LITROS · '+abRS(abCusto(it)),tc[4]+12,y+RH/2,{s:16,b:1,c:'#333',mw:tw[4]-20});y+=RH+30;
  const hw=LW/2,L1=200,rh=56;g.fillStyle='#eef1f6';g.fillRect(X0,y,LW,44);box(X0,y,LW,44);tx('RECEBIMENTO DE DIESEL',W/2,y+22,{s:17,b:1,a:'center'});y+=44;
  if(r.on){const pr=(a,b,c2,d)=>{lab(a,X0,y,L1,rh);val(b,X0+L1,y,hw-L1,rh);lab(c2,X0+hw,y,L1,rh);val(d,X0+hw+L1,y,hw-L1,rh);y+=rh};
-  pr('NF',r.nf||'','FORNECEDOR',r.forn||'');
+  pr('NF',(r.nf||'')+(r.forn?' · '+r.forn:''),'LITROS DA NF',k.lnf!=null?abLi(k.lnf):'');
   box(X0,y,hw,rh);tx('INICIAL (ANTES DA DESCARGA)',X0+12,y+rh/2,{s:15,b:1,c:'#333'});box(X0+hw,y,hw,rh);tx('FINAL (DEPOIS DA DESCARGA)',X0+hw+12,y+rh/2,{s:15,b:1,c:'#333'});y+=rh;
   pr('MEDIDA',r.am!=null?abCm(r.am)+' cm':'','MEDIDA',r.dm!=null?abCm(r.dm)+' cm':'');pr('LITROS (TRN)',abVolR(r.am,r.al)!=null?abLi(abVolR(r.am,r.al)):'','LITROS (TRN)',abVolR(r.dm,r.dl)!=null?abLi(abVolR(r.dm,r.dl)):'');
-  pr('DIF. MEDIDA',k.recm!=null?(k.recm>0?'+':'')+abCm(k.recm)+' cm':'','RECEBIDO',k.rec!=null?(k.rec>0?'+':'')+abLi(k.rec):'')}
+  pr('ANTES + NF',k.esd!=null?abLi(k.esd):'','DIF. RECEBIMENTO',k.rdif!=null?(k.rdif>0?'+':k.rdif<0?'−':'')+abLi(Math.abs(k.rdif)):'')}
  else{box(X0,y,LW,rh);tx('Sem descarga de diesel neste dia.',X0+14,y+rh/2,{s:19,c:'#555'});y+=rh}
  y+=30;g.fillStyle='#eef1f6';g.fillRect(X0,y,LW,44);box(X0,y,LW,44);tx('FECHAMENTO DO DIA',W/2,y+22,{s:17,b:1,a:'center'});y+=44;
  lab('OBS',X0,y,L1,86);box(X0+L1,y,LW-L1,86);{F(19);g.textAlign='left';g.fillStyle='#0b2a6b';const ws=String(e.obs||'').split(/\s+/);let ln='',yy=y+26;for(const w2 of ws){if(g.measureText(ln+' '+w2).width>LW-L1-30){g.fillText(ln,X0+L1+12,yy);ln=w2;yy+=28;if(yy>y+80)break}else ln=ln?ln+' '+w2:w2}if(yy<=y+80)g.fillText(ln,X0+L1+12,yy)}y+=86;
