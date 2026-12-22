@@ -1056,6 +1056,21 @@ button.abate{cursor:pointer}button.abate:hover{border-color:#1d4ed8!important}
 .abdifr b.abdmed{color:#b45309}.abdifr b small{font-size:.75em;font-weight:600;opacity:.8}.abdtot{font-size:1.15em}.abdnt{margin:6px 0 0;font-size:13px}.tqrd{display:block;color:#ffd24a!important;margin-top:2px}
 
 .abdres{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:10px 0;padding:12px;border-radius:12px;background:var(--pn);border:2px solid var(--ln)}.abdres>span{font-weight:800;font-size:15px}.abdres>b{font-size:30px;font-weight:900;line-height:1.1}.abdres>small{color:var(--mut);font-size:13px}.abdres .abdfx{font-size:15px;color:inherit;font-weight:600;opacity:.85}.abdres b.abdmed{color:#c2410c}.abdres b.abbad{color:#c8102e}.abdres b.abok{color:#15803d}html.dark .abdres b.abdmed{color:#fb923c}html.dark .abdres b.abbad{color:#ff6b78}html.dark .abdres b.abok{color:#4ade80}
+
+/* rodízio arrastando */
+.s3[data-pl]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html.dgon,html.dgon *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.s3.dgpre .ty{transform:scale(.94);transition:transform .45s}
+.s3.dgsrc{opacity:.35;filter:grayscale(.6)}
+html.dgon .s3[data-pl]:not(.dgsrc) .b3{outline:2px dashed rgba(59,130,246,.45);outline-offset:3px;border-radius:14px}
+.s3.dgov .b3{outline:3px solid #16a34a!important;outline-offset:3px;background:rgba(22,163,74,.12)!important;transform:scale(1.06)}
+.s3.dgov.dgtr .b3{outline-color:#f59e0b!important;background:rgba(245,158,11,.14)!important}
+.dggh{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;margin:-34px 0 0 -30px;padding:8px 10px;border-radius:16px;background:rgba(15,23,42,.92);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);min-width:60px;will-change:transform}
+.dggh .dgty{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#64748b 0 30%,#111 31% 62%,#2b2b2b 63% 100%);box-shadow:0 0 0 2px #94a3b8}
+.dggh b{font-size:14px;line-height:1.1}.dggh small{font-size:11px;opacity:.75}
+.dggh[data-a]:not([data-a=""])::after{content:attr(data-a);position:absolute;top:100%;margin-top:6px;white-space:nowrap;background:#16a34a;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px}
+.dgdica{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:99px;background:var(--fld);border:1px solid var(--ln);font-size:12.5px}
+.dgtrq{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1152,7 +1167,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var l=document.getEl
 <div id="in1"><p class="iq">Qual sistema você quer abrir?</p><div id="ust" hidden></div>
 <div class="ch2 ch3"><button type="button" id="cp" onclick="escolha('pneus')"><svg class="ti" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 5.8V8M12 16v2.2M5.8 12H8M16 12h2.2" stroke-linecap="round"/></svg><b>Sistema de Pneus</b><small>Estoque, frota, recapagem e medições.</small></button><button type="button" id="cm2" onclick="abrirManut()">🔧<b>Manutenção de Frota</b><small>Inspeção e manutenção dos veículos da frota.</small></button><button type="button" id="cn" onclick="abrirNF()">🧾<b>Notas Fiscais</b><small>NFs dos caminhões da base, com foto ou digitadas.</small></button><button type="button" id="ca" onclick="abrirAbast()">⛽<b>Abastecimentos</b><small>Folha diária de entrada e saída de combustível.</small></button></div>
 <p class="devt">🚧 Projeto em Desenvolvimento. Aguarde atualizações para melhores experiências :)</p>
-<p class="devt devv" id="rofever">Versão 5.0</p>
+<p class="devt devv" id="rofever">Versão 5.1</p>
 </div>
 <div id="in3" hidden><p class="iq" id="in3q">Como você quer usar o sistema de pneus?</p><div class="ch2"><button type="button" id="cm" onclick="modo('mobile')">📱<b>Versão mobile</b><small>Menu compacto, botões grandes. Ideal para celular e tablet.</small></button><button type="button" id="cd" onclick="modo('desktop')">🖥️<b>Versão desktop</b><small>Menu lateral e tabelas completas. Ideal para computador.</small></button></div><label class="vsem"><input type="checkbox" id="vsem"><span><b>📌 Usar sempre esta versão neste aparelho</b><small>Marque e escolha acima: da próxima vez o sistema já abre direto nela, sem perguntar. Dá para mudar quando quiser no menu da sua foto › <b>Versão do sistema</b>.</small></span></label><button type="button" class="bk" onclick="voltarEsc()">← Voltar</button></div>
 <div id="in2" hidden><h2 id="in2t">Preparando o sistema…</h2><div class="pb"><i id="pbi"></i></div><ul id="ls"></ul></div>
@@ -2052,7 +2067,7 @@ function gIr(k,id){$('#gq').value='';$('#gres').innerHTML='';mm(false);if(k==='v
 const tb=(v,p)=>{const t=tAt(v.placa,p),m=t&&minS(t),du=t&&dupOrd(t),dv=!!du,c=!t?'e':dv?'dv '+(du.n===1?'dv1':'dv2'):m===null?'nm':m>=5?'ok':m>=3?'wn':'bd',i=PL(v.tipo).indexOf(p),
  w=m===null?0:Math.max(4,Math.min(100,m/16*100)),bad=t&&t.psi&&+t.psiMin>0&&+t.psiMax>0&&(t.psi<+t.psiMin||t.psi>+t.psiMax),pl=esc(v.placa),
  ob=t&&P('pn_obs')?`<button type="button" class="obq${(t.obs||[]).length?' tem':''}" onclick="obs('${esc(t.id)}')" title="Observações do pneu ${esc(t.id)}" aria-label="Observações do pneu ${esc(t.id)}">${(t.obs||[]).length||''}</button>`:'';
- return`<div class="s3 ${c}" style="--w:${w}%">${ob}${dv?`<i class="ord" aria-hidden="true">${du.n}º</i>`:''}<button type="button" class="b3" onclick="slot('${pl}',${i})" aria-label="${t?'Pneu '+esc(t.id)+', '+esc(p)+(m!==null?', sulco '+m+' milímetros':''):'Instalar pneu em '+esc(p)}" title="${t?esc(t.dupDe||t.id)+(dv?(du.n===1?' — REGISTRADO PRIMEIRO AQUI'+(cadD(t)?' em '+cadD(t):'')+'. Repetido depois em: '+du.g.slice(1).map(ondeD).join('; '):' — FOGO REPETIDO ('+du.n+'º registro). O 1º registro é: '+ondeD(du.pri)):'')+(bad?' — PSI fora da faixa':''):'Instalar pneu'}">
+ return`<div class="s3 ${c}" style="--w:${w}%" data-pl="${pl}" data-i="${i}">${ob}${dv?`<i class="ord" aria-hidden="true">${du.n}º</i>`:''}<button type="button" class="b3" onclick="slot('${pl}',${i})" aria-label="${t?'Pneu '+esc(t.id)+', '+esc(p)+(m!==null?', sulco '+m+' milímetros':''):'Instalar pneu em '+esc(p)}" title="${t?esc(t.dupDe||t.id)+(dv?(du.n===1?' — REGISTRADO PRIMEIRO AQUI'+(cadD(t)?' em '+cadD(t):'')+'. Repetido depois em: '+du.g.slice(1).map(ondeD).join('; '):' — FOGO REPETIDO ('+du.n+'º registro). O 1º registro é: '+ondeD(du.pri)):'')+(bad?' — PSI fora da faixa':''):'Instalar pneu'}">
  <span class="ty"><i class="rim"></i>${t?'':'<i class="pl">+</i>'}</span>
  ${t?`<span class="lb3"><b>${dv?(du.n===1?'✓ ':'⚠ '):''}${esc(dv?t.dupDe||t.id:t.id)}</b><span>${dv?(du.n===1?'1º registro':'repetido'):m===null?'sem medição':m+' mm'}${t.psi?' · '+t.psi+(bad?'⚠':''):''}</span><i class="gg"></i></span>`:'<span class="lb3 vz">instalar</span>'}</button><small>${esc(p)}</small></div>`};
 function vsum(v){const ts=tVe(v.placa),A=ts.flatMap(alr),dvl=ts.map(t=>[t,dupOrd(t)]).filter(x=>x[1]),d1=dvl.filter(x=>x[1].n===1).length,d2=dvl.length-d1,
@@ -2124,7 +2139,7 @@ ins(){const cs=[...new Set(S.veic.map(v=>v.cid).filter(Boolean))].sort(),L=insL(
  tbl(['Caminhão','Filial','Pneus','Última inspeção','Situação',''],l.map(x=>[`<b>${esc(x.v.placa)}</b><br><small>${esc(x.v.modelo||'')}</small>`,x.v.cid?cidH(x.v.cid):'—',x.ts.length,x.mn===null?'—':x.mn===0?'hoje':x.mn===1?'ontem':'há '+x.mn+' dias',`<span class="tg ${TG[x.st][0]}">${TG[x.st][1]}${x.st==='nunca'?' ('+x.sem+' pneu'+(x.sem>1?'s':'')+')':x.st==='venc'?' há '+(x.mx-30)+' d':x.st==='breve'?' · '+x.rest+' d':''}</span>`,
   `<div class="ra">${P('pn_inspecionar')?bt('📋 Inspecionar',`ib('${esc(x.v.placa)}')`,'p'):''}${bt('🗺️ Mapa',`view='map';q='${esc(x.v.placa)}';draw();scrollTo(0,0)`)}</div>`]),'Nenhum caminhão neste filtro.')},
 map(){const nfc={};Object.values(NFS||{}).forEach(n=>{if(n&&n.pneu)nfc[n.placa]=(nfc[n.placa]||0)+1});const cs=[...new Set([...CID,...S.veic.map(v=>v.cid).filter(Boolean)])],cmp=v=>PL(v.tipo).every(p=>!!tAt(v.placa,p)),l=S.veic.filter(v=>(ft==='todos'||v.tipo===ft)&&(fc==='todos'||v.cid===fc)&&(fm==='todos'||(fm==='comp')===cmp(v))&&(v.placa+v.modelo+(v.cid||'')).toLowerCase().includes(q.toLowerCase())),nc=S.veic.filter(cmp).length;
- return`<h2>Mapa dos pneus</h2><p class="sub">Toque num pneu para ver as ações, ou no <b>+</b> para instalar. <span class="lgd"><span><i class="ok"></i>5 mm ou mais</span><span><i class="wn"></i>3 a 5 mm</span><span><i class="bad"></i>abaixo de 3 mm</span>${S.tires.some(t=>t.dupDe||dvOf(t).length)?'<span><i class="d1"></i>fogo: 1º registro</span><span><i class="d2"></i>fogo repetido</span>':''}</span></p><div class="tb">${srch()}<select aria-label="Tipo de caminhão" onchange="ft=this.value;draw()"><option value="todos">Todos os tipos</option>${Object.keys(LAY).map(k=>`<option value="${k}"${k===ft?' selected':''}>${LAY[k].n}</option>`).join('')}</select><select aria-label="Filial" onchange="fc=this.value;draw()"><option value="todos">Todas as filiais</option>${cs.map(c=>`<option value="${esc(c)}"${c===fc?' selected':''}>${esc(cidT(c))}</option>`).join('')}</select><select aria-label="Situação dos pneus" onchange="fm=this.value;draw()"><option value="todos">Todos os carros</option><option value="comp"${fm==='comp'?' selected':''}>Carros completos (${nc})</option><option value="inc"${fm==='inc'?' selected':''}>Carros incompletos (${S.veic.length-nc})</option></select>${P('pn_veiculos')?bt('Novo veículo','nv()','p'):''}</div>${frotaBan()}<p class="sub" style="margin:-4px 0 14px">${l.length} veículo(s)</p>`+
+ return`<h2>Mapa dos pneus</h2><p class="sub">Toque num pneu para ver as ações, ou no <b>+</b> para instalar. <span class="lgd"><span><i class="ok"></i>5 mm ou mais</span><span><i class="wn"></i>3 a 5 mm</span><span><i class="bad"></i>abaixo de 3 mm</span>${S.tires.some(t=>t.dupDe||dvOf(t).length)?'<span><i class="d1"></i>fogo: 1º registro</span><span><i class="d2"></i>fogo repetido</span>':''}</span></p><div class="tb">${srch()}<select aria-label="Tipo de caminhão" onchange="ft=this.value;draw()"><option value="todos">Todos os tipos</option>${Object.keys(LAY).map(k=>`<option value="${k}"${k===ft?' selected':''}>${LAY[k].n}</option>`).join('')}</select><select aria-label="Filial" onchange="fc=this.value;draw()"><option value="todos">Todas as filiais</option>${cs.map(c=>`<option value="${esc(c)}"${c===fc?' selected':''}>${esc(cidT(c))}</option>`).join('')}</select><select aria-label="Situação dos pneus" onchange="fm=this.value;draw()"><option value="todos">Todos os carros</option><option value="comp"${fm==='comp'?' selected':''}>Carros completos (${nc})</option><option value="inc"${fm==='inc'?' selected':''}>Carros incompletos (${S.veic.length-nc})</option></select>${P('pn_veiculos')?bt('Novo veículo','nv()','p'):''}</div>${frotaBan()}<p class="sub" style="margin:-4px 0 14px">${l.length} veículo(s)${P(AP.rz)?`<span class="dgdica">🔄 Rodízio: ${isMob()||matchMedia('(pointer:coarse)').matches?'segure o pneu e arraste':'clique no pneu e arraste'} para outra posição</span>`:''}</p>`+
  (l.length?'<div class="vgr">'+l.map(v=>{const c=tVe(v.placa).length,n=PL(v.tipo).length;return`<div class="vc${(k=>k===2?' dvc d2':k===1?' dvc d1':'')(vDup(v.placa))}"><div class="vh"><div><h3>${esc(v.placa)}</h3><span class="vi">${esc(v.modelo)}${v.cid?' · '+cidH(v.cid):''} · ${LAY[v.tipo].n} · ${c}/${n} pneus</span></div><div class="vhr"><div class="km"><div class="kv"><b>${(+v.km).toLocaleString('pt-BR')}</b><small>km atuais</small></div>${(P('pn_km')?bt('Atualizar KM',`ukm('${esc(v.placa)}')`):'')}</div>${V_.vAcoes(v,nfc[v.placa])}</div></div>${vsum(v)}<div class="mw">${mapa(v)}</div></div>`}).join('')+'</div>':'<div class="em">Nenhum veículo encontrado.</div>')},
 pn(){const N={todos:'Todos os pneus',estoque:'Estoque',frota:'Rodando (montados nos caminhões)',recapagem:'Na recapagem',descartado:'Descartados'},b=S.tires.filter(t=>flt==='todos'||t.status===flt),cd=t=>(V(t.veiculo)||{}).cid||'',u=a=>[...new Set(a.filter(Boolean))].sort(),dias=t=>t.rec?Math.floor((Date.now()-new Date(t.rec+'T12:00'))/864e5):null,sm=a=>a.reduce((x,t)=>x+(+t.custo||0),0),cnt=b.length,
  l=pnRows(),adm=P('pn_custos');
@@ -2243,6 +2258,47 @@ function instMap(v,p){const N=['id','marca','modelo','dim','dot'];let dupGo=fals
   b.scrollIntoView({block:'nearest'})}
  $('#f_i').onchange=()=>{clrDup();clrNi();tg()};tg();
  $('#f_id').oninput=()=>{clrDup();const x=$('#f_id').value.trim(),e=x&&fogoEx(x),y=x&&!e?simF(x):[];$('#fw').innerHTML=e?`<span class="tg bad">PNEU JÁ CAD: <b>${esc(e.status==='frota'?e.veiculo:String(e.status).toUpperCase())}</b></span>`:y.map(o=>`<span class="tg wn">Parecido com ${esc(o.id)} · ${esc(loc(o))}</span>`).join('')}}
+/* ===== RODÍZIO ARRASTANDO O PNEU NO MAPA =====
+   Computador: clica no pneu e arrasta. Celular: segura o dedo no pneu (meio segundo) e arrasta.
+   Solta em outra posição → o sistema pergunta se quer mesmo trocar. Posição ocupada: os dois pneus trocam de lugar.
+   Sem arrastar, o toque continua abrindo o pneu normalmente. */
+const DG={on:0,src:null,t:null,x:0,y:0,sx:0,sy:0,tm:0,gh:null,ov:null,touch:0,raf:0,sup:0};
+function dgSlot(el){const s=el&&el.closest&&el.closest('.s3[data-pl]');return s&&!s.closest('dialog')?s:null}
+function dgPode(s){if(!s||!P(AP.rz))return null;const v=V(s.dataset.pl);if(!v)return null;const p=PL(v.tipo)[+s.dataset.i],t=p!=null&&tAt(v.placa,p);return t&&t.status==='frota'?{v,p,t}:null}
+function dgIni(s,x,y,touch){const o=dgPode(s);if(!o)return false;Object.assign(DG,{src:s,t:o,x,y,sx:x,sy:y,touch,on:0});return true}
+function dgLiga(){if(!DG.src||DG.on)return;DG.on=1;DG.sup=1;document.documentElement.classList.add('dgon');DG.src.classList.add('dgsrc');
+ const g=document.createElement('div');g.className='dggh';g.innerHTML=`<span class="dgty"></span><b>${esc(DG.t.t.id)}</b><small>${esc(DG.t.p)}</small>`;document.body.appendChild(g);DG.gh=g;dgMove(DG.x,DG.y);
+ try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+ const tick=()=>{if(!DG.on)return;const H=innerHeight,z=70;if(DG.y<z)scrollBy(0,-Math.ceil((z-DG.y)/5));else if(DG.y>H-z)scrollBy(0,Math.ceil((DG.y-(H-z))/5));DG.raf=requestAnimationFrame(tick)};DG.raf=requestAnimationFrame(tick)}
+function dgMove(x,y){DG.x=x;DG.y=y;if(!DG.on)return;DG.gh.style.transform=`translate(${x}px,${y}px)`;
+ const el=document.elementFromPoint(x,y),s=dgSlot(el),ok=s&&s!==DG.src;if(DG.ov&&DG.ov!==s)DG.ov.classList.remove('dgov','dgtr');DG.ov=ok?s:null;
+ if(ok){const v=V(s.dataset.pl),p=PL(v.tipo)[+s.dataset.i],o=tAt(v.placa,p);s.classList.add('dgov');s.classList.toggle('dgtr',!!o);DG.gh.dataset.a=o?'troca com '+o.id:'posição '+p}else DG.gh.dataset.a=''}
+function dgFim(drop){cancelAnimationFrame(DG.raf);clearTimeout(DG.tm);const on=DG.on,src=DG.src,t=DG.t,ov=DG.ov;
+ if(DG.gh)DG.gh.remove();if(ov)ov.classList.remove('dgov','dgtr');if(src)src.classList.remove('dgsrc','dgpre');document.documentElement.classList.remove('dgon');
+ Object.assign(DG,{on:0,src:null,t:null,gh:null,ov:null});if(on&&drop&&ov&&t)dgPergunta(t,ov);setTimeout(()=>{DG.sup=0},350)}
+function dgPergunta(o,s){const t=o.t,nv=V(s.dataset.pl),p=PL(nv.tipo)[+s.dataset.i],x=tAt(nv.placa,p),mesmo=nv.placa===o.v.placa;if(!nv||!p||mesmo&&p===o.p)return;
+ const B=v=>`<b class="snx">${esc(v)}</b>`;
+ simNao({ic:'🔄',tipo:'mover',t:mesmo?'Trocar o pneu de posição?':'Mover o pneu para outro caminhão?',sim:x?'Sim, trocar':'Sim, mover',nao:'Cancelar',foco:'nao',
+  m:`<p class="snq"><span class="snk">FOGO:</span> ${B(t.id)} <small>(${esc(o.v.placa)} · ${esc(o.p)})</small><br>vai para ${mesmo?'':'<span class="snk">PLACA:</span> '+B(nv.placa)+' · '}<span class="snk">POSIÇÃO:</span> ${B(p)}</p>
+  ${x?`<p class="snq dgtrq">🔁 O pneu ${B(x.id)} que está em <b>${esc(p)}</b> vai para <b>${esc(o.p)}</b>${mesmo?'':' do caminhão '+esc(o.v.placa)}${/\.$/.test(mesmo?o.p:o.v.placa)?'':'.'}</p>`:''}`}).then(ok=>{if(!ok)return;
+  if(!T(t.id)||t.veiculo!==o.v.placa||t.pos!==o.p){alert('O pneu mudou de lugar enquanto você arrastava. Tente de novo.');return}
+  rodizio(t,nv,p,'');sv();draw();toast('RODÍZIO REGISTRADO!')})}
+/* mouse (computador) */
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||DG.src)return;const s=dgSlot(e.target);if(s&&!e.target.closest('.obq'))dgIni(s,e.clientX,e.clientY,0)},true);
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!DG.src||DG.touch)return;if(!DG.on&&Math.hypot(e.clientX-DG.sx,e.clientY-DG.sy)>8)dgLiga();if(DG.on){e.preventDefault();dgMove(e.clientX,e.clientY)}},true);
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'||!DG.src||DG.touch)return;dgFim(true)},true);
+/* toque (celular): segurar meio segundo sem mexer e então arrastar */
+document.addEventListener('touchstart',e=>{if(DG.src||e.touches.length!==1)return;const s=dgSlot(e.target);if(!s||e.target.closest('.obq'))return;const c=e.touches[0];
+ if(!dgIni(s,c.clientX,c.clientY,1))return;s.classList.add('dgpre');DG.tm=setTimeout(()=>{if(DG.src===s)dgLiga()},450)},{passive:true});
+document.addEventListener('touchmove',e=>{if(!DG.src||!DG.touch)return;const c=e.touches[0];
+ if(!DG.on){if(Math.hypot(c.clientX-DG.sx,c.clientY-DG.sy)>10)dgFim(false);return}if(e.cancelable)e.preventDefault();dgMove(c.clientX,c.clientY)},{passive:false});
+document.addEventListener('touchend',e=>{if(!DG.src||!DG.touch)return;dgFim(true)},{passive:true});
+document.addEventListener('touchcancel',()=>{if(DG.src)dgFim(false)},{passive:true});
+/* depois de arrastar, o clique que vem junto não abre o pneu; segurar o dedo não abre o menu do navegador */
+document.addEventListener('click',e=>{if(DG.sup&&dgSlot(e.target)){e.preventDefault();e.stopPropagation();DG.sup=0}},true);
+document.addEventListener('contextmenu',e=>{if(dgSlot(e.target)&&(DG.src||DG.on))e.preventDefault()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DG.on)dgFim(false)});
+
 function slot(pl,i){const v=V(pl),p=PL(v.tipo)[i],t=tAt(pl,p);
  if(!t){instMap(v,p);return}
  tVer(t.id)}
