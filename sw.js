@@ -3,7 +3,7 @@
    - páginas do site: busca na internet primeiro (sempre a versão nova); sem internet ou internet lenta, usa a cópia guardada
    - bibliotecas do Firebase e fontes: usa a cópia guardada e atualiza por trás
    - o banco de dados e o login do Firebase não passam por aqui */
-const VER='rofe-v23';
+const VER='rofe-v24';
 const BASE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png',
  'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
  'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
@@ -21,3 +21,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(r.mode==='navigate'){e.respondWith(redePrimeiro(r,u.origin+u.pathname,'./'));return}
  if(u.origin===location.origin){e.respondWith(redePrimeiro(r,r));return}
  if(CDN.test(r.url))e.respondWith(caches.match(r).then(m=>{const n=fetch(r).then(x=>guarda(r,x)).catch(()=>m);return m||n}))});
+/* notificações do sistema: ao tocar, abre o app na tela certa */
+self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},url=new URL(d.url||'./',self.registration.scope).href;
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(x=>x.url.indexOf(self.registration.scope)===0);
+  if(c){c.postMessage({rofeNtf:d});return c.focus()}return self.clients.openWindow(url)}))});
