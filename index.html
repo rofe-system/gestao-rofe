@@ -1148,7 +1148,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var l=document.getEl
 <div id="in1"><p class="iq">Qual sistema você quer abrir?</p><div id="ust" hidden></div>
 <div class="ch2 ch3"><button type="button" id="cp" onclick="escolha('pneus')"><svg class="ti" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 5.8V8M12 16v2.2M5.8 12H8M16 12h2.2" stroke-linecap="round"/></svg><b>Sistema de Pneus</b><small>Estoque, frota, recapagem e medições.</small></button><button type="button" id="cm2" onclick="abrirManut()">🔧<b>Manutenção de Frota</b><small>Inspeção e manutenção dos veículos da frota.</small></button><button type="button" id="cn" onclick="abrirNF()">🧾<b>Notas Fiscais</b><small>NFs dos caminhões da base, com foto ou digitadas.</small></button><button type="button" id="ca" onclick="abrirAbast()">⛽<b>Abastecimentos</b><small>Folha diária de entrada e saída de combustível.</small></button></div>
 <p class="devt">🚧 Projeto em Desenvolvimento. Aguarde atualizações para melhores experiências :)</p>
-<p class="devt devv" id="rofever">Versão 4.7</p>
+<p class="devt devv" id="rofever">Versão 4.8</p>
 </div>
 <div id="in3" hidden><p class="iq" id="in3q">Como você quer usar o sistema de pneus?</p><div class="ch2"><button type="button" id="cm" onclick="modo('mobile')">📱<b>Versão mobile</b><small>Menu compacto, botões grandes. Ideal para celular e tablet.</small></button><button type="button" id="cd" onclick="modo('desktop')">🖥️<b>Versão desktop</b><small>Menu lateral e tabelas completas. Ideal para computador.</small></button></div><label class="vsem"><input type="checkbox" id="vsem"><span><b>📌 Usar sempre esta versão neste aparelho</b><small>Marque e escolha acima: da próxima vez o sistema já abre direto nela, sem perguntar. Dá para mudar quando quiser no menu da sua foto › <b>Versão do sistema</b>.</small></span></label><button type="button" class="bk" onclick="voltarEsc()">← Voltar</button></div>
 <div id="in2" hidden><h2 id="in2t">Preparando o sistema…</h2><div class="pb"><i id="pbi"></i></div><ul id="ls"></ul></div>
@@ -3056,9 +3056,10 @@ function ntfSom(){try{if(!ntfSomOk())return false;ntfSomCarrega();
  const a=new Audio(NTF_SOM_MP3);a.volume=.9;const r=a.play();if(r&&r.catch)r.catch(()=>{});return true}catch(e){return false}}
 function ntfSomTg(){ntfCfgSalva({som:!ntfSomOn()});if(ntfSomOn())ntfSom();toast(ntfSomOn()?'SOM DO ROFE LIGADO':'SOM DO ROFE DESLIGADO');ntfRe()}
 async function ntfMostra(t,corpo,o={}){const s=o.s||'ab';if(!ntfSisOn(s))return false;const h=s==='ab'?(o.v?'#ab='+o.v:''):'#nt='+s+(o.v?'.'+o.v:'');
- const op={body:corpo,icon:'icon-192.png',badge:NTF_BADGE,tag:o.tag||undefined,renotify:!!o.tag,data:{url:'./'+h,s,v:o.v||null},vibrate:[120,60,120],lang:'pt-BR'},tela=document.visibilityState==='visible'&&ntfSomOn()&&ntfSom();op.silent=!!tela;
- try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(t,op);return true}}catch(e){}
- try{const n=new Notification(t,op);n.onclick=()=>{window.focus();ntfVai(op.data);n.close()};return true}catch(e){return false}}
+ const op={body:corpo,icon:'icon-192.png',badge:NTF_BADGE,tag:o.tag||undefined,renotify:!!o.tag,data:{url:'./'+h,s,v:o.v||null},vibrate:[120,60,120],lang:'pt-BR'},tela=document.visibilityState==='visible'&&ntfSomOn()&&ntfSom();if(tela){op.silent=true;delete op.vibrate}/* o Chrome recusa notificação silenciosa com vibração */
+ const op2={body:corpo,icon:'icon-192.png',tag:op.tag,data:op.data,silent:op.silent};/* reserva: só o básico, se o aparelho recusar alguma opção */
+ try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){try{await r.showNotification(t,op)}catch(e){await r.showNotification(t,op2)}return true}}catch(e){}
+ for(const x of [op,op2])try{const n=new Notification(t,x);n.onclick=()=>{window.focus();ntfVai(x.data);n.close()};return true}catch(e){}return false}
 /* toque na notificação: abre a tela certa de cada sistema */
 const ntfLoc=()=>{try{return sessionStorage.getItem('rofe_loc')}catch(e){return null}};
 function ntfPn(v){if(!v||!P('sis_pneus')||isMot())return;const pr=()=>ntfLoc()==='pneus'&&document.getElementById('in').classList.contains('off'),vai=()=>{try{if(pode(v))go(v)}catch(e){}};
