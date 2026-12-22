@@ -311,6 +311,7 @@ dialog.fsd{border:0;border-radius:22px;padding:0;width:min(460px,calc(100% - 24p
 .fsfa{display:flex}.fsok{flex:1;min-height:50px;border-radius:14px;border:0;background:#1d4ed8!important;color:#fff!important;font-weight:800;font-size:16px;cursor:pointer}
 .appdg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:left;font-size:14px}.appdg li.no{color:#b91c1c;font-weight:700}.appdgm{margin:8px 0 0;font-size:14px;text-align:left}.appdgm.ok{color:#15803d;font-weight:700}
 /* ===== Abastecimentos (estilo app) ===== */
+.abntf{border-color:rgba(37,99,235,.45)!important}.abntf .abhic{background:rgba(37,99,235,.12)}.abntfb{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .tqcard{position:relative;overflow:hidden;border-radius:22px;padding:16px;color:#e8f7ff;border:1px solid rgba(95,216,255,.35);
  background:radial-gradient(120% 90% at 35% 40%,#0d2c5c 0%,#071733 55%,#040c1d 100%);box-shadow:0 0 0 1px rgba(95,216,255,.08) inset,0 10px 30px rgba(3,12,30,.35);display:flex;flex-direction:column;gap:12px}
 .tqcard::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(95,216,255,.06) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(95,216,255,.06) 0 1px,transparent 1px 28px)}
@@ -1443,7 +1444,7 @@ function liga(){if(!fbD||!fbUser()||!ativo())return;desliga();abSanPend();_pend.
  on('.info/connected',s=>{ONLINE=!!s.val();SY.msg=ONLINE?'Online · tempo real':'Sem conexão · as alterações ficam guardadas e sobem quando a internet voltar';nav();stCw()});
  let p1=true;on(RAIZ+'/pneus',async s=>{const v=s.val();if(p1){p1=false;if(P('sis_pneus')){if(!v||!v.veic&&!v.tires){await migraPneus();return}if(await juntaLegado(v))return}}aplRem(v);bkAuto();try{abKmSyncL()}catch(e){}});
  if(P('sis_nf')||P('pn_nfhist'))on(RAIZ+'/nf',s=>{_nfOk=1;NFS=s.val()||{};lsS('rofe_nf',NFS);nfAtualiza()});
- if(P('sis_abast'))on(RAIZ+'/abast',s=>{_abOk=1;ABAST=s.val()||{};lsS('rofe_abast',ABAST);abSegAtu();abPoda();abAgregGrava();if(!abAutoFecha())abAtualiza();abKmSyncL();abLibNotif()});
+ if(P('sis_abast'))on(RAIZ+'/abast',s=>{_abOk=1;ABAST=s.val()||{};lsS('rofe_abast',ABAST);abSegAtu();abPoda();abAgregGrava();if(!abAutoFecha())abAtualiza();abKmSyncL();abLibNotif();ntfCheck()});
  if(P('mt_mapear')||P('mt_conferir'))on(RAIZ+'/mapas',s=>{MAPAS=s.val()||{};if(MT.on)mtDraw();else if(view==='mapas'||view==='lan')draw();else try{nav()}catch(e){}});
  if(podeAprov()||P('mt_conferir'))on(RAIZ+'/usuarios',s=>{US_A=s.val()||{};for(const k in US_A){const x=US_A[k];if(x&&x.conta)x.conta=nConta(x.conta)}mtPendAtu()});}
 /* ===== LOGIN (Firebase Auth) ===== */
@@ -1561,7 +1562,7 @@ function aplPerfil(){cardsVis();if(fbUser()&&mtRota()){H.classList.toggle('mec',
  if(!document.getElementById('nfw').hidden)nfTela();try{draw()}catch(e){}autoAbrir()}
 function autoAbrir(){try{abAuto()}catch(e){}}
 function ucRender(){const e=document.getElementById('uc');if(!e)return;const u=fbUser();if(!u){e.hidden=true;e.innerHTML='';return}e.hidden=false;const c=CONTA&&CATS[CONTA.cat],I=[['👤','Meu perfil','pfAbrir()']];
- if(isAdm())I.push(['👥','Usuários e acessos','usAbrir()']);if(podeAprov())I.push(['🚚','Liberar motoristas'+(_mtPend.length?' ('+_mtPend.length+')':''),'mtAprovAbrir()']);if(P('ger_backup'))I.push(['☁️','Backup e sincronização','bkp()']);I.push(['🖥️','Versão do sistema','verCfg()'],['🌓','Alternar tema','tema()'],['🔠','Tamanho da letra','fsAbrir()'],['📲',appInst()?'Aplicativo':'Instalar aplicativo','instalarApp()']);I.push(['🚪','Sair','sairConta()']);
+ if(isAdm())I.push(['👥','Usuários e acessos','usAbrir()']);if(podeAprov())I.push(['🚚','Liberar motoristas'+(_mtPend.length?' ('+_mtPend.length+')':''),'mtAprovAbrir()']);if(P('ger_backup'))I.push(['☁️','Backup e sincronização','bkp()']);I.push(['🖥️','Versão do sistema','verCfg()'],['🌓','Alternar tema','tema()'],['🔠','Tamanho da letra','fsAbrir()'],['🔔',ntfOn()?'Notificações: ligadas':'Ativar notificações','ntfAbrir()'],['📲',appInst()?'Aplicativo':'Instalar aplicativo','instalarApp()']);I.push(['🚪','Sair','sairConta()']);
  e.innerHTML=`<button type="button" class="ucb" onclick="ucMenu()" aria-haspopup="true">${avatar(PESSOAL,u.email,38)}<span><b>${esc(nomeC()||u.email)}</b><small>${isSuper()?'👑 ADM principal':c?c.i+' '+c.n:'Aguardando liberação'}</small></span><i aria-hidden="true">▾</i></button>
  <div class="ucm" id="ucm" hidden>${I.map(x=>`<button type="button" onclick="ucMenu(0);${x[2]}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`}
 function verCfg(){const v=verFixa()||'',op=[['desktop','🖥️','Sempre desktop','Menu lateral e tabelas completas. Abre direto, sem perguntar.'],['mobile','📱','Sempre mobile','Menu compacto e botões grandes. Abre direto, sem perguntar.'],['','❔','Perguntar sempre','Toda vez que abrir um sistema, você escolhe a versão.']];
@@ -2916,7 +2917,47 @@ function abTqAjusta(fil){if(!isAdm()&&!P('ab_lancar'))return;_abDlg=1;
  $('#tq_ok').onclick=()=>{const d=$('#tq_cm').value.replace(/\D/g,''),cm=d?parseInt(d,10):null,v=abTRN(cm);if(v==null){$('[data-trnm="tq_cm"]').textContent='Use um número inteiro de 1 a 191 cm.';return}
   const o={cm,v,dia:abHoje(),h:abAgora(),u:UN()||null,em:Date.now()};ABAST.tanque=ABAST.tanque||{};ABAST.tanque[abFk(fil)]=o;abSet('tanque/'+abFk(fil),o);lsS('rofe_abast',ABAST);dlg.close();abTela();toast('MEDIÇÃO SALVA: '+cm+' CM = '+abLi(v))};
  dlg.showModal();setTimeout(()=>$('#tq_cm').focus(),60)}
-let _abIr=null;/* tela do Abastecimentos a abrir direto (ex.: liberações, pelo aviso da tela inicial) */
+let _abIr=null;
+/* ===== NOTIFICAÇÕES DO APARELHO (barra de notificações) =====
+   Funcionam com o app aberto ou minimizado (sem servidor). Avisos:
+   ADM: KM bloqueado pedindo liberação, consumo fora do padrão, tanque mudando de faixa (amarelo / vermelho).
+   Quem pediu liberação: KM liberado ou recusado. Frentista: lembrete às 21:30 para fechar e assinar a folha. */
+const NTF_K='rofe_ntf',NTF_S='rofe_ntfvis';
+const ntfOk=()=>'Notification' in window;
+const ntfOn=()=>{try{return ntfOk()&&Notification.permission==='granted'&&(JSON.parse(localStorage.getItem(NTF_K)||'{}').on!==false)}catch(e){return false}};
+function ntfVis(){try{return JSON.parse(localStorage.getItem(NTF_S)||'{}')||{}}catch(e){return{}}}
+function ntfVisSalva(o){try{const k=Object.keys(o);if(k.length>800)k.slice(0,k.length-800).forEach(x=>delete o[x]);localStorage.setItem(NTF_S,JSON.stringify(o))}catch(e){}}
+async function ntfMostra(t,corpo,o={}){if(!ntfOn())return false;const op={body:corpo,icon:'icon-192.png',badge:'icon-192.png',tag:o.tag||undefined,renotify:!!o.tag,data:{url:'./'+(o.v?'#ab='+o.v:''),v:o.v||null},vibrate:[120,60,120],lang:'pt-BR'};
+ try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(t,op);return true}}catch(e){}
+ try{const n=new Notification(t,op);n.onclick=()=>{window.focus();ntfVai(op.data);n.close()};return true}catch(e){return false}}
+function ntfVai(d){if(!d||!d.v)return;try{if(!fbUser()||!P('sis_abast'))return;const w=document.getElementById('abw');if(w&&!w.hidden){abIrV(d.v);return}_abIr=d.v;abrirAbast()}catch(e){}}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.rofeNtf)ntfVai(e.data.rofeNtf)});
+/* confere o que mudou nos dados e avisa só o que é novo (na 1ª leitura só marca como visto) */
+let _ntfIni=0;
+function ntfCheck(){try{if(!fbUser()||!ativo()||!P('sis_abast')||!_abOk)return;if(_ntfAbre){const v=_ntfAbre;_ntfAbre=null;setTimeout(()=>ntfVai({v}),300)}const vis=ntfVis(),pri=!_ntfIni&&!vis._ini,u=fbUser(),adm=isAdm(),novos=[];
+ const marca=(k,fn)=>{if(vis[k])return;vis[k]=Date.now();if(!pri)novos.push(fn)};
+ abLibs().forEach(x=>{if(adm&&x.st==='pend')marca('lp:'+x.id,()=>ntfMostra('🔓 KM bloqueado: '+x.p,`KM ${abK(x.km)} (último ${abK(x.ref&&x.ref.km)}) · pedido por ${x.u||'—'}. Toque para liberar ou recusar.`,{tag:'lib-'+x.id,v:'lib'}));
+  if(u&&x.uid===u.uid&&x.st!=='pend')marca('lr:'+x.id,()=>ntfMostra(x.st==='ok'?'✅ KM liberado: '+x.p:'✖ KM recusado: '+x.p,x.st==='ok'?`KM ${abK(x.km)} liberado pelo ADM${x.t==='km'?'.':' e lançado na folha.'}`:`KM ${abK(x.km)}${x.res&&x.res.obs?' · '+x.res.obs:''}`,{tag:'libr-'+x.id,v:'lib'}))});
+ if(adm||abTodas())abAlertas(abDd(1),'*').filter(a=>a.tipo==='baixo').forEach(a=>marca('al:'+a.id,()=>ntfMostra('📉 Consumo abaixo do normal: '+a.p,`${abKml(a.kml)} km/L (média ${abKml(a.base)}) · ${Math.round(a.pc)}% abaixo · ${a.n||''}`,{tag:'al-'+a.id,v:'rel'})));
+ if(adm||abTodas()||P('ab_lancar'))(adm||abTodas()?abFils().filter(f=>abDados(f).length):[abFilIni()]).forEach(f=>{const t=abTanque(f);if(!t)return;const c=abTqCor(t.v),k='tq:'+abFk(f),ant=vis[k];vis[k]=c;
+  if(!pri&&ant&&ant!==c&&(c==='r'||c==='a'&&ant==='g'))novos.push(()=>ntfMostra(c==='r'?'🔴 Diesel baixo · '+cidT(f):'🟡 Diesel em nível médio · '+cidT(f),`Tanque com ${abLi(t.v)} de ${AB_TQ_CAP.toLocaleString('pt-BR')} L.${c==='r'?' Peça diesel.':''}`,{tag:'tq-'+abFk(f),v:'dsl'}))});
+ vis._ini=1;_ntfIni=1;ntfVisSalva(vis);novos.slice(0,5).forEach(fn=>fn())}catch(e){}}
+/* lembrete das 21:30: folha de hoje aberta ou sem assinatura */
+setInterval(()=>{try{if(!ntfOn()||!fbUser()||!P('ab_lancar')||!_abOk)return;const d=new Date(),hm=d.getHours()*60+d.getMinutes();if(hm<21*60+30||hm>=22*60)return;
+ const f=abF(abFilIni(),abHoje());if(!f||f.sd||f.st==='fechada'&&f.fe&&f.fe.assF)return;const vis=ntfVis(),k='lb:'+abHoje();if(vis[k])return;vis[k]=1;ntfVisSalva(vis);
+ ntfMostra('⏰ Feche a folha de hoje','A folha é encerrada às 22:00. Confira a leitura final da bomba, a 2ª medição e assine.',{tag:'lembrete-'+abHoje(),v:'folha'})}catch(e){}},60000);
+/* tela de ajuste */
+function ntfAbrir(){const s=ntfOk()?Notification.permission:'nao',on=ntfOn(),ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const st=!ntfOk()?(ios&&!appInst()?'No iPhone, as notificações só funcionam com o app instalado na tela de início (iOS 16.4 ou mais novo).':'Este navegador não mostra notificações.'):s==='denied'?'As notificações estão bloqueadas para este site. Libere nas configurações do navegador: toque no cadeado ao lado do endereço → Permissões → Notificações → Permitir.':on?'✅ Notificações ligadas neste aparelho.':'As notificações estão desligadas neste aparelho.';
+ simNao({ic:'🔔',t:'Notificações',sim:on?'Enviar teste':s==='denied'||!ntfOk()?'Ok':'Ativar notificações',nao:on?'Desligar':'Fechar',foco:'sim',
+  m:`<p>${st}</p><p class="abmut">Chegam na barra de notificações enquanto o app estiver aberto ou minimizado: KM bloqueado e liberado, consumo fora do padrão, diesel baixo e o lembrete das 21:30 para fechar a folha.</p>`}).then(async ok=>{
+  if(!ntfOk()||s==='denied')return;
+  if(ok&&on){const r=await ntfMostra('🔔 Teste do ROFE','As notificações estão funcionando neste aparelho.',{tag:'teste'});if(!r)alert('Não foi possível mostrar a notificação.');return}
+  if(ok){const p=await Notification.requestPermission();try{localStorage.setItem(NTF_K,JSON.stringify({on:p==='granted'}))}catch(e){}if(p==='granted'){toast('NOTIFICAÇÕES LIGADAS');ntfMostra('🔔 Notificações ligadas','Você vai receber os avisos do ROFE neste aparelho.',{tag:'teste'})}else toast('NOTIFICAÇÕES NÃO PERMITIDAS');try{ucRender();abTela()}catch(e){}return}
+  if(!ok&&on){try{localStorage.setItem(NTF_K,JSON.stringify({on:false}))}catch(e){}toast('NOTIFICAÇÕES DESLIGADAS');try{ucRender();abTela()}catch(e){}}})}
+/* abriu pelo toque na notificação (app estava fechado): vai direto para a tela */
+let _ntfAbre=null;(function(){try{const m=/[#&]ab=([a-z]+)/.exec(location.hash||'');if(m){_ntfAbre=m[1];history.replaceState(history.state,'',location.pathname+location.search)}}catch(e){}})();
+/* tela do Abastecimentos a abrir direto (ex.: liberações, pelo aviso da tela inicial) */
 /* ===== ABASTECIMENTOS — bloqueio de KM e liberação pelo ADM ===== */
 /* bloqueia KM menor que o último registrado ou salto maior que 1.500 km por dia desde o último registro (mínimo 3.000 km).
    Quem não é ADM pede liberação; o pedido aparece para o ADM no Abastecimentos e na tela inicial do ROFE. */
@@ -3117,8 +3158,8 @@ function abDrawer(){const d=document.getElementById('abdr');if(!d)return;const f
   return`<button type="button" class="abdi${on?' on':''}" onclick="${vw?`abIrV('${k}')`:`abMenu(0);${it[2]}`}"${on?' aria-current="page"':''}><span aria-hidden="true">${it[0]}</span>${(vw&&fl(k))||it[1]}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`}).join('')}</div></div>`}).join('')}</div>
  <div class="abdrb"><button type="button" class="abdi" onclick="abMenu(0);abSair()"><span aria-hidden="true">🚪</span>Sair do sistema</button></div></div>`}
 /* submenus por categoria (abrem e fecham; o aparelho lembra a escolha) */
-const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],dsl:['🛢️','Diesel'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
-function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['dsl','lib','pl']:['dsl','lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs'].concat(appInst()?[]:['app'])]]}
+const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],dsl:['🛢️','Diesel'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],ntf:['🔔','Notificações','ntfAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
+function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['dsl','lib','pl']:['dsl','lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs','ntf'].concat(appInst()?[]:['app'])]]}
 function abGrpAberto(g,L){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}return o[g]!=null?!!o[g]:g==='fol'||L.includes(AB.v)}
 function abGrp(g){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}const L=(abGrupos().find(x=>x[0]===g)||[])[3]||[];o[g]=!abGrpAberto(g,L);try{localStorage.setItem('rofe_abgrp',JSON.stringify(o))}catch(e){}abDrawer();setTimeout(()=>{const b=document.querySelector('#abdr .abgr button[onclick="abGrp(\''+g+'\')"]');if(b)b.focus()},20)}
 function abIrV(v){AB.v=v;if(v==='folha'){AB.dia=abHoje();if(AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f?abEtapaSug(f):1}abMenu(0);abTela();abTopo()}
@@ -3183,6 +3224,7 @@ function abVIni(){const hj=abHoje(),nm=(nomeC()||'').split(' ')[0],h=new Date().
   const M=abMeus(),pd=M.filter(x=>x.st==='pend'),r=M.filter(x=>x.st!=='pend'&&x.res&&x.res.em>Date.now()-3*864e5);
   return(pd.length?`<button type="button" class="abhoje0 ablibc" onclick="abIrV('lib')"><div class="abhic">⏳</div><div class="abhtx"><b>${pd.length} pedido(s) de liberação de KM</b><span>Aguardando o ADM liberar</span></div><span class="abchev">›</span></button>`:'')+
    r.map(x=>`<button type="button" class="abhoje0 ablibc ${x.st}" onclick="abIrV('lib')"><div class="abhic">${x.st==='ok'?'✅':'✖'}</div><div class="abhtx"><b>KM ${x.st==='ok'?'liberado':'recusado'}: ${esc(x.p)} · ${abK(x.km)}</b><span>${x.st==='ok'?(x.t==='km'?'O KM já vale para o caminhão':'O abastecimento entrou na folha de '+abDBR(x.dia)):(x.res.obs?esc(x.res.obs):'Confira o hodômetro e lance de novo')}</span></div><span class="abchev">›</span></button>`).join('')})()}
+ ${ntfOk()&&Notification.permission==='default'&&!localStorage.getItem('rofe_ntfnao')?`<section class="abhoje0 abntf"><div class="abhic">🔔</div><div class="abhtx"><b>Receber avisos no celular?</b><span>KM bloqueado, diesel baixo e lembrete para fechar a folha.</span></div><div class="abntfb"><button type="button" class="abbtn1" onclick="ntfAbrir()">Ativar</button><button type="button" class="ablink" onclick="try{localStorage.setItem('rofe_ntfnao','1')}catch(e){}abTela()">Agora não</button></div></section>`:''}
  ${abTodas()?(()=>{const AL=abAlertas(dias[0],AB.fil);return AL.length?`<button type="button" class="abhoje0 abalc" onclick="AB.rp='7';abIrV('rel')"><div class="abhic">⚠️</div><div class="abhtx"><b>${AL.length} alerta(s) de consumo</b><span>Caminhões com consumo fora do padrão nos últimos 7 dias</span></div><span class="abchev">›</span></button>`:''})():''}
  <section class="abcd"><div class="abcdh"><span>Últimos 7 dias</span><b>${abL(tot)} L</b><small>${IT.length} abastecimento(s) · ${abRS(abCusto(IT))}</small></div>${abBarras(dias,pd,hj)}</section>
  ${(AB.fil==='*'?abFils().filter(f=>abDados(f).length):[AB.fil]).map(f=>abTqCard(f,abTanque(f))).join('')}`}
