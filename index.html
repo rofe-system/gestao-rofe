@@ -1136,6 +1136,31 @@ html.dgon .s3[data-pl]:not(.dgsrc) .b3{outline:2px dashed rgba(59,130,246,.45);o
  #abw .abpg-placa .abls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
 @media (min-width:1680px){#abw .abpg{zoom:1.1}}
+/* régua TRN */
+.rgtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center}
+.rgtest{display:flex;flex-direction:column;gap:12px}.rgtest>label{font-weight:800;font-size:15px}
+.rgin{display:flex;align-items:center;gap:8px}.rgin input{width:110px;text-align:center;font-size:30px;font-weight:800;padding:8px;border-radius:14px}.rgin span{font-weight:700;color:var(--mut)}.rgin .abbtn2{min-width:48px;min-height:48px;font-size:24px;font-weight:800;padding:0}
+#rgRg{width:100%;accent-color:#2563eb;height:28px}
+.rgres b{display:block;font-size:42px;line-height:1.1;letter-spacing:-.5px}.rgres small{color:var(--mut);font-size:14px}
+.rgnow{align-self:flex-start;text-align:left}
+.rgviz{padding:6px!important;margin:0!important;min-height:0}.rgviz svg{width:100%;height:auto;display:block}
+.rgk{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rgk .abkpi b{font-size:24px}.rgtb thead th:first-child{width:84px}.rgfx{display:flex;align-items:center;gap:6px;font-size:18px!important}.rgfx i,.rgdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}
+.rgdot{width:9px;height:9px;margin-right:3px}
+i.rg-r,.rgdot.rg-r{background:#ef4444}i.rg-a,.rgdot.rg-a{background:#f59e0b}i.rg-g,.rgdot.rg-g{background:#22c55e}
+.rgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ln);border-radius:14px}
+.rgtb{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.rgtb th{position:sticky;top:0;background:var(--hv);font-size:12.5px;color:var(--mut);padding:8px 6px;text-align:center;border-bottom:1px solid var(--ln)}
+.rgtb tbody th{position:sticky;left:0;z-index:1;background:var(--pn);white-space:nowrap;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.rgtb td{padding:0;border-bottom:1px solid var(--ln);border-right:1px solid var(--ln);text-align:center}
+.rgtb td.rgc{cursor:pointer;padding:6px 4px;transition:background-color .15s,scale .15s;display:table-cell}
+.rgtb td span{display:block;font-size:11px;color:var(--mut);line-height:1.1}.rgtb td b{display:block;font-size:14px;line-height:1.25;white-space:nowrap}
+.rgtb td.rg-r b{color:#dc2626}.rgtb td.rg-a b{color:#b45309}.rgtb td.rg-g b{color:#15803d}
+.rgtb td.rgc:hover{background:var(--hv)}
+.rgtb td.now{box-shadow:inset 0 0 0 2px #f59e0b}
+.rgtb td.sel{background:#2563eb!important;box-shadow:inset 0 0 0 2px #1d4ed8}.rgtb td.sel span,.rgtb td.sel b{color:#fff!important}
+.rgtb td.rgx{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(127,127,127,.06) 6px 12px)}
+@media(max-width:760px){.rgtop{grid-template-columns:1fr}.rgres b{font-size:36px}.rgk{grid-template-columns:1fr 1fr!important}.rgk .abkpi:last-child{grid-column:1/-1}.rgtb thead th:first-child{width:76px}.rgtb{min-width:820px}.rgtb td b{font-size:15px}}
+@media (min-width:1100px){#abw .abpg-reg{max-width:min(1360px,94vw)}}
 </style>
 </head>
 <body>
@@ -1232,7 +1257,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var l=document.getEl
 <div id="in1"><p class="iq">Qual sistema você quer abrir?</p><div id="ust" hidden></div>
 <div class="ch2 ch3"><button type="button" id="cp" onclick="escolha('pneus')"><svg class="ti" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 5.8V8M12 16v2.2M5.8 12H8M16 12h2.2" stroke-linecap="round"/></svg><b>Sistema de Pneus</b><small>Estoque, frota, recapagem e medições.</small></button><button type="button" id="cm2" onclick="abrirManut()">🔧<b>Manutenção de Frota</b><small>Inspeção e manutenção dos veículos da frota.</small></button><button type="button" id="cn" onclick="abrirNF()">🧾<b>Notas Fiscais</b><small>NFs dos caminhões da base, com foto ou digitadas.</small></button><button type="button" id="ca" onclick="abrirAbast()">⛽<b>Abastecimentos</b><small>Folha diária de entrada e saída de combustível.</small></button></div>
 <p class="devt">🚧 Projeto em Desenvolvimento. Aguarde atualizações para melhores experiências :)</p>
-<p class="devt devv" id="rofever">Versão 5.5</p>
+<p class="devt devv" id="rofever">Versão 5.6</p>
 </div>
 <div id="in3" hidden><p class="iq" id="in3q">Como você quer usar o sistema de pneus?</p><div class="ch2"><button type="button" id="cm" onclick="modo('mobile')">📱<b>Versão mobile</b><small>Menu compacto, botões grandes. Ideal para celular e tablet.</small></button><button type="button" id="cd" onclick="modo('desktop')">🖥️<b>Versão desktop</b><small>Menu lateral e tabelas completas. Ideal para computador.</small></button></div><label class="vsem"><input type="checkbox" id="vsem"><span><b>📌 Usar sempre esta versão neste aparelho</b><small>Marque e escolha acima: da próxima vez o sistema já abre direto nela, sem perguntar. Dá para mudar quando quiser no menu da sua foto › <b>Versão do sistema</b>.</small></span></label><button type="button" class="bk" onclick="voltarEsc()">← Voltar</button></div>
 <div id="in2" hidden><h2 id="in2t">Preparando o sistema…</h2><div class="pb"><i id="pbi"></i></div><ul id="ls"></ul></div>
@@ -3455,7 +3480,7 @@ function abLibNotif(){try{const u=fbUser(),ok=u&&ativo()&&P('sis_abast'),adm=ok&
  const c=document.getElementById('ca');if(c){let g=c.querySelector('.cbdg');if(!g){g=document.createElement('span');g.className='cbdg';c.appendChild(g)}g.hidden=!(adm&&n);g.textContent=n;g.setAttribute('aria-label',n+' liberação(ões) de KM aguardando')}}catch(e){}}
 
 /* ===== ABASTECIMENTOS — telas (estilo app): menu lateral com ☰, Início, Folha em etapas, Histórico, Relatórios, Caminhão, Ajuda ===== */
-const ABM=[['ini','🏠','Início'],['folha','⛽','Folha de hoje'],['hist','📁','Histórico de folhas'],['ativ','🕘','Histórico geral'],['rel','📊','Relatórios'],['placa','🚛','Consultar caminhão'],['dsl','🛢️','Diesel'],['lib','🔓','Liberações de KM'],['pl','🚛','Placas cadastradas'],['ajuda','❓','Como usar']];
+const ABM=[['ini','🏠','Início'],['folha','⛽','Folha de hoje'],['hist','📁','Histórico de folhas'],['ativ','🕘','Histórico geral'],['rel','📊','Relatórios'],['placa','🚛','Consultar caminhão'],['reg','📏','Régua TRN'],['dsl','🛢️','Diesel'],['lib','🔓','Liberações de KM'],['pl','🚛','Placas cadastradas'],['ajuda','❓','Como usar']];
 const AB_ST=[['Abertura','Preencha antes do primeiro abastecimento do dia.'],['Abastecimentos','Lance cada caminhão abastecido.'],['Recebimento','Chegou diesel no tanque hoje?'],['Fechamento','No fim do dia: bomba final, 2ª medição e saldo do tanque.']];
 const AB_FECHA=22;/* depois das 22:00 a folha do dia fecha sozinha */
 const AB_MOT=['Sem diesel no tanque','Bomba com defeito','Sem caminhões para abastecer','Outro motivo'];
@@ -3590,8 +3615,8 @@ function abDrawer(){const d=document.getElementById('abdr');if(!d)return;const f
   return`<button type="button" class="abdi${on?' on':''}" onclick="${vw?`abIrV('${k}')`:`abMenu(0);${it[2]}`}"${on?' aria-current="page"':''}><span aria-hidden="true">${it[0]}</span>${(vw&&fl(k))||it[1]}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`}).join('')}</div></div>`}).join('')}</div>
  <div class="abdrb"><button type="button" class="abdi" onclick="abMenu(0);abSair()"><span aria-hidden="true">🚪</span>Sair do sistema</button></div></div>`}
 /* submenus por categoria (abrem e fecham; o aparelho lembra a escolha) */
-const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],dsl:['🛢️','Diesel'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],ntf:['🔔','Notificações','ntfAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
-function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['dsl','lib','pl']:['dsl','lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs','ntf'].concat(appInst()?[]:['app'])]]}
+const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],reg:['📏','Régua TRN'],dsl:['🛢️','Diesel'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],ntf:['🔔','Notificações','ntfAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
+function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa','reg']],['ges','🛠️','Gestão',isAdm()?['dsl','lib','pl']:['dsl','lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs','ntf'].concat(appInst()?[]:['app'])]]}
 function abGrpAberto(g,L){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}return o[g]!=null?!!o[g]:g==='fol'||L.includes(AB.v)}
 function abGrp(g){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}const L=(abGrupos().find(x=>x[0]===g)||[])[3]||[];o[g]=!abGrpAberto(g,L);try{localStorage.setItem('rofe_abgrp',JSON.stringify(o))}catch(e){}abDrawer();setTimeout(()=>{const b=document.querySelector('#abdr .abgr button[onclick="abGrp(\''+g+'\')"]');if(b)b.focus()},20)}
 function abIrV(v){AB.v=v;if(v==='folha'){AB.dia=abHoje();if(AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f?abEtapaSug(f):1}abMenu(0);abTela();abTopo()}
@@ -3640,9 +3665,35 @@ function abTela(){const m=document.getElementById('abm'),w=document.getElementBy
  if(!AB.dia)AB.dia=abHoje();if(!AB.fil)AB.fil=abFilIni();if(AB.v==='folha'&&AB.fil==='*')AB.fil=abFilIni();if(!ABM.some(x=>x[0]===AB.v))AB.v='ini';
  if(!document.getElementById('abdr')){const d=document.createElement('div');d.id='abdr';d.className='abdr';d.setAttribute('aria-hidden','true');w.appendChild(d)}
  const t=document.getElementById('abtt');if(t)t.textContent=AB.v==='lib'&&!isAdm()?'Pedidos de liberação':AB.v==='folha'?'Folha do dia':(ABM.find(x=>x[0]===AB.v)||[])[2]||'Abastecimentos';
- const V={ini:abVIni,folha:abVFolha,hist:abVHist,ativ:abVAtiv,rel:abVRel,placa:abVPlaca,lib:abVLib,pl:abVPl,dsl:abVDsl,ajuda:abVAjuda}[AB.v];
+ const V={ini:abVIni,folha:abVFolha,hist:abVHist,ativ:abVAtiv,rel:abVRel,placa:abVPlaca,reg:abVReg,lib:abVLib,pl:abVPl,dsl:abVDsl,ajuda:abVAjuda}[AB.v];
  m.innerHTML=`<div class="abpg abpg-${AB.v}">${AB.v==='folha'?'':abAvisoPerd()}${V()}</div>`;if(document.getElementById('abdr').classList.contains('on'))abDrawer();
  if(AB.v==='folha')abResumo()}
+
+/* ---------- RÉGUA TRN (tabela cm -> litros do tanque de 15.000 L) ---------- */
+let _rgCm=null;
+function abRgCor(v){return v<=AB_TQ_VERM?'r':v<=AB_TQ_AMAR?'a':'g'}
+function abVReg(){const N=AB_TRN.length,fil=AB.fil==='*'?abFilIni():AB.fil;let tq=null;try{tq=abTanque(fil)}catch(e){}
+ const agora=tq&&tq.v>0?Math.max(1,Math.min(N,Math.round(abTqCm(tq.v)))):null;if(_rgCm==null)_rgCm=agora||Math.round(N/2);
+ const L=AB_TRN,fx=v=>Math.round(v).toLocaleString('pt-BR'),linhas=Math.ceil((N+1)/10);
+ let tb='';for(let r=0;r<linhas;r++){let tds='';for(let c=0;c<10;c++){const cm=r*10+c;if(cm<1||cm>N){tds+='<td class="rgx"></td>';continue}const v=L[cm-1];
+   tds+=`<td class="rgc rg-${abRgCor(v)}${cm===_rgCm?' sel':''}${cm===agora?' now':''}" data-cm="${cm}" onclick="abRgSel(${cm})" title="${cm} cm = ${fx(v)} L"><span>${cm}</span><b>${fx(v)}</b></td>`}
+  tb+=`<tr><th>${r*10}–${Math.min(r*10+9,N)}</th>${tds}</tr>`}
+ return`<header class="abph"><h1>📏 Régua TRN</h1><p>Tanque de ${fx(AB_TQ_CAP)} L · conversão da régua (cm) para litros</p></header>
+ <section class="abcd rgtop"><div class="rgtest"><label for="rgIn">Medida da régua</label><div class="rgin"><button type="button" class="abbtn2" onclick="abRgSel(${'_rgCm'}-1)" aria-label="Menos 1 cm">−</button><input id="rgIn" type="number" inputmode="numeric" min="1" max="${N}" value="${_rgCm}" oninput="abRgSel(this.value,1)"><span>cm</span><button type="button" class="abbtn2" onclick="abRgSel(${'_rgCm'}+1)" aria-label="Mais 1 cm">+</button></div>
+  <input id="rgRg" type="range" min="1" max="${N}" value="${_rgCm}" oninput="abRgSel(this.value,2)" aria-label="Arraste para escolher a medida">
+  <div class="rgres"><b id="rgL">${fx(L[_rgCm-1])} L</b><small id="rgP">${(L[_rgCm-1]/AB_TQ_CAP*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}% do tanque · +${fx(_rgCm>1?L[_rgCm-1]-L[_rgCm-2]:L[0])} L neste centímetro</small></div>
+  ${agora?`<button type="button" class="ablink rgnow" onclick="abRgSel(${agora})">🛢️ Agora no tanque (${esc(cidT(fil))}): ~${fx(tq.v)} L ≈ ${agora} cm</button>`:''}</div>
+  <div class="rgviz tqcard tq-${abRgCor(L[_rgCm-1])}" id="rgViz">${abTqSvg(L[_rgCm-1],'rg')}</div></section>
+ <div class="abkpis rgk"><div class="abkpi"><span>Menor medida</span><b>1 cm</b><small>${fx(L[0])} L</small></div><div class="abkpi"><span>Maior medida</span><b>${N} cm</b><small>${fx(L[N-1])} L</small></div><div class="abkpi"><span>Faixas de alerta</span><b class="rgfx"><i class="rg-r"></i>até ${fx(AB_TQ_VERM)} L</b><small><i class="rgdot rg-a"></i>até ${fx(AB_TQ_AMAR)} L · <i class="rgdot rg-g"></i>acima</small></div></div>
+ <section class="abcd"><h3>Tabela completa</h3><p class="abmut">Linha = dezenas de centímetros · coluna = unidade. Toque numa medida para ver no tanque.</p>
+ <div class="rgwrap"><table class="rgtb"><thead><tr><th>cm</th>${[...Array(10)].map((_,i)=>`<th>+${i}</th>`).join('')}</tr></thead><tbody>${tb}</tbody></table></div>
+ <p class="abdica">💡 Os litros da régua são da tabela TRN do tanque de ${fx(AB_TQ_CAP)} L. A medida é sempre em centímetros inteiros.</p></section>`}
+function abRgSel(cm,src){const N=AB_TRN.length;cm=Math.round(+cm);if(!(cm>=1))cm=1;if(cm>N)cm=N;_rgCm=cm;const v=AB_TRN[cm-1],fx=x=>Math.round(x).toLocaleString('pt-BR');
+ const i=document.getElementById('rgIn'),r=document.getElementById('rgRg');if(i&&src!==1)i.value=cm;if(r&&src!==2)r.value=cm;
+ const l=document.getElementById('rgL');if(l)l.textContent=fx(v)+' L';const p=document.getElementById('rgP');if(p)p.textContent=(v/AB_TQ_CAP*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% do tanque · +'+fx(cm>1?v-AB_TRN[cm-2]:AB_TRN[0])+' L neste centímetro';
+ const z=document.getElementById('rgViz');if(z){z.className='rgviz tqcard tq-'+abRgCor(v);z.innerHTML=abTqSvg(v,'rg')}
+ document.querySelectorAll('.rgtb td.sel').forEach(e=>e.classList.remove('sel'));const c=document.querySelector('.rgtb td[data-cm="'+cm+'"]');if(c){c.classList.add('sel');if(src==='scroll')c.scrollIntoView({block:'nearest',inline:'nearest'})}
+ document.querySelectorAll('.rgin .abbtn2').forEach((b,k)=>b.setAttribute('onclick','abRgSel('+(k?cm+1:cm-1)+')'))}
 
 /* ---------- INÍCIO ---------- */
 function abVIni(){const hj=abHoje(),nm=(nomeC()||'').split(' ')[0],h=new Date().getHours(),sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',FL=abDados(AB.fil),
