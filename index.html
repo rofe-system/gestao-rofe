@@ -1218,7 +1218,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var l=document.getEl
 <div class="ch2 ch3"><button type="button" id="cp" onclick="escolha('pneus')"><svg class="ti" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 5.8V8M12 16v2.2M5.8 12H8M16 12h2.2" stroke-linecap="round"/></svg><b>Sistema de Pneus</b><small>Estoque, frota, recapagem e medições.</small></button><button type="button" id="cm2" onclick="abrirManut()">🔧<b>Manutenção de Frota</b><small>Inspeção e manutenção dos veículos da frota.</small></button><button type="button" id="cn" onclick="abrirNF()">🧾<b>Notas Fiscais</b><small>NFs dos caminhões da base, com foto ou digitadas.</small></button><button type="button" id="ca" onclick="abrirAbast()">⛽<b>Abastecimentos</b><small>Folha diária de entrada e saída de combustível.</small></button><button type="button" id="c3d" class="c3dh" onclick="h3dEsc()" hidden><span class="c3di">🧊</span><b>Frota em 3D<small>Veja cada caminhão em holograma, com os pneus de cada posição.</small></b><em>›</em></button></div>
 
 <p class="devt">🚧 Projeto em Desenvolvimento. Aguarde atualizações para melhores experiências :)</p>
-<p class="devt devv" id="rofever">Versão 5.5</p>
+<p class="devt devv" id="rofever">Versão 5.6</p>
 </div>
 <div id="in3" hidden><p class="iq" id="in3q">Como você quer usar o sistema de pneus?</p><div class="ch2"><button type="button" id="cm" onclick="modo('mobile')">📱<b>Versão mobile</b><small>Menu compacto, botões grandes. Ideal para celular e tablet.</small></button><button type="button" id="cd" onclick="modo('desktop')">🖥️<b>Versão desktop</b><small>Menu lateral e tabelas completas. Ideal para computador.</small></button></div><label class="vsem"><input type="checkbox" id="vsem"><span><b>📌 Usar sempre esta versão neste aparelho</b><small>Marque e escolha acima: da próxima vez o sistema já abre direto nela, sem perguntar. Dá para mudar quando quiser no menu da sua foto › <b>Versão do sistema</b>.</small></span></label><button type="button" class="bk" onclick="voltarEsc()">← Voltar</button></div>
 <div id="in2" hidden><h2 id="in2t">Preparando o sistema…</h2><div class="pb"><i id="pbi"></i></div><ul id="ls"></ul></div>
@@ -2475,7 +2475,7 @@ function h3Monta(T,v,atl){const D=Object.assign({},H3D_DIM[v.tipo]||H3D_DIM.truc
  const pneu=(x,z,pos,face)=>{const m=new T.MeshStandardMaterial({color:'#1a1a1a',map:rodT,roughness:.92,metalness:0,emissive:'#000'}),k=add(tg,m,x,wr,z);k.userData.pos=pos;tires.push(k);
   add(rimG,rodM,x,wr,z);const c=add(capG,aroM,x,wr,z+face*(tw*.31+.002),{ry:face>0?0:Math.PI});c.castShadow=false;return k};
  lay.ax.forEach((a,i)=>{const x=-axs[i],dual=a.d.length>1;
-  if(dual){pneu(x,-zo,a.d[0],-1);pneu(x,-zi,a.d[1],-1);pneu(x,zi,a.e[0],1);pneu(x,zo,a.e[1],1)}else{pneu(x,-zf,a.d[0],-1);pneu(x,zf,a.e[0],1)}
+  if(dual){pneu(x,zo,a.d[0],1);pneu(x,zi,a.d[1],1);pneu(x,-zi,a.e[0],-1);pneu(x,-zo,a.e[1],-1)}else{pneu(x,zf,a.d[0],1);pneu(x,-zf,a.e[0],-1)}
   const zz=dual?zo:zf;cyl(.075,.075,2*zz-.1,aco,x,wr,0,{rx:Math.PI/2},12);
   if(dual){add(new T.SphereGeometry(.24,20,14),aco,x,wr+.02,0);cyl(.06,.06,.3,aco,x+.25,wr+.08,0,{rz:Math.PI/2},10)}
   [1,-1].forEach(sd=>{for(let k=0;k<3;k++)bx(1.1-k*.25,.045,.09,chassi,x,wr+.18+k*.05,sd*.43)})});
@@ -2503,7 +2503,7 @@ function h3Monta(T,v,atl){const D=Object.assign({},H3D_DIM[v.tipo]||H3D_DIM.truc
 async function h3dIni(T,v){const cv=document.getElementById('h3cv'),W=cv.clientWidth,Hh=cv.clientHeight,mob=matchMedia('(pointer:coarse)').matches;
  const r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.75:2));r.setSize(W,Hh);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
  cv.prepend(r.domElement);const scene=new T.Scene(),cam=new T.PerspectiveCamera(38,W/Hh,.1,200);
- scene.add(new T.HemisphereLight(0xdfe9ff,0x45577a,1.15));const sun=new T.DirectionalLight(0xffffff,2.6);sun.position.set(7,13,8);sun.castShadow=true;sun.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.bias=-.0004;scene.add(sun);
+ const hemi=new T.HemisphereLight(0xdfe9ff,0x45577a,1.15);scene.add(hemi);const sun=new T.DirectionalLight(0xffffff,2.6);sun.position.set(7,13,8);sun.castShadow=true;sun.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.bias=-.0004;scene.add(sun);
  const und=new T.DirectionalLight(0xcfe2ff,1.1);und.position.set(1,-10,2);scene.add(und);const fill=new T.DirectionalLight(0x9cc4ff,.9);fill.position.set(-8,6,-6);scene.add(fill);const rim=new T.DirectionalLight(0x5fd8ff,1.3);rim.position.set(-6,4,10);scene.add(rim);
  /* palco do holograma */
  const stage=new T.Group();scene.add(stage);
@@ -2514,8 +2514,8 @@ async function h3dIni(T,v){const cv=document.getElementById('h3cv'),W=cv.clientW
   const ring=new T.Mesh(new T.RingGeometry(8.6,8.75,128),new T.MeshBasicMaterial({color:0x5fd8ff,transparent:true,opacity:.8,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;stage.add(ring);
   const gh=new T.GridHelper(40,80,0x2d6fa8,0x1c3f66);gh.material.transparent=true;gh.material.opacity=.25;gh.position.y=-.02;stage.add(gh)}
  /* texturas das fotos */
- let atl=null;if(H3D_FOTO[v.placa])atl=await new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src='3d/'+v.placa+'.webp?v=1'});
- const B=h3Monta(T,v,atl);scene.add(B.G);
+ let B=null;if(H3D_FOTO[v.placa]){try{$('#h3ld span').textContent='Baixando o caminhão…';B=h3Foto(T,v,await h3dBin(v.placa))}catch(e){console.warn('3D com fotos:',e)}if(document.getElementById('h3d').hidden){r.dispose();r.domElement.remove();return}}
+ if(!B)B=h3Monta(T,v,null);scene.add(B.G);if(B.foto){r.toneMapping=T.NoToneMapping;hemi.intensity=2.1;hemi.color.set(0xffffff);hemi.groundColor.set(0x8a93a6);sun.intensity=1.25;fill.intensity=.45;rim.intensity=.35;und.intensity=.9}
  /* linha de varredura (holograma) */
  const scan=new T.Mesh(new T.PlaneGeometry(B.dims.L+1.2,B.dims.W+1.2),new T.MeshBasicMaterial({color:0x5fd8ff,transparent:true,opacity:.0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));scan.rotation.x=-Math.PI/2;scene.add(scan);
  const st={th:.75,ph:1.2,rad:Math.max(11,B.dims.L*1.35)*Math.max(1,1.25/(W/Hh)),tg:new T.Vector3(0,B.dims.H*.42,0)},anim={on:0};
@@ -2537,7 +2537,7 @@ async function h3dIni(T,v){const cv=document.getElementById('h3cv'),W=cv.clientW
   if(anim.on){const k=Math.min(1,(performance.now()-anim.t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;st.th=anim.a.th+(anim.b.th-anim.a.th)*e;st.ph=anim.a.ph+(anim.b.ph-anim.a.ph)*e;st.rad=anim.a.rad+(anim.b.rad-anim.a.rad)*e;st.tg.lerpVectors(anim.a.tg,anim.b.tg,e);if(k>=1)anim.on=0}
   else if(H3.op.gira&&!H3.user)st.th+=.0035;
   pos();stage.visible=cam.position.y>-.05;if(H3.op.holo){scan.material.opacity=.12;scan.position.y=(Math.sin(t*1.3)*.5+.5)*B.dims.H}else scan.material.opacity=0;
-  if(H3.sel){const s=.55+.45*Math.sin(t*6);H3.sel.material.emissive.setRGB(.1*s,.6*s,.8*s)}
+  if(H3.sel){const s=.55+.45*Math.sin(t*6);h3Em(H3.sel,[.1*s,.6*s,.8*s])}
   r.render(scene,cam)};loop()}
 function h3dVista(k){if(!H3)return;const s=H3.st,L=H3.B.dims.L,Hh=H3.B.dims.H,v={f:[Math.PI/2,1.45,Math.max(8.5,Hh*2.6)],t:[-Math.PI/2,1.45,Math.max(8.5,Hh*2.6)],e:[0,1.42,L*1.05],d:[Math.PI,1.42,L*1.05],c:[0,.09,L*1.25],b:[0,Math.PI-.12,L*1.1],p:[.75,1.2,L*1.35]}[k];if(!v)return;
  let th=v[0];while(th-s.th>Math.PI)th-=2*Math.PI;while(th-s.th<-Math.PI)th+=2*Math.PI;H3.user=1;setTimeout(()=>{if(H3)H3.user=0},4000);
@@ -2546,11 +2546,11 @@ function h3dOp(k){if(!H3)return;H3.op[k]=!H3.op[k];document.querySelectorAll('#h
 /* cor do pneu pelo sulco */
 function h3dCor(t){if(!t)return'#64748b';const m=minS(t);return m==null?'#64748b':m<3?'#ef4444':m<6?'#f59e0b':'#22c55e'}
 function h3dAplica(k){const T=H3.T,B=H3.B,pl=$('#h3pl').textContent;
- if(k==='sulco'||k==='holo'){B.tires.forEach(m=>{if(m===H3.sel)return;const t=tAt(pl,m.userData.pos)||(m.userData.pos===EST?(S.tires||[]).find(x=>x.veiculo===pl&&x.pos===EST):null);m.material.emissive.set(H3.op.sulco?h3dCor(t):'#000');m.material.emissiveIntensity=H3.op.sulco?.55:1})}
+ if(k==='sulco'||k==='holo'){B.tires.forEach(m=>{if(m===H3.sel)return;const t=tAt(pl,m.userData.pos)||(m.userData.pos===EST?(S.tires||[]).find(x=>x.veiculo===pl&&x.pos===EST):null);h3Em(m,H3.op.sulco?h3dCor(t):'#000',H3.op.sulco?.55:1)})}
  if(k==='sulco')document.getElementById('h3leg').hidden=!H3.op.sulco;
  if(k==='holo'){if(!H3.holo){const hm=new T.MeshBasicMaterial({color:0x4fd8ff,transparent:true,opacity:.09,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}),lm=new T.LineBasicMaterial({color:0x7fe7ff,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false}),L=[];
-   B.G.traverse(m=>{if(m.isMesh&&!B.decal.includes(m)&&!B.tires.includes(m)){m.userData.mat=m.material;const e=new T.LineSegments(new T.EdgesGeometry(m.geometry,28),lm);e.visible=false;m.add(e);L.push(e)}});H3.holo={hm,L}}
-  const on=H3.op.holo;B.G.traverse(m=>{if(!m.isMesh)return;if(B.decal.includes(m)){m.visible=!on;return}if(B.tires.includes(m))return;m.material=on?H3.holo.hm:(m.userData.mat||m.material);m.castShadow=!on});H3.holo.L.forEach(e=>e.visible=on)}
+   B.G.traverse(m=>{if(m.isMesh&&!B.decal.includes(m)&&!B.tires.includes(m)&&!m.userData.dsc){m.userData.mat=m.material;const e=new T.LineSegments(new T.EdgesGeometry(m.geometry,28),lm);e.visible=false;m.add(e);L.push(e)}});H3.holo={hm,L}}
+  const on=H3.op.holo;B.G.traverse(m=>{if(!m.isMesh)return;if(B.decal.includes(m)){m.visible=!on;return}if(B.tires.includes(m)||m.userData.dsc)return;m.material=on?H3.holo.hm:(m.userData.mat||m.material);m.castShadow=!on});H3.holo.L.forEach(e=>e.visible=on)}
  if(k==='pos'){H3.lbl.forEach(s=>{s.parent.remove(s);s.material.map.dispose();s.material.dispose()});H3.lbl=[];if(H3.op.pos)B.tires.forEach(m=>{const t=m.userData.pos===EST?null:tAt(pl,m.userData.pos),tx=new T.CanvasTexture(h3Rotulo(m.userData.pos,t?'Fogo '+t.id:'vazio',h3dCor(t)));tx.colorSpace=T.SRGBColorSpace;
    const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false,transparent:true}));s.scale.set(.9,.34,1);const p=m.getWorldPosition(new T.Vector3());s.position.copy(p);s.position.y+=B.dims.wr+.45+(Math.abs(p.z)<.5?0:(Math.abs(p.z)>B.dims.W/2-.2?.42:0));s.renderOrder=9;H3.scene.add(s);H3.lbl.push(s)})}
  if(k==='med'){H3.med.forEach(o=>{H3.scene.remove(o);if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}if(o.geometry)o.geometry.dispose()});H3.med=[];const box=document.getElementById('h3dim'),d=B.dims,f=x=>x.toFixed(2).replace('.',',')+' m';
@@ -2559,10 +2559,61 @@ function h3dAplica(k){const T=H3.T,B=H3.B,pl=$('#h3pl').textContent;
    const L=d.L,W=d.W,H=d.H,zz=W/2+.6;ln(V3(-L/2,.02,zz),V3(L/2,.02,zz));lb(['Comprimento',f(L)],V3(0,.35,zz));ln(V3(-L/2-.5,0,zz),V3(-L/2-.5,H,zz));lb(['Altura',f(H)],V3(-L/2-.5,H/2,zz));ln(V3(L/2+.5,.02,-W/2),V3(L/2+.5,.02,W/2));lb(['Largura',f(W)],V3(L/2+.6,.4,0))}}}
 /* tocar num pneu */
 function h3dPick(e){const T=H3.T,el=H3.r.domElement,rc=el.getBoundingClientRect(),m=new T.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),ray=new T.Raycaster();ray.setFromCamera(m,H3.cam);
- const hit=ray.intersectObjects(H3.B.tires,false)[0],info=document.getElementById('h3info');if(H3.sel){H3.sel.material.emissive.set('#000');if(H3.op.sulco)h3dAplica('sulco')}H3.sel=null;if(!hit){info.hidden=true;return}
- const k=hit.object,pl=$('#h3pl').textContent,pos=k.userData.pos,t=pos===EST?(S.tires||[]).find(x=>x.veiculo===pl&&x.pos===EST):tAt(pl,pos);H3.sel=k;const sm=t?minS(t):null,c=h3dCor(t);
- info.innerHTML=`<button type="button" class="h3ic" onclick="this.parentNode.hidden=true;if(H3&&H3.sel){H3.sel.material.emissive.set('#000');H3.sel=null;if(H3.op.sulco)h3dAplica('sulco')}" aria-label="Fechar">✕</button><div class="h3ih"><span class="h3dot" style="background:${c}"></span><b>${esc(pos)}</b></div>`+(t?`<div class="h3ig"><span>Fogo<b>${esc(t.id)}</b></span><span>Sulco<b style="color:${c}">${sm!=null?String(sm).replace('.',',')+' mm':'—'}</b></span><span>PSI<b>${t.psi!=null?t.psi:'—'}${t.psiMin?` <small>(${t.psiMin}–${t.psiMax||'?'})</small>`:''}</b></span><span>Marca<b>${esc([t.marca,t.modelo].filter(Boolean).join(' ')||'—')}</b></span><span>Medida<b>${esc(t.dim||'—')}</b></span><span>Vida<b>${t.vida>1?(t.vida-1)+'ª recapagem':'Original'}</b></span><span>Última inspeção<b>${t.insp?esc(String(t.insp).split('-').reverse().join('/')):'—'}</b></span><span>DOT<b>${esc(t.dot||'—')}</b></span></div>`:'<p class="h3iv">Posição vazia: nenhum pneu instalado aqui.</p>');info.hidden=false}
+ const hit=ray.intersectObjects(H3.B.tires,true)[0],info=document.getElementById('h3info');if(H3.sel){h3Em(H3.sel,'#000');if(H3.op.sulco)h3dAplica('sulco')}H3.sel=null;if(!hit){info.hidden=true;return}
+ let k=hit.object;while(k&&!H3.B.tires.includes(k))k=k.parent;if(!k){info.hidden=true;return}const pl=$('#h3pl').textContent,pos=k.userData.pos,t=pos===EST?(S.tires||[]).find(x=>x.veiculo===pl&&x.pos===EST):tAt(pl,pos);H3.sel=k;const sm=t?minS(t):null,c=h3dCor(t);
+ info.innerHTML=`<button type="button" class="h3ic" onclick="this.parentNode.hidden=true;if(H3&&H3.sel){h3Em(H3.sel,'#000');H3.sel=null;if(H3.op.sulco)h3dAplica('sulco')}" aria-label="Fechar">✕</button><div class="h3ih"><span class="h3dot" style="background:${c}"></span><b>${esc(pos)}</b></div>`+(t?`<div class="h3ig"><span>Fogo<b>${esc(t.id)}</b></span><span>Sulco<b style="color:${c}">${sm!=null?String(sm).replace('.',',')+' mm':'—'}</b></span><span>PSI<b>${t.psi!=null?t.psi:'—'}${t.psiMin?` <small>(${t.psiMin}–${t.psiMax||'?'})</small>`:''}</b></span><span>Marca<b>${esc([t.marca,t.modelo].filter(Boolean).join(' ')||'—')}</b></span><span>Medida<b>${esc(t.dim||'—')}</b></span><span>Vida<b>${t.vida>1?(t.vida-1)+'ª recapagem':'Original'}</b></span><span>Última inspeção<b>${t.insp?esc(String(t.insp).split('-').reverse().join('/')):'—'}</b></span><span>DOT<b>${esc(t.dot||'—')}</b></span></div>`:'<p class="h3iv">Posição vazia: nenhum pneu instalado aqui.</p>');info.hidden=false}
 
+/* ---------- caminhões reconstruídos das fotos (3d/PLACA.bin: malha + foto) ---------- */
+const _H3B={};
+function h3dBin(pl){if(_H3B[pl])return _H3B[pl];const p=(async()=>{const r=await fetch('3d/'+pl+'.bin?v=2',{cache:'no-cache'});if(!r.ok)throw new Error('sem arquivo 3D');const buf=await r.arrayBuffer(),dv=new DataView(buf),p4=n=>n+((4-n%4)%4);
+ if(new TextDecoder().decode(new Uint8Array(buf,0,4))!=='R3D2')throw new Error('arquivo 3D inválido');const jl=dv.getUint32(4,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,jl)));let o=8+p4(jl);const il=dv.getUint32(o,true);
+ const url=URL.createObjectURL(new Blob([new Uint8Array(buf,o+4,il)],{type:'image/webp'}));o=o+4+p4(il);
+ const img=await new Promise((ok,er)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>er(new Error('foto 3D'));im.src=url});
+ const q=new Int16Array(buf,o,J.nv*3),pos=new Float32Array(J.nv*3);for(let i=0;i<q.length;i++)pos[i]=q[i]*J.qs;o+=p4(J.nv*6);
+ const idx=J.i32?new Uint32Array(buf,o,J.ni):new Uint16Array(buf,o,J.ni);return{J,img,pos,idx:idx.slice()}})();_H3B[pl]=p;p.catch(()=>{delete _H3B[pl]});return p}
+/* material que "projeta" as fotos (lados, frente, traseira, embaixo) no caminhão */
+function h3MatFoto(T,tex,J,off){const W=J.W,H=J.H,m=J.M,v4=(a,b,c,d)=>new T.Vector4(a,b,c,d);
+ const U={uT:{value:tex},uSR:{value:v4(m.SR.bx/W,m.SR.ax/W,m.SR.by/H,m.SR.ay/H)},uSL:{value:v4(m.SL.bx/W,m.SL.ax/W,m.SL.by/H,m.SL.ay/H)},uF:{value:v4(m.F.bz/W,m.F.az/W,m.F.by/H,m.F.ay/H)},
+  uR:{value:v4(m.R.bz/W,m.R.az/W,m.R.by/H,m.R.ay/H)},uU:{value:v4(m.U.bx/W,m.U.ax/W,m.U.bz/H,m.U.az/H)},uX:{value:new T.Vector3(J.cabBack-.25,J.rearX,0)},uOff:{value:off}};
+ const mat=new T.MeshStandardMaterial({roughness:.78,metalness:0,color:0xffffff});mat.userData.U=U;
+ mat.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec3 uOff;varying vec3 vP;varying vec3 vN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=(modelMatrix*vec4(position,1.)).xyz-uOff;vN=normalize(mat3(modelMatrix)*normal);');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+uniform sampler2D uT;uniform vec4 uSR,uSL,uF,uR,uU;uniform vec3 uX;varying vec3 vP;varying vec3 vN;
+vec3 h3S(vec3 p,bool dir){vec4 a=dir?uSR:uSL;return texture2D(uT,vec2(a.x+a.y*p.x,a.z+a.w*p.y)).rgb;}
+vec3 h3Foto(){vec3 p=vP,n=normalize(vN),w=pow(abs(n),vec3(5.));w/=max(w.x+w.y+w.z,1e-4);
+ vec3 cz=h3S(p,n.z>=0.);
+ vec3 cx=n.x>0.?(p.x>uX.x?texture2D(uT,vec2(uF.x+uF.y*p.z,uF.z+uF.w*p.y)).rgb:h3S(p,p.z>=0.)):(p.x<uX.y?texture2D(uT,vec2(uR.x+uR.y*p.z,uR.z+uR.w*p.y)).rgb:h3S(p,p.z>=0.));
+ vec3 cy=n.y>0.?h3S(p-vec3(0.,.035,0.),p.z>=0.):texture2D(uT,vec2(uU.x+uU.y*p.x,uU.z+uU.w*p.z)).rgb;
+ return cx*w.x+cy*w.y+cz*w.z;}`).replace('#include <map_fragment>','diffuseColor.rgb*=h3Foto();')};
+ mat.customProgramCacheKey=()=>'h3foto';return mat}
+function h3Foto(T,v,D){const J=D.J,G=new T.Group(),tires=[],decal=[],lay=LAY[v.tipo]||LAY[J.tipo]||LAY.truck;
+ const tex=new T.Texture(D.img);tex.flipY=false;tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.needsUpdate=true;
+ const cx=(J.Xf+J.Xr)/2,off=new T.Vector3(-cx,0,0);G.position.copy(off);const mat=h3MatFoto(T,tex,J,off);
+ const add=(g,m)=>{const k=new T.Mesh(g,m);k.castShadow=k.receiveShadow=true;G.add(k);return k};
+ /* cabine + chassi (malha das silhuetas) */
+ {const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(D.pos,3));g.setIndex(new T.BufferAttribute(D.idx,1));g.computeVertexNormals();add(g,mat)}
+ /* baú */
+ {const b=J.box,g=new T.BoxGeometry(b.xf-b.xr,b.yt-b.yb,J.Wb);g.translate((b.xf+b.xr)/2,(b.yt+b.yb)/2,0);
+  const tt=new T.CanvasTexture(h3cv(512,128,(c,w,h)=>{c.fillStyle='#c9ced4';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x,0,3,h);c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x+3,0,2,h)}c.fillStyle='#9aa1a9';c.fillRect(0,0,w,6);c.fillRect(0,h-6,w,6)}));tt.colorSpace=T.SRGBColorSpace;tt.anisotropy=8;
+  add(g,[mat,mat,new T.MeshStandardMaterial({map:tt,roughness:.45,metalness:.5}),mat,mat,mat])}
+ /* pneus: banda de rodagem 3D + lateral com a foto da roda */
+ const rt=J.rt,tw=.29,ri=rt*.56,rodT=new T.CanvasTexture(h3Rodagem());rodT.colorSpace=T.SRGBColorSpace;rodT.wrapS=rodT.wrapT=T.RepeatWrapping;rodT.repeat.set(12,1);
+ const prof=[[ri,-tw/2],[rt-.06,-tw/2],[rt-.015,-tw/2+.03],[rt,-tw/2+.07],[rt,tw/2-.07],[rt-.015,tw/2-.03],[rt-.06,tw/2],[ri,tw/2]].map(p=>new T.Vector2(p[0],p[1])),tg=new T.LatheGeometry(prof,48);tg.rotateX(Math.PI/2);
+ const dg=new T.CircleGeometry(rt-.004,48),aroT=new T.CanvasTexture(h3Aro('#b9b2a2'));aroT.colorSpace=T.SRGBColorSpace;const aroM=new T.MeshStandardMaterial({map:aroT,roughness:.4,metalness:.6,transparent:true,alphaTest:.5}),cg=new T.CircleGeometry(ri*.97,32);
+ const zfr=Math.min(J.cab/2-.05,1.2),zo=J.Wb/2-.07,zi=zo-tw-.03;
+ const pneu=(x,z,pos,face,foto)=>{const m=new T.MeshStandardMaterial({color:'#1b1b1b',map:rodT,roughness:.92,metalness:0,emissive:'#000'}),k=add(tg,m);k.position.set(x,rt,z-face*tw/2);k.userData.pos=pos;tires.push(k);
+  if(foto){const dm=h3MatFoto(T,tex,J,off);dm.emissive=new T.Color('#000');const d=new T.Mesh(dg,dm);d.position.z=face*(tw/2+.003);d.userData.dsc=1;if(face<0)d.rotation.y=Math.PI;k.add(d);k.userData.disco=d}
+  else{const c=new T.Mesh(cg,aroM);c.position.z=face*(tw/2+.002);if(face<0)c.rotation.y=Math.PI;k.add(c)}return k};
+ lay.ax.forEach((a,i)=>{const x=J.ax[Math.min(i,J.ax.length-1)]-(i>=J.ax.length?1.35*(i-J.ax.length+1):0),dual=a.d.length>1;
+  if(dual){pneu(x,zo,a.d[0],1,1);pneu(x,zi,a.d[1],1,0);pneu(x,-zi,a.e[0],-1,0);pneu(x,-zo,a.e[1],-1,1)}else{pneu(x,zfr,a.d[0],1,1);pneu(x,-zfr,a.e[0],-1,1)}});
+ /* estepe embaixo do chassi */
+ {const k=add(tg,new T.MeshStandardMaterial({color:'#1b1b1b',map:rodT,roughness:.92,emissive:'#000'}));k.rotation.x=Math.PI/2;k.position.set(J.box.xr+1.1,.62,0);k.userData.pos=EST;tires.push(k)}
+ /* tudo que é foto some no modo holograma (fica só a casca) */
+ const L=J.Xf-J.Xr,ee=J.ax.length>2?J.ax[0]-(J.ax[1]+J.ax[2])/2:J.ax[0]-J.ax[J.ax.length-1];
+ return{G,tires,decal,dims:{L,W:Math.max(J.Wb,J.cab),H:J.Ht,ee,wr:rt},foto:1}}
+
+function h3Em(m,c,k){[m,m.userData.disco].forEach(x=>{if(!x||!x.material.emissive)return;if(Array.isArray(c))x.material.emissive.setRGB(c[0],c[1],c[2]);else x.material.emissive.set(c);if(k!=null)x.material.emissiveIntensity=k})}
 function slot(pl,i){const v=V(pl),p=PL(v.tipo)[i],t=tAt(pl,p);
  if(!t){instMap(v,p);return}
  tVer(t.id)}
