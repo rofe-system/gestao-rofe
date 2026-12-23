@@ -1077,6 +1077,19 @@ html.dgon .s3[data-pl]:not(.dgsrc) .b3{outline:2px dashed rgba(59,130,246,.45);o
 .nqesc button>span{font-size:24px}.nqesc button>b{flex:1;display:flex;flex-direction:column;font-size:15px}.nqesc small{font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}.nqesc i{font-style:normal;font-size:22px;opacity:.5}
 .nqbt{margin:0 0 10px;padding:8px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--fld);color:inherit;font:inherit;font-weight:600;cursor:pointer}
 #ab_k:disabled{opacity:.6;background:var(--fld)}
+
+#nqhome{display:flex;justify-content:center;margin:22px auto 0}
+.nqhb{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font:inherit;cursor:pointer;text-align:left;backdrop-filter:blur(6px)}
+.nqhb:hover{background:rgba(255,255,255,.18)}
+.nqhb>span{font-size:24px}.nqhb>b{display:flex;flex-direction:column;font-size:16px}.nqhb small{font-weight:500;font-size:12.5px;opacity:.75}.nqhb>i{font-style:normal;font-size:22px;opacity:.6}
+
+.ucm .ucsg{margin:2px 0}
+.ucm .ucsh i{font-style:normal;flex:none;font-size:18px;line-height:1;opacity:.55;transition:transform .2s}
+.ucm .ucsg.on>.ucsh{background:var(--fld)}
+.ucm .ucsg.on>.ucsh i{transform:rotate(90deg);opacity:.9}
+.ucm .ucsb{display:none;margin:2px 0 6px 20px;padding-left:6px;border-left:2px dashed var(--ln)}
+.ucm .ucsg.on>.ucsb{display:block}
+.ucm .ucsb button{padding:8px 10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -1173,7 +1186,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var l=document.getEl
 <div id="in1"><p class="iq">Qual sistema você quer abrir?</p><div id="ust" hidden></div>
 <div class="ch2 ch3"><button type="button" id="cp" onclick="escolha('pneus')"><svg class="ti" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 5.8V8M12 16v2.2M5.8 12H8M16 12h2.2" stroke-linecap="round"/></svg><b>Sistema de Pneus</b><small>Estoque, frota, recapagem e medições.</small></button><button type="button" id="cm2" onclick="abrirManut()">🔧<b>Manutenção de Frota</b><small>Inspeção e manutenção dos veículos da frota.</small></button><button type="button" id="cn" onclick="abrirNF()">🧾<b>Notas Fiscais</b><small>NFs dos caminhões da base, com foto ou digitadas.</small></button><button type="button" id="ca" onclick="abrirAbast()">⛽<b>Abastecimentos</b><small>Folha diária de entrada e saída de combustível.</small></button></div>
 <p class="devt">🚧 Projeto em Desenvolvimento. Aguarde atualizações para melhores experiências :)</p>
-<p class="devt devv" id="rofever">Versão 5.2</p>
+<p class="devt devv" id="rofever">Versão 5.4</p>
 </div>
 <div id="in3" hidden><p class="iq" id="in3q">Como você quer usar o sistema de pneus?</p><div class="ch2"><button type="button" id="cm" onclick="modo('mobile')">📱<b>Versão mobile</b><small>Menu compacto, botões grandes. Ideal para celular e tablet.</small></button><button type="button" id="cd" onclick="modo('desktop')">🖥️<b>Versão desktop</b><small>Menu lateral e tabelas completas. Ideal para computador.</small></button></div><label class="vsem"><input type="checkbox" id="vsem"><span><b>📌 Usar sempre esta versão neste aparelho</b><small>Marque e escolha acima: da próxima vez o sistema já abre direto nela, sem perguntar. Dá para mudar quando quiser no menu da sua foto › <b>Versão do sistema</b>.</small></span></label><button type="button" class="bk" onclick="voltarEsc()">← Voltar</button></div>
 <div id="in2" hidden><h2 id="in2t">Preparando o sistema…</h2><div class="pb"><i id="pbi"></i></div><ul id="ls"></ul></div>
@@ -1544,7 +1557,7 @@ function liga(){if(!fbD||!fbUser()||!ativo())return;desliga();abSanPend();_pend.
  if(P('sis_abast'))on(RAIZ+'/abast',s=>{_abOk=1;ABAST=s.val()||{};lsS('rofe_abast',ABAST);abSegAtu();abPoda();abAgregGrava();if(!abAutoFecha())abAtualiza();abKmSyncL();abLibNotif();ntfCheck();ntfAvisos();ntfAbMov()});
  if(P('mt_mapear')||P('mt_conferir'))on(RAIZ+'/mapas',s=>{MAPAS=s.val()||{};ntfMapas();if(MT.on)mtDraw();else if(view==='mapas'||view==='lan')draw();else try{nav()}catch(e){}});
  if(podeAprov()||P('mt_conferir'))on(RAIZ+'/usuarios',s=>{US_A=s.val()||{};for(const k in US_A){const x=US_A[k];if(x&&x.conta)x.conta=nConta(x.conta)}mtPendAtu()});
- if(!P('sis_abast')){on(RAIZ+'/abast/cfg/pnmNtf',s=>{_cfgX.pnmNtf=s.val()||null});on(RAIZ+'/abast/cfg/dslNtf',s=>{_dslX=s.val()||{};ntfAvisos()});on(RAIZ+'/abast/avisos',s=>{_avX=s.val()||{};ntfAvisos()})}
+ if(!P('sis_abast')){['pnm','pna','nf'].forEach(c=>on(RAIZ+'/abast/cfg/'+c+'Ntf',s=>{_cfgX[c+'Ntf']=s.val()||null}));on(RAIZ+'/abast/cfg/dslNtf',s=>{_dslX=s.val()||{};ntfAvisos()});on(RAIZ+'/abast/avisos',s=>{_avX=s.val()||{};ntfAvisos()})}
  ntfPergIni();ntfAbreX()}
 /* ===== LOGIN (Firebase Auth) ===== */
 const lgShow=s=>{const o=document.getElementById('lg');if(o)o.style.display=s?'grid':'none';if(s)setTimeout(()=>{try{lgPreenche()}catch(e){}},0)},lgM=t=>{const e=document.getElementById('lgM');if(e)e.textContent=t};
@@ -1664,23 +1677,29 @@ function autoAbrir(){try{abAuto()}catch(e){}}
 let _ucG='';
 function ucRender(keep){const e=document.getElementById('uc');if(!e)return;const u=fbUser();if(!u){e.hidden=true;e.innerHTML='';return}e.hidden=false;
  const m0=document.getElementById('ucm'),ab=keep===1||!!(m0&&!m0.hidden),c=CONTA&&CATS[CONTA.cat],G=[],n=_mtPend.length;
- const adm=[];if(isAdm())adm.push(['👥','Usuários e acessos','usAbrir()'],['🔔','Quem recebe notificações','ntfQuemEsc()']);if(podeAprov())adm.push(['🚚','Liberar motoristas','mtAprovAbrir()',n||'']);if(P('ger_backup'))adm.push(['☁️','Backup e sincronização','bkp()']);
+ const adm=[];if(isAdm())adm.push(['👥','Usuários e acessos','usAbrir()']);if(podeAprov())adm.push(['🚚','Liberar motoristas','mtAprovAbrir()',n||'']);if(P('ger_backup'))adm.push(['☁️','Backup e sincronização','bkp()']);
  if(adm.length)G.push(['adm','🛡️','Administração',adm,podeAprov()&&n?n:'']);
  const nt=[];let ns='';
  if(!ntfOk()){nt.push(['ℹ️','Ver por que não funciona aqui','ntfAbrir()']);ns='Indisponível neste aparelho'}
  else if(Notification.permission==='denied'){nt.push(['🚫','Bloqueadas · ver como liberar','ntfAbrir()']);ns='Bloqueadas no navegador'}
  else if(!ntfOn()){nt.push(['🔔','Ativar notificações','ntfAtivar()']);ns='Desligadas'}
- else{const cf=ntfCfg(),L=ntfMeus();L.forEach(x=>nt.push({sw:x[0],ic:x[1],t:x[2],on:cf[x[0]]!==false}));const q=L.filter(x=>cf[x[0]]!==false).length;ns=L.length?(q===L.length?'Ligadas':q?'Ligadas em '+q+' de '+L.length:'Todas pausadas'):'Ligadas';nt.push({sw:'som',fn:'ntfSomTg()',ic:'🔊',t:'Som do ROFE (app aberto)',on:ntfSomOn()},['🧪','Enviar teste','ntfTeste()'],['🔕','Desligar neste aparelho','ntfDesl()'])}
+ else{const L=ntfMeus();ns='Ligadas · '+L.length+' tipo'+(L.length===1?'':'s')+' de aviso';nt.push(['📋','Avisos que você recebe ('+L.length+')','ntfMeusVer()'],{sw:'som',fn:'ntfSomTg()',ic:'🔊',t:'Som do ROFE (app aberto)',on:ntfSomOn()},['🧪','Enviar teste','ntfTeste()'])}
+ if(isAdm()){const q=c=>['👥',NQ[c].t.replace(/^(Pneus|Abastecimentos): /,'').replace(/^./,m=>m.toUpperCase()),`nqAbrir('${c}')`];
+  nt.unshift({sg:'pn',ic:'🛞',t:'Pneus',d:'Quem recebe',it:[q('pnm'),q('pna')]},{sg:'nf',ic:'🧾',t:'Notas Fiscais',d:'Quem recebe',it:[['👥','NF nova registrada',"nqAbrir('nf')"]]},{sg:'ab',ic:'⛽',t:'Abastecimentos',d:'Quem recebe',it:[q('abm'),q('aba'),q('dsl'),q('lem')]})}
  G.push(['ntf','🔔','Notificações',nt,'',ns]);
  G.push(['pref','⚙️','Preferências',[['🌓','Alternar tema','tema()'],['🔠','Tamanho da letra','fsAbrir()'],['🖥️','Versão do sistema','verCfg()']]]);
  G.push(['app','📲','Aplicativo',[['📲',appInst()?'Aplicativo instalado':'Instalar aplicativo','instalarApp()']],'',appInst()?'Instalado neste aparelho':'']);
- const bt=x=>Array.isArray(x)?`<button type="button" onclick="ucMenu(0);${x[2]}"><span>${x[0]}</span><b>${x[1]}</b>${x[3]?`<em>${x[3]}</em>`:''}</button>`
+ const bt=x=>x.sg?`<div class="ucsg${_ucSG===x.sg?' on':''}" data-sg="${x.sg}"><button type="button" class="ucsh" onclick="ucSG('${x.sg}')" aria-expanded="${_ucSG===x.sg}"><span>${x.ic}</span><b>${x.t}<small>${x.d}</small></b><i aria-hidden="true">›</i></button><div class="ucsb">${x.it.map(bt).join('')}</div></div>`
+  :Array.isArray(x)?`<button type="button" onclick="ucMenu(0);${x[2]}"><span>${x[0]}</span><b>${x[1]}</b>${x[3]?`<em>${x[3]}</em>`:''}</button>`
   :`<button type="button" class="ucsw${x.on?' on':''}" role="switch" aria-checked="${x.on}" onclick="${x.fn||`ntfSisTg('${x.sw}')`}"><span>${x.ic}</span><b>${x.t}</b><i aria-hidden="true"></i></button>`;
  if(_ucG&&!G.some(g=>g[0]===_ucG))_ucG='';
  e.innerHTML=`<button type="button" class="ucb" onclick="ucMenu()" aria-haspopup="true">${avatar(PESSOAL,u.email,38)}<span><b>${esc(nomeC()||u.email)}</b><small>${isSuper()?'👑 ADM principal':c?c.i+' '+c.n:'Aguardando liberação'}</small></span><i aria-hidden="true">▾</i></button>
  <div class="ucm" id="ucm"${ab?'':' hidden'}><button type="button" onclick="ucMenu(0);pfAbrir()"><span>👤</span><b>Meu perfil</b></button>
  ${G.map(g=>`<div class="ucg${_ucG===g[0]?' on':''}" data-g="${g[0]}"><button type="button" class="ucgh" onclick="ucG('${g[0]}')" aria-expanded="${_ucG===g[0]}"><span>${g[1]}</span><b>${g[2]}${g[5]?`<small>${esc(g[5])}</small>`:''}</b>${g[4]?`<em>${g[4]}</em>`:''}<i aria-hidden="true">›</i></button><div class="ucgb">${g[3].map(bt).join('')}</div></div>`).join('')}
  <div class="ucsep"></div><button type="button" onclick="ucMenu(0);sairConta()"><span>🚪</span><b>Sair</b></button></div>`}
+function nqHome(){const e=document.getElementById('nqhome');if(e)e.innerHTML=fbUser()&&isAdm()?`<button type="button" class="nqhb" onclick="ntfQuemEsc()"><span>🔔</span><b>Notificações<small>Defina quem recebe cada aviso</small></b><i>›</i></button>`:''}
+let _ucSG='';
+function ucSG(k){_ucSG=_ucSG===k?'':k;document.querySelectorAll('#ucm .ucsg').forEach(g=>{const on=g.dataset.sg===_ucSG;g.classList.toggle('on',on);const h=g.querySelector('.ucsh');if(h)h.setAttribute('aria-expanded',on)})}
 function ucG(k){_ucG=_ucG===k?'':k;document.querySelectorAll('#ucm .ucg').forEach(g=>{const on=g.dataset.g===_ucG;g.classList.toggle('on',on);const h=g.querySelector('.ucgh');if(h)h.setAttribute('aria-expanded',on)});
  const g=_ucG&&document.querySelector('#ucm .ucg.on');if(g)requestAnimationFrame(()=>{try{g.scrollIntoView({block:'nearest'})}catch(e){}})}
 function verCfg(){const v=verFixa()||'',op=[['desktop','🖥️','Sempre desktop','Menu lateral e tabelas completas. Abre direto, sem perguntar.'],['mobile','📱','Sempre mobile','Menu compacto e botões grandes. Abre direto, sem perguntar.'],['','❔','Perguntar sempre','Toda vez que abrir um sistema, você escolhe a versão.']];
@@ -2178,7 +2197,7 @@ ocu(){const cs=[...new Set([...CID,...S.veic.map(v=>v.cid).filter(Boolean)])],
 his(){const A=isAdm(),HT=HF.find(x=>x[0]===hf)||HF[0],l=S.hist.map((h,ix)=>[h,ix]).filter(([h])=>HT[2](h)&&(h.t+h.m+(h.u||'')).toLowerCase().includes(q.toLowerCase())),n=S.hist.length,ol=n?String(S.hist[n-1].d).slice(0,10):'',
  E=podeOlho(),hd=['Data','Ação','Detalhe','De → Para','Usuário'].concat(A||E?['']:[]),
  rw=l.slice(0,_hN).map(([h,ix])=>[h.d,`${TPI[h.t]?'<span aria-hidden="true">'+TPI[h.t]+'</span> ':''}${esc(h.t)}`,esc(h.m),(mv=>mv&&(mv.de||mv.para)?`<span class="hmv">${deParaC(h.t,mv.de,mv.para)}</span>${mvExtra(mv)?`<small class="hmx">${mvExtra(mv)}</small>`:''}`:'')((()=>{try{return movOf(h,ix)}catch(e){return null}})()),esc(h.u||'—')].concat(A||E?[`<span class="hac">${E?`<button type="button" class="hey" title="Ver a movimentação" aria-label="Ver a movimentação" onclick="mvVer('${esc(h.k)}')">👁️</button>`:''}${A?`<button type="button" class="hdx" title="Apagar este registro" aria-label="Apagar este registro" onclick="hDel('${esc(h.k)}')">🗑️</button>`:''}</span>`]:[]));
- return`<h2>Histórico</h2>${A?`<button type="button" class="nqbt" onclick="nqAbrir('pnm')">🔔 Quem recebe as notificações dos pneus</button>`:''}<p class="sub">Toda movimentação fica registrada. <b>${n.toLocaleString('pt-BR')}</b> registro${n===1?'':'s'}${n?' · mais antigo: '+esc(ol):''}${S.histCorte?' · guardado a partir de <b>'+new Date(S.histCorte).toLocaleDateString('pt-BR')+'</b>':''}.</p><div class="tb">${srch()}<select aria-label="Tipo de registro" onchange="hf=this.value;_hN=300;draw()">${HF.map(x=>`<option value="${x[0]}"${x[0]===hf?' selected':''}>${x[1]}</option>`).join('')}</select>${A&&n?bt('🧹 Apagar antigos','hLimpa()')+bt('🗑️ Apagar tudo','hTudo()','d'):''}</div>`+tbl(hd,rw,'Nenhuma movimentação registrada.')+(l.length>_hN?`<div class="hmais">${bt('Mostrar mais ('+(l.length-_hN).toLocaleString('pt-BR')+' restantes)','_hN+=300;draw()')}</div>`:'')}};
+ return`<h2>Histórico</h2><p class="sub">Toda movimentação fica registrada. <b>${n.toLocaleString('pt-BR')}</b> registro${n===1?'':'s'}${n?' · mais antigo: '+esc(ol):''}${S.histCorte?' · guardado a partir de <b>'+new Date(S.histCorte).toLocaleDateString('pt-BR')+'</b>':''}.</p><div class="tb">${srch()}<select aria-label="Tipo de registro" onchange="hf=this.value;_hN=300;draw()">${HF.map(x=>`<option value="${x[0]}"${x[0]===hf?' selected':''}>${x[1]}</option>`).join('')}</select>${A&&n?bt('🧹 Apagar antigos','hLimpa()')+bt('🗑️ Apagar tudo','hTudo()','d'):''}</div>`+tbl(hd,rw,'Nenhuma movimentação registrada.')+(l.length>_hN?`<div class="hmais">${bt('Mostrar mais ('+(l.length-_hN).toLocaleString('pt-BR')+' restantes)','_hN+=300;draw()')}</div>`:'')}};
 /* números grandes (ex.: R$ 48.000,00) diminuem a letra para caber no quadro, sem cortar */
 function fitKp(){const L=[...document.querySelectorAll('.kp>div>b')];if(!L.length)return;L.forEach(b=>{if(b.style.fontSize)b.style.fontSize=''});const M=L.map(b=>[b,b.scrollWidth,b.clientWidth]).filter(x=>x[2]>0&&x[1]>x[2]+1).map(x=>x.concat(parseFloat(getComputedStyle(x[0]).fontSize)));M.forEach(([b,sw,cw,f])=>{b.style.fontSize=Math.max(12,Math.floor(f*cw/sw*10)/10)+'px'})}
 addEventListener('resize',()=>{clearTimeout(window._fk);window._fk=setTimeout(fitKp,120)});
@@ -3102,7 +3121,7 @@ function abTqCard(fil,t){const v=t?t.v:null,cor=t?abTqCor(v):'n',pc=t?Math.min(1
   ${abTqPrevH(fil,t)}<div class="tqhoje"><span>Hoje</span><b>Saídas: ${abLi(t.hoje.sai)}</b><b>Entradas: ${abLi(t.hoje.ent)}</b></div>`:''}
  <div class="tqleg"><span class="g">● acima de 9.000 L</span><span class="a">● de 6.001 a 9.000 L</span><span class="r">● 6.000 L ou menos</span></div></section>`}
 function abVDsl(){const fs=AB.fil==='*'?abFils().filter(f=>abDados(f).length):[AB.fil];
- return`<header class="abph"><h1>Diesel</h1><p>Nível do tanque calculado pela régua e pelos lançamentos da folha</p></header>${isAdm()?`<button type="button" class="ablink dslqb" onclick="ntfQuemEsc()">👥 Quem recebe as notificações</button>`:''}${fs.length?fs.map(f=>abTqCard(f,abTanque(f))).join(''):'<p class="abvz">Nenhuma folha ainda.</p>'}`}
+ return`<header class="abph"><h1>Diesel</h1><p>Nível do tanque calculado pela régua e pelos lançamentos da folha</p></header>${fs.length?fs.map(f=>abTqCard(f,abTanque(f))).join(''):'<p class="abvz">Nenhuma folha ainda.</p>'}`}
 /* medir agora: nova medição da régua vira o ponto de partida do nível */
 function abTqAjusta(fil){if(!isAdm()&&!P('ab_lancar'))return;_abDlg=1;
  $('#fm').innerHTML=`<h3>📏 Medir o tanque agora</h3><p>${esc(cidT(fil))}. Meça a altura do diesel com a régua. Essa medição passa a ser o ponto de partida do nível.</p>
@@ -3124,11 +3143,11 @@ const ntfOk=()=>'Notification' in window;
 function ntfCfg(){try{return JSON.parse(localStorage.getItem(NTF_K)||'{}')||{}}catch(e){return{}}}
 function ntfCfgSalva(o){try{localStorage.setItem(NTF_K,JSON.stringify(Object.assign(ntfCfg(),o)))}catch(e){}}
 const ntfOn=()=>{try{return ntfOk()&&Notification.permission==='granted'&&ntfCfg().on!==false}catch(e){return false}};
-const ntfSisOn=s=>ntfOn()&&(!s||ntfCfg()[s]!==false);
+const ntfSisOn=s=>ntfOn();/* quais avisos cada um recebe: definido pelo ADM (tela inicial) */
 /* sistemas que o usuário pode receber */
 const NTF_SIS=[['pn','🛞','Pneus','Sulco crítico, mapeamentos e motoristas'],['nf','🧾','Notas Fiscais','NF nova registrada'],['ab','⛽','Abastecimentos','KM bloqueado, consumo e folha'],['dsl','🛢️','Pouco diesel','Tanque baixo e botão Notificar'],['abm','🧾','Abastecimentos lançados','Cada abastecimento e o fechamento da folha'],['pnm','🔧','Movimentações de pneus','Instalação, rodízio, inspeção, caminhões…']];
 function ntfTem(s){if(!fbUser()||!ativo())return false;if(s==='pn')return P('sis_pneus')&&!isMot()||P('mt_conferir')||P('mt_mapear')||podeAprov();if(s==='nf')return P('sis_nf');if(s==='ab')return P('sis_abast');if(s==='dsl')return dslEu();if(s==='abm'||s==='pnm')return nqEu(s);return false}
-const ntfMeus=()=>NTF_SIS.filter(x=>ntfTem(x[0]));
+const ntfMeus=()=>Object.entries(NQ).filter(([k])=>nqEu(k)).map(([k,o])=>[k,o.ic,o.t,o.d]);
 function ntfVis(){try{return JSON.parse(localStorage.getItem(NTF_S)||'{}')||{}}catch(e){return{}}}
 function ntfVisSalva(o){try{const k=Object.keys(o).filter(x=>x[0]!=='_');if(k.length>800)k.slice(0,k.length-800).forEach(x=>delete o[x]);localStorage.setItem(NTF_S,JSON.stringify(o))}catch(e){}}
 /* som do ROFE: toca quando a notificação chega com o app na tela (com o app minimizado, toca o som do próprio celular) */
@@ -3165,11 +3184,11 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 let _ntfIni=0;
 function ntfCheck(){try{if(!fbUser()||!ativo()||!P('sis_abast')||!_abOk)return;if(_ntfAbre){const v=_ntfAbre;_ntfAbre=null;setTimeout(()=>ntfVai({s:'ab',v}),300)}const vis=ntfVis(),pri=!_ntfIni&&!vis._ini,u=fbUser(),adm=isAdm(),novos=[];
  const marca=(k,fn)=>{if(vis[k])return;vis[k]=Date.now();if(!pri)novos.push(fn)};
- abLibs().forEach(x=>{if(adm&&x.st==='pend')marca('lp:'+x.id,()=>ntfMostra('🔓 KM bloqueado: '+x.p,`KM ${abK(x.km)} (último ${abK(x.ref&&x.ref.km)}) · pedido por ${x.u||'—'}. Toque para liberar ou recusar.`,{tag:'lib-'+x.id,v:'lib'}));
+ abLibs().forEach(x=>{if(nqEu('aba')&&x.st==='pend')marca('lp:'+x.id,()=>ntfMostra('🔓 KM bloqueado: '+x.p,`KM ${abK(x.km)} (último ${abK(x.ref&&x.ref.km)}) · pedido por ${x.u||'—'}. Toque para liberar ou recusar.`,{tag:'lib-'+x.id,v:'lib'}));
   if(u&&x.uid===u.uid&&x.st!=='pend')marca('lr:'+x.id,()=>ntfMostra(x.st==='ok'?'✅ KM liberado: '+x.p:'✖ KM recusado: '+x.p,x.st==='ok'?`KM ${abK(x.km)} liberado pelo ADM${x.t==='km'?'.':' e lançado na folha.'}`:`KM ${abK(x.km)}${x.res&&x.res.obs?' · '+x.res.obs:''}`,{tag:'libr-'+x.id,v:'lib'}))});
- if(adm||abTodas())abAlertas(abDd(1),'*').filter(a=>a.tipo==='baixo').forEach(a=>marca('al:'+a.id,()=>ntfMostra('📉 Consumo abaixo do normal: '+a.p,`${abKml(a.kml)} km/L (média ${abKml(a.base)}) · ${Math.round(a.pc)}% abaixo · ${a.n||''}`,{tag:'al-'+a.id,v:'rel'})));
+ if(nqEu('aba'))abAlertas(abDd(1),'*').filter(a=>a.tipo==='baixo').forEach(a=>marca('al:'+a.id,()=>ntfMostra('📉 Consumo abaixo do normal: '+a.p,`${abKml(a.kml)} km/L (média ${abKml(a.base)}) · ${Math.round(a.pc)}% abaixo · ${a.n||''}`,{tag:'al-'+a.id,v:'rel'})));
  if(adm||abTodas()||P('ab_lancar'))(adm||abTodas()?abFils().filter(f=>abDados(f).length):[abFilIni()]).forEach(f=>{const t=abTanque(f);if(!t)return;const c=abTqCor(t.v),k='tq:'+abFk(f),ant=vis[k];vis[k]=c;
-  if(!pri&&ant&&ant!==c&&c==='a'&&ant==='g'&&adm)novos.push(()=>ntfMostra('🟡 Diesel em nível médio · '+cidT(f),`Tanque com ${abLi(t.v)} de ${AB_TQ_CAP.toLocaleString('pt-BR')} L.`,{tag:'tq-'+abFk(f),v:'dsl'}));
+  if(!pri&&ant&&ant!==c&&c==='a'&&ant==='g'&&nqEu('aba'))novos.push(()=>ntfMostra('🟡 Diesel em nível médio · '+cidT(f),`Tanque com ${abLi(t.v)} de ${AB_TQ_CAP.toLocaleString('pt-BR')} L.`,{tag:'tq-'+abFk(f),v:'dsl'}));
   setTimeout(()=>dslAuto(f,t),0)});
  vis._ini=1;_ntfIni=1;ntfVisSalva(vis);novos.slice(0,5).forEach(fn=>fn())}catch(e){}}
 /* marca d'água: avisa só o que tiver data depois da última leitura (na 1ª vez só guarda a data) */
@@ -3177,29 +3196,29 @@ function ntfMarca(vis,k,L,dt){const w=vis[k];let mx=w||0;L.forEach(x=>{const t=+
 const ntfQuem=e=>{e=String(e||'');const x=Object.values(US_A||{}).find(o=>o&&String(o.email||'').toLowerCase()===e.toLowerCase());return x&&nomeC(x.pessoal)||e.split('@')[0]||'—'};
 const ntfSo=(L,n,um,varios)=>L.length>n?[varios(L.length)]:L.map(um);
 /* Notas Fiscais: NF nova registrada por outra pessoa */
-function ntfNF(){try{if(!fbUser()||!ativo()||!P('sis_nf')||!_nfOk)return;const vis=ntfVis(),me=String(fbUser().email||'').toLowerCase();
- const L=ntfMarca(vis,'_wnf',Object.entries(NFS||{}).map(([id,n])=>({id,...n})).filter(n=>n&&!n.excluido),n=>n.criado).filter(n=>String(n.por||'').toLowerCase()!==me);ntfVisSalva(vis);
+function ntfNF(){try{if(!fbUser()||!ativo()||!P('sis_nf')||!_nfOk)return;const eu=nqEu('nf');const vis=ntfVis(),me=String(fbUser().email||'').toLowerCase();
+ const L=ntfMarca(vis,'_wnf',Object.entries(NFS||{}).map(([id,n])=>({id,...n})).filter(n=>n&&!n.excluido),n=>n.criado).filter(n=>String(n.por||'').toLowerCase()!==me);ntfVisSalva(vis);if(!eu)return;
  ntfSo(L,3,n=>()=>ntfMostra('🧾 Nova NF · '+n.placa,`${n.numero?'NF '+n.numero:'NF por foto'}${n.fornecedor?' · '+n.fornecedor:''}${n.valor!=null?' · '+brl(n.valor):''} · ${n.status==='finalizado'?'✔ Finalizado':'⏳ Em andamento'} · por ${ntfQuem(n.por)}`,{s:'nf',tag:'nf-'+n.id}),
   q=>()=>ntfMostra('🧾 '+q+' NFs novas','Registradas nas Notas Fiscais. Toque para ver.',{s:'nf',tag:'nf-lote'})).forEach(fn=>fn())}catch(e){}}
 /* Pneus: mapeamentos enviados (quem confere) e conferidos (quem enviou) */
 function ntfMapas(){try{if(!fbUser()||!ativo())return;const vis=ntfVis(),u=fbUser(),M=Object.entries(MAPAS||{}).map(([id,m])=>({id,...m})).filter(m=>m&&!m.fdel&&m.placa);
- let L=[];if(P('mt_conferir'))L=ntfMarca(vis,'_wmp',M.filter(m=>m.st==='enviado'),m=>m.ts).filter(m=>m.uid!==u.uid);
+ let L=[];if(P('mt_conferir')||nqEu('pna'))L=ntfMarca(vis,'_wmp',M.filter(m=>m.st==='enviado'),m=>m.ts).filter(m=>m.uid!==u.uid);
  const C=P('mt_mapear')?ntfMarca(vis,'_wmc',M.filter(m=>m.st==='conferido'&&m.uid===u.uid),m=>m.porEm):[];ntfVisSalva(vis);
- ntfSo(L,3,m=>()=>ntfMostra('🚚 Novo mapeamento: '+m.placa,`Enviado por ${m.nome||m.email||'—'} · ${m.tipo==='foto'?(m.nf||0)+' foto(s) da ficha':(m.ni||0)+' registro(s)'}. Toque para conferir.`,{s:'pn',v:'mapas',tag:'mp-'+m.id}),
+ if(!nqEu('pna'))L=[];ntfSo(L,3,m=>()=>ntfMostra('🚚 Novo mapeamento: '+m.placa,`Enviado por ${m.nome||m.email||'—'} · ${m.tipo==='foto'?(m.nf||0)+' foto(s) da ficha':(m.ni||0)+' registro(s)'}. Toque para conferir.`,{s:'pn',v:'mapas',tag:'mp-'+m.id}),
   q=>()=>ntfMostra('🚚 '+q+' mapeamentos para conferir','Toque para abrir os mapeamentos.',{s:'pn',v:'mapas',tag:'mp-lote'})).forEach(fn=>fn());
  C.slice(0,3).forEach(m=>ntfMostra('✅ Mapeamento conferido: '+m.placa,'Conferido por '+(m.por||'—')+'.',{s:'pn',tag:'mpc-'+m.id}))}catch(e){}}
 /* Pneus: motorista aguardando liberação */
-function ntfMot(){try{if(!fbUser()||!ativo()||!podeAprov())return;const vis=ntfVis(),L=ntfMarca(vis,'_wmt',_mtPend||[],x=>x.conta&&x.conta.em);ntfVisSalva(vis);
+function ntfMot(){try{if(!fbUser()||!ativo()||!podeAprov())return;const vis=ntfVis(),L=ntfMarca(vis,'_wmt',_mtPend||[],x=>x.conta&&x.conta.em);ntfVisSalva(vis);if(!nqEu('pna'))return;
  ntfSo(L,2,x=>()=>ntfMostra('🚚 Motorista aguardando liberação',(nomeC(x.pessoal)||x.email)+(x.pessoal&&x.pessoal.cid?' · '+cidT(x.pessoal.cid):'')+'. Toque para liberar.',{s:'mt',tag:'mot-'+x.uid}),
   q=>()=>ntfMostra('🚚 '+q+' motoristas aguardando liberação','Toque para liberar.',{s:'mt',tag:'mot-lote'})).forEach(fn=>fn())}catch(e){}}
 /* Pneus: pneu da frota que passou a ter sulco crítico (menos de 3 mm) */
-function ntfPneus(){try{if(!fbUser()||!ativo()||!P('sis_pneus')||isMot()||!S||!Array.isArray(S.tires))return;const vis=ntfVis(),pri=!vis._sb,sb=vis._sb||{},at={},nv=[];
+function ntfPneus(){try{if(!fbUser()||!ativo()||!P('sis_pneus')||!S||!Array.isArray(S.tires))return;const vis=ntfVis(),pri=!vis._sb,sb=vis._sb||{},at={},nv=[];
  S.tires.forEach(t=>{if(!t||t.status!=='frota')return;const m=minS(t);if(m===null||m>=3)return;at[t.id]=1;if(!sb[t.id]&&!pri)nv.push([t,m])});
- vis._sb=at;ntfVisSalva(vis);
+ vis._sb=at;ntfVisSalva(vis);if(!nqEu('pna'))return;
  ntfSo(nv,3,([t,m])=>()=>ntfMostra('🛞 Sulco crítico: '+(t.veiculo||'pneu '+t.id),`Fogo ${t.id}${t.pos?' · '+t.pos:''} com ${String(m).replace('.',',')} mm. Programe a troca.`,{s:'pn',v:'ptroca',tag:'sb-'+t.id}),
   q=>()=>ntfMostra('🛞 '+q+' pneus com sulco crítico','Menos de 3 mm. Toque para ver a previsão de troca.',{s:'pn',v:'ptroca',tag:'sb-lote'})).forEach(fn=>fn())}catch(e){}}
 /* lembrete das 21:30: folha de hoje aberta ou sem assinatura */
-setInterval(()=>{try{if(!ntfSisOn('ab')||!fbUser()||!P('ab_lancar')||!_abOk)return;const d=new Date(),hm=d.getHours()*60+d.getMinutes();if(hm<21*60+30||hm>=22*60)return;
+setInterval(()=>{try{if(!ntfOn()||!fbUser()||!nqEu('lem')||!_abOk)return;const d=new Date(),hm=d.getHours()*60+d.getMinutes();if(hm<21*60+30||hm>=22*60)return;
  const f=abF(abFilIni(),abHoje());if(!f||f.sd||f.st==='fechada'&&f.fe&&f.fe.assF)return;const vis=ntfVis(),k='lb:'+abHoje();if(vis[k])return;vis[k]=1;ntfVisSalva(vis);
  ntfMostra('⏰ Feche a folha de hoje','A folha é encerrada às 22:00. Confira a leitura final da bomba, a 2ª medição e assine.',{tag:'lembrete-'+abHoje(),v:'folha'})}catch(e){}},60000);
 /* pergunta uma única vez, logo depois de entrar (por usuário, neste aparelho) */
@@ -3212,7 +3231,7 @@ function ntfPergIni(){clearTimeout(_ntfPT);let n=0;const tenta=()=>{_ntfPT=0;try
  if(oc){if(++n<90)_ntfPT=setTimeout(tenta,2000);return}ntfPergunta()}catch(e){}};_ntfPT=setTimeout(tenta,1800)}
 function ntfPergunta(){const k=ntfPK();try{localStorage.setItem(k,Date.now())}catch(e){}const L=ntfMeus();
  simNao({ic:'🔔',t:'Ativar notificações?',sim:'Ativar',nao:'Agora não',foco:'sim',
-  m:`<p>Receba os avisos do ROFE na barra de notificações deste aparelho:</p><div class="ntfpl">${L.map(x=>`<div><span>${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></div>`).join('')}</div><p class="abmut">Você pode mudar isso quando quiser no menu do seu nome → Notificações.</p>`}).then(ok=>{if(ok)ntfAtivar();else toast('VOCÊ PODE ATIVAR DEPOIS NO MENU DO SEU NOME')})}
+  m:`<p>Receba os avisos do ROFE na barra de notificações deste aparelho:</p><div class="ntfpl">${L.map(x=>`<div><span>${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></div>`).join('')}</div><p class="abmut">Quais avisos você recebe é definido pelo ADM.</p>`}).then(ok=>{if(ok)ntfAtivar();else toast('VOCÊ PODE ATIVAR DEPOIS NO MENU DO SEU NOME')})}
 async function ntfAtivar(){if(!ntfOk()){ntfAbrir();return}if(Notification.permission==='denied'){ntfAbrir();return}
  const p=Notification.permission==='granted'?'granted':await Notification.requestPermission();ntfCfgSalva({on:p==='granted'});
  if(p==='granted'){toast('NOTIFICAÇÕES LIGADAS');ntfMostra('🔔 Notificações ligadas','Você vai receber os avisos do ROFE neste aparelho.',{s:'',tag:'teste'})}else toast('NOTIFICAÇÕES NÃO PERMITIDAS');ntfRe()}
@@ -3223,9 +3242,9 @@ function ntfDesl(){ntfCfgSalva({on:false});toast('NOTIFICAÇÕES DESLIGADAS NEST
 /* tela de ajuda (aparelho sem suporte ou notificações bloqueadas) */
 function ntfAbrir(){const s=ntfOk()?Notification.permission:'nao',on=ntfOn(),ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  const st=!ntfOk()?(ios&&!appInst()?'No iPhone, as notificações só funcionam com o app instalado na tela de início (iOS 16.4 ou mais novo).':'Este navegador não mostra notificações.'):s==='denied'?'As notificações estão bloqueadas para este site. Libere nas configurações do navegador: toque no cadeado ao lado do endereço → Permissões → Notificações → Permitir.':on?'✅ Notificações ligadas neste aparelho.':'As notificações estão desligadas neste aparelho.';
- simNao({ic:'🔔',t:'Notificações',sim:on?'Enviar teste':s==='denied'||!ntfOk()?'Ok':'Ativar notificações',nao:on?'Desligar':'Fechar',foco:'sim',
-  m:`<p>${st}</p><p class="abmut">Chegam na barra de notificações enquanto o app estiver aberto ou minimizado. Escolha quais sistemas avisam no menu do seu nome → Notificações.</p>`}).then(ok=>{
-  if(!ntfOk()||s==='denied')return;if(ok&&on){ntfTeste();return}if(ok){ntfAtivar();return}if(!ok&&on)ntfDesl()})}
+ simNao({ic:'🔔',t:'Notificações',sim:on?'Enviar teste':s==='denied'||!ntfOk()?'Ok':'Ativar notificações',nao:'Fechar',foco:'sim',
+  m:`<p>${st}</p><p class="abmut">Chegam na barra de notificações enquanto o app estiver aberto ou minimizado. Quais avisos cada pessoa recebe é definido pelo ADM (menu do nome → Notificações).</p>`}).then(ok=>{
+  if(!ntfOk()||s==='denied')return;if(ok&&on){ntfTeste();return}if(ok){ntfAtivar();return}})}
 /* abriu pelo toque na notificação (app estava fechado): vai direto para a tela */
 let _ntfAbre=null,_ntfAbreX=null;(function(){try{const h=location.hash||'',m=/[#&]ab=([a-z]+)/.exec(h),x=/[#&]nt=([a-z]+)(?:\.([a-z]+))?/.exec(h);if(m)_ntfAbre=m[1];if(x)_ntfAbreX={s:x[1],v:x[2]||null};if(m||x)history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}})();
 
@@ -3274,22 +3293,29 @@ function ntfAvisos(){try{if(!fbUser()||!ativo())return;const A=dslAvisos(),vis=n
 /* ===== QUEM RECEBE CADA NOTIFICAÇÃO (o ADM escolhe) =====
    dsl: pouco diesel · abm: abastecimento lançado e folha fechada · pnm: movimentações de pneus e caminhões
    Configuração em abast/cfg/{canal}Ntf = {cat:{categoria:bool}, u:{uid:bool}} */
-const NQ={dsl:{ic:'🛢️',t:'Pouco diesel',d:'Tanque baixo (automático) e botão Notificar.',pad:DSL_PAD,perm:null},
- abm:{ic:'⛽',t:'Abastecimentos e fechamento da folha',d:'Cada abastecimento lançado na folha e cada folha fechada.',pad:{adm:1,lider:1},perm:'sis_abast'},
- pnm:{ic:'🛞',t:'Movimentações de pneus e caminhões',d:'Instalação, rodízio, inspeção, conserto, recapagem, descarte, cadastro, KM e caminhões.',pad:{adm:1,lider:1,assistente:1},perm:'sis_pneus'}};
+const NQ={pnm:{ic:'🛞',t:'Pneus: movimentações',d:'Instalação, rodízio, inspeção, conserto, recapagem, descarte, cadastro, KM e caminhões.',pad:{adm:1,lider:1,assistente:1},perm:'sis_pneus'},
+ pna:{ic:'⚠️',t:'Pneus: alertas',d:'Pneu com sulco crítico, mapeamento enviado para conferir e motorista aguardando liberação.',pad:{adm:1,lider:1,assistente:1},perm:null},
+ nf:{ic:'🧾',t:'Notas Fiscais',d:'NF nova registrada.',padP:'sis_nf',perm:'sis_nf'},
+ dsl:{ic:'🛢️',t:'Pouco diesel',d:'Tanque baixo (automático) e botão Notificar.',pad:DSL_PAD,perm:null},
+ abm:{ic:'⛽',t:'Abastecimentos: lançamentos e fechamento',d:'Cada abastecimento lançado na folha e cada folha fechada.',pad:{adm:1,lider:1},perm:'sis_abast'},
+ aba:{ic:'🔓',t:'Abastecimentos: alertas',d:'KM bloqueado aguardando liberação, consumo abaixo do normal e diesel em nível médio.',pad:{adm:1,lider:1},perm:'sis_abast'},
+ lem:{ic:'⏰',t:'Lembrete de fechar a folha',d:'Às 21:30, se a folha do dia ainda estiver aberta ou sem assinatura.',pad:{frentista:1},perm:'sis_abast'}};
+const nqPad=c=>{const N=NQ[c];return N.pad||(N._p=N._p||Object.fromEntries(Object.keys(CATS).filter(k=>k==='adm'||(CATS[k].p||[]).includes(N.padP)).map(k=>[k,1])))};
 let _cfgX={};
 function nqCfg(c){if(c==='dsl')return dslCfg();return(P('sis_abast')?((ABAST||{}).cfg||{})[c+'Ntf']:_cfgX[c+'Ntf'])||{}}
-function nqRecebe(c,uid,cat,cf){cf=cf||nqCfg(c);const u=cf.u||{};if(u[uid]!=null)return !!u[uid];const k=cf.cat||{};return k[cat]!=null?!!k[cat]:!!NQ[c].pad[cat]}
+function nqRecebe(c,uid,cat,cf){cf=cf||nqCfg(c);const u=cf.u||{};if(u[uid]!=null)return !!u[uid];const k=cf.cat||{};return k[cat]!=null?!!k[cat]:!!nqPad(c)[cat]}
 function nqEu(c){const u=fbUser();if(!u||!ativo())return false;if(NQ[c].perm&&!P(NQ[c].perm))return false;return nqRecebe(c,u.uid,minhaCat())}
 const nqTem=(x,p)=>!p||x.cat==='adm'||!!(x.perms&&x.perms[p]===true);
 /* escolher qual notificação configurar */
+function ntfMeusVer(){const L=ntfMeus();simNao({ic:'📋',t:'Avisos que você recebe',sim:'Ok',nao:'Fechar',foco:'sim',
+ m:L.length?`<div class="ntfpl">${L.map(x=>`<div><span>${x[1]}</span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></div>`).join('')}</div><p class="abmut">Definido pelo ADM.</p>`:'<p>Nenhum aviso marcado para você. O ADM define quem recebe cada aviso.</p>'})}
 function ntfQuemEsc(){if(!isAdm())return;_abDlg=1;
  $('#fm').innerHTML=`<h3>👥 Quem recebe as notificações</h3><p>Escolha a notificação para marcar quem recebe (por categoria ou por pessoa).</p>
  <div class="nqesc">${Object.entries(NQ).map(([k,o])=>`<button type="button" onclick="nqAbrir('${k}')"><span>${o.ic}</span><b>${esc(o.t)}<small>${esc(o.d)}</small></b><i>›</i></button>`).join('')}</div>
  <div class="fa"><button type="button" onclick="dlg.close()">Fechar</button></div>`;if(!dlg.open)dlg.showModal()}
 /* tela de quem recebe uma notificação */
 async function nqAbrir(c){if(!isAdm()||!NQ[c])return;const N=NQ[c],cf=nqCfg(c),U=(await dslUsuarios()).filter(x=>nqTem(x,N.perm)).sort((a,b)=>(a.cat+a.nome).localeCompare(b.cat+b.nome,'pt-BR')),ck=Object.keys(CATS);_abDlg=1;
- const kc=k=>(cf.cat||{})[k]!=null?!!cf.cat[k]:!!N.pad[k];
+ const kc=k=>(cf.cat||{})[k]!=null?!!cf.cat[k]:!!nqPad(c)[k];
  $('#fm').innerHTML=`<h3>${N.ic} Quem recebe: ${esc(N.t)}</h3><p>${esc(N.d)}${c==='dsl'||c==='abm'?' Frentista e Mecânico recebem só os da sua filial.':''}${N.perm?' Só aparece para quem tem acesso ao sistema.':''}</p>
  <h4 class="dslh">Por categoria</h4><div class="dslck">${ck.map(k=>`<label><input type="checkbox" data-c="${k}"${kc(k)?' checked':''}> ${CATS[k].i} ${esc(CATS[k].n)}</label>`).join('')}</div>
  <h4 class="dslh">Por pessoa <small>(marcar ou desmarcar alguém em especial)</small></h4><div class="dslck dslpe">${U.map(x=>`<label><input type="checkbox" data-u="${x.uid}" data-k="${x.cat}"${nqRecebe(c,x.uid,x.cat,cf)?' checked':''}> <span><b>${esc(x.nome)}</b><small>${CATS[x.cat].i} ${esc(CATS[x.cat].n)}${x.cid?' · '+esc(cidT(x.cid)):''}</small></span></label>`).join('')||'<p class="abmut">Nenhum usuário.</p>'}</div>
@@ -3518,8 +3544,8 @@ function abDrawer(){const d=document.getElementById('abdr');if(!d)return;const f
   return`<button type="button" class="abdi${on?' on':''}" onclick="${vw?`abIrV('${k}')`:`abMenu(0);${it[2]}`}"${on?' aria-current="page"':''}><span aria-hidden="true">${it[0]}</span>${(vw&&fl(k))||it[1]}${k==='folha'&&fh&&fh.st!=='fechada'?'<i class="abdot" title="Folha aberta"></i>':''}${k==='lib'&&nl?`<i class="abnb">${nl}</i>`:''}</button>`}).join('')}</div></div>`}).join('')}</div>
  <div class="abdrb"><button type="button" class="abdi" onclick="abMenu(0);abSair()"><span aria-hidden="true">🚪</span>Sair do sistema</button></div></div>`}
 /* submenus por categoria (abrem e fecham; o aparelho lembra a escolha) */
-const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],dsl:['🛢️','Diesel'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],ntf:['🔔','Notificações','ntfAbrir()'],app:['📲','Instalar aplicativo','instalarApp()'],ntq:['👥','Quem recebe notificações','ntfQuemEsc()']};
-function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['dsl','lib','pl','ntq']:['dsl','lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs','ntf'].concat(appInst()?[]:['app'])]]}
+const AB_IT={ini:['🏠','Início'],folha:['⛽','Folha de hoje'],hist:['📁','Histórico de folhas'],ativ:['🕘','Histórico geral'],rel:['📊','Relatórios'],placa:['🚛','Consultar caminhão'],dsl:['🛢️','Diesel'],lib:['🔓','Liberações de KM'],pl:['🗂️','Placas cadastradas'],ajuda:['❓','Como usar'],fs:['🔠','Tamanho da letra','fsAbrir()'],ntf:['🔔','Notificações','ntfAbrir()'],app:['📲','Instalar aplicativo','instalarApp()']};
+function abGrupos(){return[['fol','⛽','Folha do dia',['ini','folha','hist','ativ']],['ana','📊','Relatórios e consultas',['rel','placa']],['ges','🛠️','Gestão',isAdm()?['dsl','lib','pl']:['dsl','lib']],['cfg','⚙️','Ajuda e ajustes',['ajuda','fs','ntf'].concat(appInst()?[]:['app'])]]}
 function abGrpAberto(g,L){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}return o[g]!=null?!!o[g]:g==='fol'||L.includes(AB.v)}
 function abGrp(g){let o={};try{o=JSON.parse(localStorage.getItem('rofe_abgrp')||'{}')}catch(e){}const L=(abGrupos().find(x=>x[0]===g)||[])[3]||[];o[g]=!abGrpAberto(g,L);try{localStorage.setItem('rofe_abgrp',JSON.stringify(o))}catch(e){}abDrawer();setTimeout(()=>{const b=document.querySelector('#abdr .abgr button[onclick="abGrp(\''+g+'\')"]');if(b)b.focus()},20)}
 function abIrV(v){AB.v=v;if(v==='folha'){AB.dia=abHoje();if(AB.fil==='*')AB.fil=abFilIni();const f=abCur();AB.st=f?abEtapaSug(f):1}abMenu(0);abTela();abTopo()}
