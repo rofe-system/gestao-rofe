@@ -1090,6 +1090,52 @@ html.dgon .s3[data-pl]:not(.dgsrc) .b3{outline:2px dashed rgba(59,130,246,.45);o
 .ucm .ucsb{display:none;margin:2px 0 6px 20px;padding-left:6px;border-left:2px dashed var(--ln)}
 .ucm .ucsg.on>.ucsb{display:block}
 .ucm .ucsb button{padding:8px 10px;font-size:14px}
+/* ===== animações modernas (v5.5) ===== */
+@media (prefers-reduced-motion:no-preference){
+ @keyframes vin{from{opacity:0;translate:0 14px;filter:blur(3px)}to{opacity:1;translate:0 0;filter:none}}
+ @keyframes vin2{from{opacity:0;translate:0 10px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+ @keyframes bgrow{from{scale:1 0}to{scale:1 1}}
+ @keyframes dlgin{from{opacity:0;scale:.94;translate:0 12px}to{opacity:1;scale:1;translate:0 0}}
+ @keyframes bdin{from{opacity:0}to{opacity:1}}
+ @keyframes pop{0%{scale:.9;opacity:0}60%{scale:1.03;opacity:1}100%{scale:1}}
+ .vin{animation:vin .52s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--vi,0)*55ms)}
+ .vin2{animation:vin2 .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(120ms + var(--vj,0)*40ms)}
+ .abbar.vin2 i{transform-origin:bottom;animation:bgrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(200ms + var(--vj,0)*60ms)}
+ dialog[open]{animation:dlgin .34s cubic-bezier(.2,.9,.25,1.12)}
+ dialog[open]::backdrop{animation:bdin .3s ease;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+ button,.abhrow,.abit,.abkpi,.abcd,.tr,.ch2 button,.abstk li button{transition:background-color .18s,border-color .18s,box-shadow .25s,translate .25s cubic-bezier(.2,.8,.2,1),scale .14s,filter .18s,color .18s}
+ button:active:not(:disabled){scale:.965}
+ @media (hover:hover) and (pointer:fine){
+  .ch2 button:hover,.abhrow:hover,.abkpi:hover,.abit:hover{translate:0 -3px;box-shadow:0 12px 28px rgba(13,35,64,.14)!important}
+  .ch2 button:hover{box-shadow:0 14px 34px rgba(0,0,0,.25)!important}
+ }
+ .abstk li button>*{transition:background-color .35s,color .35s,box-shadow .35s,scale .35s}
+ .abstk li.on button>:first-child{animation:pop .45s cubic-bezier(.2,.9,.25,1.2)}
+ #toast{transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.25,1.25)!important}
+ input,select,textarea{transition:border-color .18s,box-shadow .25s,background-color .18s}
+ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+}
+/* ===== Abastecimentos ocupando a tela no computador ===== */
+@media (min-width:1100px){
+ #abw .abpg{max-width:min(1360px,94vw);padding-left:24px;padding-right:24px}
+ #abw .abpg-ini{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:22px;row-gap:16px;align-items:start}
+ #abw .abpg-ini>*{grid-column:1;margin-top:0}
+ #abw .abpg-ini>.abhi{grid-column:1/-1}
+ #abw .abpg-ini>.tqcard{grid-column:2;grid-row:2/span 6}
+ #abw .abpg-folha{max-width:min(1240px,94vw)}
+ #abw .abstep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:12px;align-items:start}
+ #abw .abstep>*{grid-column:1/-1}
+ #abw .abstep>.abgrp{grid-column:auto;margin:0}
+ #abw .abstep>.abgrp:last-of-type:nth-of-type(odd){grid-column:1/-1}
+ #abw .abstep .abls{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}
+ #abw .abpg-hist .abls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #abw .abpg-rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+ #abw .abpg-rel>*{margin-top:0}
+ #abw .abpg-rel>.abph,#abw .abpg-rel>.abseg2,#abw .abpg-rel>.abkpis,#abw .abpg-rel>.abpreco{grid-column:1/-1}
+ #abw .abpg-rel .abkpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #abw .abpg-placa .abls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (min-width:1680px){#abw .abpg{zoom:1.1}}
 </style>
 </head>
 <body>
@@ -1186,7 +1232,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var l=document.getEl
 <div id="in1"><p class="iq">Qual sistema você quer abrir?</p><div id="ust" hidden></div>
 <div class="ch2 ch3"><button type="button" id="cp" onclick="escolha('pneus')"><svg class="ti" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 5.8V8M12 16v2.2M5.8 12H8M16 12h2.2" stroke-linecap="round"/></svg><b>Sistema de Pneus</b><small>Estoque, frota, recapagem e medições.</small></button><button type="button" id="cm2" onclick="abrirManut()">🔧<b>Manutenção de Frota</b><small>Inspeção e manutenção dos veículos da frota.</small></button><button type="button" id="cn" onclick="abrirNF()">🧾<b>Notas Fiscais</b><small>NFs dos caminhões da base, com foto ou digitadas.</small></button><button type="button" id="ca" onclick="abrirAbast()">⛽<b>Abastecimentos</b><small>Folha diária de entrada e saída de combustível.</small></button></div>
 <p class="devt">🚧 Projeto em Desenvolvimento. Aguarde atualizações para melhores experiências :)</p>
-<p class="devt devv" id="rofever">Versão 5.4</p>
+<p class="devt devv" id="rofever">Versão 5.5</p>
 </div>
 <div id="in3" hidden><p class="iq" id="in3q">Como você quer usar o sistema de pneus?</p><div class="ch2"><button type="button" id="cm" onclick="modo('mobile')">📱<b>Versão mobile</b><small>Menu compacto, botões grandes. Ideal para celular e tablet.</small></button><button type="button" id="cd" onclick="modo('desktop')">🖥️<b>Versão desktop</b><small>Menu lateral e tabelas completas. Ideal para computador.</small></button></div><label class="vsem"><input type="checkbox" id="vsem"><span><b>📌 Usar sempre esta versão neste aparelho</b><small>Marque e escolha acima: da próxima vez o sistema já abre direto nela, sem perguntar. Dá para mudar quando quiser no menu da sua foto › <b>Versão do sistema</b>.</small></span></label><button type="button" class="bk" onclick="voltarEsc()">← Voltar</button></div>
 <div id="in2" hidden><h2 id="in2t">Preparando o sistema…</h2><div class="pb"><i id="pbi"></i></div><ul id="ls"></ul></div>
@@ -3627,7 +3673,7 @@ function abVFolha(){const hj=abHoje(),f=abCur(),NS=AB_ST.length;
  let corpo='';
  if(st===1)corpo=`<section class="abgrp"><h4><span aria-hidden="true">🔢</span>Marcador da bomba</h4><p class="abmut">Número que aparece no visor da bomba agora. Fica só registrado: <b>não</b> é a quantidade de diesel do tanque e não entra nos cálculos.</p><div class="abfg">${abInp('cab','bi','Leitura inicial','num','Ex.: 930.000',dis)}${abInp('cab','hi','Horário da abertura','time','',dis)}</div></section><section class="abgrp"><h4><span aria-hidden="true">📏</span>Régua do tanque</h4><p class="abmut">Meça a altura do diesel com a régua. O sistema mostra os litros pela tabela TRN (tanque de 15.000 L).</p>${abRegua('cab','m1','1ª medição',dis,null,1)}</section><p class="abdica">💡 A leitura final da bomba e a 2ª medição são anotadas no fim do dia, na etapa <b>Fechamento</b>.</p>`;
  if(st===2)corpo=`${pode?`<button type="button" class="abbtn1 big wide" onclick="abForm()">⛽ Lançar abastecimento</button>`:''}
-  ${it.length?`<div class="abls">${it.map(x=>`<div class="abit"><div class="abitl">${xPl(x.p)}<span>${esc(x.h||'')} · KM ${abK(x.km)}</span><small>${esc(x.n||'')}</small></div><div class="abitr"><b>${abL(x.l)} L</b>${pode?`<span><button type="button" onclick="abForm('${x.id}')" aria-label="Editar abastecimento da placa ${esc(x.p)}">✏️</button><button type="button" onclick="abDel('${x.id}')" aria-label="Apagar abastecimento da placa ${esc(x.p)}">🗑️</button></span>`:''}</div></div>`).join('')}</div>`:`<p class="abvz">Nenhum abastecimento lançado ainda.</p>`}
+  ${it.length?`<div class="abls">${it.slice().reverse().map(x=>`<div class="abit"><div class="abitl">${xPl(x.p)}<span>${esc(x.h||'')} · KM ${abK(x.km)}</span><small>${esc(x.n||'')}</small></div><div class="abitr"><b>${abL(x.l)} L</b>${pode?`<span><button type="button" onclick="abForm('${x.id}')" aria-label="Editar abastecimento da placa ${esc(x.p)}">✏️</button><button type="button" onclick="abDel('${x.id}')" aria-label="Apagar abastecimento da placa ${esc(x.p)}">🗑️</button></span>`:''}</div></div>`).join('')}</div>`:`<p class="abvz">Nenhum abastecimento lançado ainda.</p>`}
   <div class="abtot"><span>Total de saída<small data-ab="rs">${abRS(abCusto(it))}</small></span><b data-ab="tot">${abL(k.tot)} L</b></div>`;
  if(st===3)corpo=`<div class="absn"><button type="button" class="${r.on?'on':''}" onclick="abRec(true)"${dis?' disabled':''}>✅ Sim, teve descarga</button><button type="button" class="${r.no?'on':''}" onclick="abRec(false)"${dis?' disabled':''}>Não teve</button></div>
   ${r.on?`<div class="abfg">${abInp('rec','nf','Nº da nota fiscal','txt','Ex.: 425249',dis)}${abInp('rec','forn','Fornecedor','txt','Ex.: ALE',dis)}${abInp('rec','lnf','Litros da nota fiscal','num','Ex.: 10.000',dis)}${abInp('rec','amh','Horário da descarga','time','',dis)}</div>
@@ -4058,6 +4104,30 @@ draw();
 <script>try{if(sessionStorage.getItem("rofe_auth"))document.getElementById("lg").style.display="none"}catch(e){}</script>
 <script>
 function lgVer(){var i=document.getElementById('lgS'),b=document.getElementById('lgV'),on=i.type==='password';i.type=on?'text':'password';document.getElementById('lgVo').style.display=on?'none':'grid';document.getElementById('lgVx').style.display=on?'grid':'none';var t=on?'Ocultar senha':'Mostrar senha';b.setAttribute('aria-label',t);b.title=t;b.setAttribute('aria-pressed',on?'true':'false');i.focus()}
+</script>
+<script>
+/* ===== animações de navegação (todas as telas) =====
+   Anima só quando a TELA muda (outro sistema, outra aba, outra etapa).
+   Atualizações em tempo real do Firebase não reanimam a tela. */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const OV=['mta','bkw','usw','nfw','abw','in'],$i=i=>document.getElementById(i);let ult='',tmr=0,pend=0;
+ const visto=e=>!!e&&!e.hidden&&(e.checkVisibility?e.checkVisibility():e.getClientRects().length>0);
+ const filhos=r=>[...r.children].filter(e=>!/^(SCRIPT|STYLE|TEMPLATE|DIALOG)$/.test(e.tagName)&&visto(e));
+ const raiz=c=>{let r=c;for(let k=0;k<4;k++){const ch=filhos(r);if(ch.length===1&&/^(DIV|SECTION|MAIN|ARTICLE)$/.test(ch[0].tagName))r=ch[0];else break}return r};
+ const topo=()=>{for(const id of OV){const e=$i(id);if(visto(e))return e}return $i('m')};
+ const assin=c=>{const r=raiz(c),h=[...r.querySelectorAll('h1,h2,h3,.ttl,.tit')].find(visto),st=r.querySelector('.abprogt b'),t=h?h.textContent.trim().slice(0,60):'';if(/…$/.test(t))return'';return c.id+'|'+filhos(c).map(e=>e.id).filter(Boolean).join(',')+'|'+(r.id||'')+'|'+String(r.className||'').replace(/\bvin2?\b/g,'')+'|'+t+'|'+(st?st.textContent.trim():'')};
+ const num=/^(R\$\s?)?(-?[\d.]+(?:,\d+)?)(\s?[^\d\s].{0,14})?$/;
+ function conta(el){const t=el.textContent.trim(),m=t.match(num);if(!m||el.children.length)return;const raw=m[2],dec=(raw.split(',')[1]||'').length,v=parseFloat(raw.replace(/\./g,'').replace(',','.'));if(!isFinite(v)||Math.abs(v)<10)return;
+  const f=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec}),a=m[1]||'',b=m[3]||'',t0=performance.now(),D=750;
+  const step=n=>{if(!el.isConnected)return;const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);el.textContent=a+f.format(v*e)+b;if(k<1)requestAnimationFrame(step);else el.textContent=t};requestAnimationFrame(step)}
+ function anima(c){const r=raiz(c);filhos(r).slice(0,14).forEach((e,i)=>{e.style.setProperty('--vi',i);e.classList.add('vin')});
+  r.querySelectorAll('.abls,.abkpis,.abbars,.ch2,.qa,.kp,.kpis,.cards,tbody').forEach(l=>{if(l.closest('dialog'))return;[...l.children].slice(0,16).forEach((e,i)=>{e.style.setProperty('--vj',i);e.classList.add('vin2')})});
+  r.querySelectorAll('b,strong').forEach(el=>{if(el.closest('dialog,button,label,select'))return;if(parseFloat(getComputedStyle(el).fontSize)>=24)conta(el)});
+  clearTimeout(tmr);tmr=setTimeout(()=>document.querySelectorAll('.vin,.vin2').forEach(e=>e.classList.remove('vin','vin2')),1500)}
+ function chk(){pend=0;const c=topo();if(!c)return;const s=assin(c);if(!s)return;if(s!==ult){ult=s;anima(c)}}
+ function ini(){new MutationObserver(()=>{if(!pend){pend=1;requestAnimationFrame(chk)}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class','style']});chk()}
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ini):ini();
+})();
 </script>
 </body>
 </html>
